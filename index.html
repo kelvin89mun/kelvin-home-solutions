@@ -2964,6 +2964,8 @@ window.lgPromoNote = function (product, unitText) {
 </div>
 <script>
         // ===== Product Detail Functions - Subpage Style =====
+        // NOTE: aircond prices here also feed /aircond-ipoh/, /zh/aircond-ipoh/ and /ms/aircond-ipoh/.
+        // After changing them, run: python3 _tools/build_aircond_pages.py
         const productData = [
         {category:'water',badge:'WATER',title:'LG PuriCare Water Purifier WD516AN',img:'https://subscribe-smarthome.com/images/LG%20PuriCare%20Water%20Purifier%20WD516AN.jpeg',gallery:[
             'https://subscribe-smarthome.com/images/LG%20PuriCare%20Water%20Purifier%20WD516AN.jpeg',
@@ -3588,6 +3590,7 @@ window.lgPromoNote = function (product, unitText) {
 .ac-mini-p{font-size:1rem;font-weight:800;color:#10131c}
 .ac-mini-p small{font-size:.68rem;font-weight:500;color:#6b7385}
 .ac-mini-o{font-size:.7rem;color:#8a91a1}
+.ac-page-link{display:inline-block;margin:2px 0 8px;font-size:.84rem;font-weight:800;color:#c41e3a;text-decoration:none}
 .ac-more{margin-top:2px;border-top:1px solid rgba(16,19,28,.07);padding-top:6px}
 .ac-more summary{cursor:pointer;font-size:.82rem;font-weight:700;color:#c41e3a;padding:6px 0;list-style:none}
 .ac-more summary::-webkit-details-marker{display:none}
@@ -3607,6 +3610,7 @@ window.lgPromoNote = function (product, unitText) {
 <a class="ac-cta" id="acCta" href="#"></a>
 </div>
 <div class="ac-strip" id="acStrip"></div>
+<a class="ac-page-link" id="acPageLink" href="/aircond-ipoh/">All aircond prices &amp; FAQ &rarr;</a>
 <details class="ac-more">
 <summary id="acMore"></summary>
 <div class="ac-spot-grid">
@@ -3630,7 +3634,7 @@ var T={
   stepH:'How to apply',steps:['WhatsApp us your room size and area','We recommend a unit and send the application link','Once approved, we arrange your installation date'],
   priceNote:'Promo applies for the first 9 months only, then the normal rate resumes. T&C apply.',
   cta:'💬 Help me pick',ctaMsg:'Hi Kelvin, I want to get an air conditioner. My room size is about ___ sq ft, in ___ area. Which one do you recommend?',
-  trust:'Authorized LG Subscription Consultant · ID M260389 · Ipoh, Perak'},
+  trust:'Authorized LG Subscription Consultant · ID M260389 · Ipoh, Perak',pageLink:'All aircond prices & FAQ →',pageUrl:'/aircond-ipoh/'},
  zh:{title:'LG 冷气',sub:'每月真实价钱：头9个月优惠价，之后恢复正常价。',
   more:'安装包含什么 · 选几匹 · 申请步骤',promoLbl:'/月 · 头9个月',after:'之后',
   instH:'安装包含什么',inst:['由LG指定安装师傅安装','包含最多10尺铜管','超出的铜管和线槽（trunking）由安装师傅直接收费，开工前先跟你确认金额'],
@@ -3638,7 +3642,7 @@ var T={
   stepH:'申请步骤',steps:['WhatsApp 告诉我们房间大小和住哪个区','我们推荐合适的型号并发申请链接','批准后，跟你约安装日期'],
   priceNote:'优惠价只适用于头9个月，之后恢复正常月费。条规与条件适用。',
   cta:'💬 帮我挑',ctaMsg:'Kelvin 你好，我想装冷气，房间大约___平方尺，住在___区，你推荐哪一台？',
-  trust:'LG 授权订阅顾问 · 编号 M260389 · 霹雳怡保'},
+  trust:'LG 授权订阅顾问 · 编号 M260389 · 霹雳怡保',pageLink:'全部冷气价钱和常见问题 →',pageUrl:'/zh/aircond-ipoh/'},
  ms:{title:'Aircond LG (Penghawa Dingin)',sub:'Harga bulanan sebenar: promosi 9 bulan pertama, kemudian harga biasa.',
   more:'Pemasangan, pilih berapa HP, cara memohon',promoLbl:'/bln · 9 bln pertama',after:'kemudian',
   instH:'Apa yang dilindungi pemasangan',inst:['Dipasang oleh pemasang yang dilantik LG','Termasuk paip kuprum sehingga 10 kaki','Paip tambahan dan trunking dicaj terus oleh pemasang (jumlah disahkan sebelum kerja bermula)'],
@@ -3646,7 +3650,7 @@ var T={
   stepH:'Cara memohon',steps:['WhatsApp saiz bilik dan kawasan anda','Kami cadangkan unit dan hantar pautan permohonan','Selepas diluluskan, kami atur tarikh pemasangan'],
   priceNote:'Promosi hanya untuk 9 bulan pertama, kemudian harga biasa. Terma & syarat terpakai.',
   cta:'💬 Tolong pilihkan',ctaMsg:'Hi Kelvin, saya nak pasang aircond. Saiz bilik lebih kurang ___ kps, kawasan ___. Yang mana anda cadangkan?',
-  trust:'Perunding Langganan LG Bertauliah · ID M260389 · Ipoh, Perak'}
+  trust:'Perunding Langganan LG Bertauliah · ID M260389 · Ipoh, Perak',pageLink:'Semua harga aircond & soalan lazim →',pageUrl:'/ms/aircond-ipoh/'}
 };
 function lang(){try{var l=localStorage.getItem('lg-lang')||'en';return T[l]?l:'en'}catch(e){return 'en'}}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
@@ -3662,6 +3666,7 @@ function render(){
  $('acStepList').innerHTML=d.steps.map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
  var cta=$('acCta');cta.textContent=d.cta;
  cta.href='https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent(d.ctaMsg);
+ var pl=$('acPageLink');if(pl){pl.textContent=d.pageLink;pl.href=d.pageUrl;}
  var rows=[];
  if(typeof productData!=='undefined'){
   productData.forEach(function(p,idx){
@@ -4916,14 +4921,15 @@ document.addEventListener('DOMContentLoaded',function(){
 .ipoh-local p{font-size:.8rem;line-height:1.6;color:#4c5566;margin:0}
 .ipoh-local-contact{margin-top:12px;font-size:.8rem;color:#10131c}
 .ipoh-local-contact a{color:#c41e3a;font-weight:700;text-decoration:none}
+.ipoh-local .ipoh-link{margin-top:6px}.ipoh-local .ipoh-link a{color:#c41e3a;font-weight:700;text-decoration:none}
 </style>
 <section class="ipoh-local" id="ipohLocal">
 <div class="ipoh-local-card">
 <h2>📍 LG Aircond &amp; Water Purifier Subscription in Ipoh, Perak</h2>
 <div class="ipoh-local-grid">
-<div lang="en"><h3>Ipoh &amp; Perak</h3><p>Kelvin Chan is an independent LG Subscribe consultant based in Ipoh, Perak (consultant ID M260389). Get an LG aircond, water purifier or other home appliance on a monthly plan, installed by LG-authorized installers, with servicing plans available. Serving Ipoh Garden, Canning Garden, Bercham, Menglembu, Gunung Rapat, Simpang Pulai, Tambun, Pasir Puteh, Silibin, Chemor and the rest of Perak, plus customers across Malaysia.</p></div>
-<div lang="zh"><h3>怡保冷气、滤水机月付订阅</h3><p>Kelvin Chan 是驻怡保的独立 LG Subscribe 订阅顾问（顾问编号 M260389）。LG 冷气、滤水机等家电可以每月付款订阅，由 LG 授权师傅安装，也有保养配套可选。服务怡保花园、坚宁园、巴占、万里望、九洞、新邦波赖、打扪等怡保各区及霹雳州各地，也服务全马客户。</p></div>
-<div lang="ms"><h3>Langganan Aircond &amp; Penapis Air LG di Ipoh</h3><p>Kelvin Chan ialah perunding LG Subscribe bebas yang berpangkalan di Ipoh, Perak (ID perunding M260389). Dapatkan aircond, penapis air dan perkakas rumah LG secara bayaran bulanan, dipasang oleh pemasang yang diiktiraf LG, dengan pelan servis tersedia. Melayan pelanggan di Ipoh Garden, Canning Garden, Bercham, Menglembu, Gunung Rapat, Simpang Pulai, Tambun dan seluruh Perak, serta seluruh Malaysia.</p></div>
+<div lang="en"><h3>Ipoh &amp; Perak</h3><p>Kelvin Chan is an independent LG Subscribe consultant based in Ipoh, Perak (consultant ID M260389). Get an LG aircond, water purifier or other home appliance on a monthly plan, installed by LG-authorized installers, with servicing plans available. Serving Ipoh Garden, Canning Garden, Bercham, Menglembu, Gunung Rapat, Simpang Pulai, Tambun, Pasir Puteh, Silibin, Chemor and the rest of Perak, plus customers across Malaysia.</p><p class="ipoh-link"><a href="/aircond-ipoh/">LG aircond in Ipoh: monthly prices &amp; FAQ &rarr;</a></p></div>
+<div lang="zh"><h3>怡保冷气、滤水机月付订阅</h3><p>Kelvin Chan 是驻怡保的独立 LG Subscribe 订阅顾问（顾问编号 M260389）。LG 冷气、滤水机等家电可以每月付款订阅，由 LG 授权师傅安装，也有保养配套可选。服务怡保花园、坚宁园、巴占、万里望、九洞、新邦波赖、打扪等怡保各区及霹雳州各地，也服务全马客户。</p><p class="ipoh-link"><a href="/zh/aircond-ipoh/">怡保 LG 冷气月付：价钱与常见问题 &rarr;</a></p></div>
+<div lang="ms"><h3>Langganan Aircond &amp; Penapis Air LG di Ipoh</h3><p>Kelvin Chan ialah perunding LG Subscribe bebas yang berpangkalan di Ipoh, Perak (ID perunding M260389). Dapatkan aircond, penapis air dan perkakas rumah LG secara bayaran bulanan, dipasang oleh pemasang yang diiktiraf LG, dengan pelan servis tersedia. Melayan pelanggan di Ipoh Garden, Canning Garden, Bercham, Menglembu, Gunung Rapat, Simpang Pulai, Tambun dan seluruh Perak, serta seluruh Malaysia.</p><p class="ipoh-link"><a href="/ms/aircond-ipoh/">Aircond LG Ipoh: harga bulanan &amp; soalan lazim &rarr;</a></p></div>
 </div>
 <div class="ipoh-local-contact">💬 WhatsApp Kelvin: <a href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20in%20Ipoh%20and%20want%20to%20ask%20about%20LG%20aircond%20%2F%20appliance%20subscription.">011-7606 0833</a> · Ipoh, Perak</div>
 </div>
