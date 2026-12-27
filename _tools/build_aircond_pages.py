@@ -334,6 +334,7 @@ def wa(msg):
 
 def build(lang, items):
     t = T[lang]
+    home = "/" if lang == "en" else f"/?lang={lang}"   # home page opens in the same language
     min_price = min(items, key=lambda i: i["price_num"])["price"]
     offs = {i["off"] for i in items}
     diffs = {int(re.sub(r"\D", "", i["p6"])) - i["price_num"] for i in items if i["p6"]}
@@ -363,7 +364,7 @@ def build(lang, items):
             f'<div class="card-b"><p class="hp">{e(hp)}</p><h3>{e(it["heading"])}</h3>'
             f'<p class="price"><b>{e(it["price"])}</b>{e(t["per"])}</p>{promo}'
             f'<div class="actions"><a class="btn-sm wa" href="{e(wa(t["ask_msg"].format(model=it["name"])))}">{e(t["ask"])}</a>'
-            f'<a class="btn-sm ghost" href="/#detail-{it["idx"]}">{e(t["details"])}</a></div>'
+            f'<a class="btn-sm ghost" href="{home}#detail-{it["idx"]}">{e(t["details"])}</a></div>'
             f'</div></article>'
         )
 
@@ -422,7 +423,7 @@ if(a&&a.href&&a.href.indexOf('api.whatsapp.com')!==-1){{gtag('event','conversion
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="/"><img src="/images/logo1.png" alt="Kelvin Chan – LG Subscribe" width="156" height="26"></a>
+<a class="brand" href="{home}"><img src="/images/logo1.png" alt="Kelvin Chan – LG Subscribe" width="156" height="26"></a>
 <nav class="langs" aria-label="Language">{langs}</nav>
 </div></header>
 <main class="wrap">
@@ -459,7 +460,7 @@ if(a&&a.href&&a.href.indexOf('api.whatsapp.com')!==-1){{gtag('event','conversion
 <p><strong>{e(t['footer_who'])}</strong></p>
 <p>WhatsApp {WA_DISPLAY}</p>
 <p>{e(t['footer_note'])}</p>
-<nav><a href="/">{e(t['home'])}</a>{langs}</nav>
+<nav><a href="{home}">{e(t['home'])}</a>{langs}</nav>
 </div></footer>
 <a class="wa-float" href="{e(pick)}">{e(t['float_cta'])}</a>
 </body>
