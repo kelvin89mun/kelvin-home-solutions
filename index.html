@@ -2833,8 +2833,6 @@
 <a href="#products" onclick="event.preventDefault(); showMainContent(); filterProducts('washer'); closeMenu();">Washing Machines</a>
 <a href="#products" onclick="event.preventDefault(); showMainContent(); filterProducts('fridge'); closeMenu();">Refrigerators</a>
 <a href="#products" onclick="event.preventDefault(); showMainContent(); filterProducts('ac'); closeMenu();">Air Conditioners</a>
-<a href="#products" onclick="event.preventDefault(); showMainContent(); filterProducts('tv'); closeMenu();">TV &amp; Audio</a>
-<a href="#products" onclick="event.preventDefault(); showMainContent(); filterProducts('other'); closeMenu();">Other</a>
 </div>
 </div>
 
@@ -2878,7 +2876,7 @@
         <div class="hero-split-intro">
             <div class="hero-eyebrow" data-i18n="hero_eyebrow">Authorized LG Subscription Consultant</div>
             <h1 data-i18n="hero_title">LG Aircond &amp; Home Appliance Subscription in Ipoh</h1>
-            <p class="hero-split-lead" data-i18n="hero_subtitle">Aircond, fridges, washers, TVs, water &amp; air purifiers &mdash; free installation and free maintenance included. Based in Ipoh, Perak, serving all of Malaysia.</p>
+            <p class="hero-split-lead" data-i18n="hero_subtitle">Water &amp; air purifiers, washers, fridges and aircond &mdash; free installation and free maintenance included. Based in Ipoh, Perak, serving all of Malaysia.</p>
         </div>
         <div class="hero-split-actions">
             <div class="hero-split-cta-row">
@@ -2924,6 +2922,14 @@ window.lgPromoNote = function (product, unitText) {
             ms: 'Jimat ' + product.contractOff + '/bulan sepanjang pelan \u00b7 sehingga ' + product.contractSave
         }[l] || (product.contractOff + '/mth off the whole plan \u00b7 save up to ' + product.contractSave);
     }
+    if (product.promoMonths) {
+        var pm = String(product.promoMonths);
+        return {
+            en: '88% off first ' + pm + ' months, then ' + old + unit,
+            zh: '\u5934 ' + pm.replace(' or ', ' \u6216 ') + ' \u4e2a\u6708 88% off\uff0c\u4e4b\u540e ' + old + unit,
+            ms: '88% off ' + pm.replace(' or ', ' atau ') + ' bulan pertama, kemudian ' + old + unit
+        }[l] || ('88% off first ' + pm + ' months, then ' + old + unit);
+    }
     var m = String(product.promo || '').match(/(\d+)\s*months?/i);
     if (m) {
         return {
@@ -2957,172 +2963,44 @@ window.lgPromoNote = function (product, unitText) {
 <button class="category-btn" data-category="washer" onclick="filterProducts('washer')">Washer</button>
 <button class="category-btn" data-category="fridge" onclick="filterProducts('fridge')">Fridge</button>
 <button class="category-btn" data-category="ac" onclick="filterProducts('ac')">AC</button>
-<button class="category-btn" data-category="tv" onclick="filterProducts('tv')">TV</button>
-<button class="category-btn" data-category="other" onclick="filterProducts('other')">Other</button>
 
 </div>
 </div>
 <script>
         // ===== Product Detail Functions - Subpage Style =====
-        // NOTE: aircond prices here also feed /aircond-ipoh/, /zh/aircond-ipoh/ and /ms/aircond-ipoh/.
-        // After changing them, run: python3 _tools/build_aircond_pages.py
+        // NOTE: productData and the product cards are generated from _tools/products.json.
+        // To change models or prices, edit that file and run: python3 _tools/build_products.py
+        // (it also rebuilds /aircond-ipoh/, /zh/aircond-ipoh/ and /ms/aircond-ipoh/).
         const productData = [
-        {category:'water',badge:'WATER',title:'LG PuriCare Water Purifier WD516AN',img:'https://subscribe-smarthome.com/images/LG%20PuriCare%20Water%20Purifier%20WD516AN.jpeg',gallery:[
-            'https://subscribe-smarthome.com/images/LG%20PuriCare%20Water%20Purifier%20WD516AN.jpeg',
-            'https://subscribe-smarthome.com/images/wpa18.jpg',
-            'https://subscribe-smarthome.com/images/WaterPurifiers.jpg',
-            'https://subscribe-smarthome.com/images/wd516an-silver.jpg',
-            'https://subscribe-smarthome.com/images/wd516an-navy.jpg'
-        ],videos:[
-            'https://subscribe-smarthome.com/images/wpav2.mp4',
-            'https://subscribe-smarthome.com/images/wpav3.mp4'
-        ],imgAlt:'LG PuriCare Water Purifier WD516AN',desc:'Tankless design with 4-stage filtration and UV sterilization. Hot, cold & ambient water. 170mm super slim fits any kitchen.',features:["4-Stage Filter", "UV Sterilization", "Auto Moving Tap", "7-Year Warranty"],price:'RM17',oldPrice:'RM70',outright:'RM3,200',promo:'12 months 77% OFF',save:'Save up to RM636',badges:['WQA Gold Seal','Hot Cold & Ambient Water','Auto Sterilization','LG ThinQ'],colorsNote:'White / Silver / Navy Blue',limited:true,specs:{'FILTER':[['Type','UF (Ultra Filtration)'],['Stage','4-Stage All Puri Filter System — 1st: removes 9 heavy metals; 2nd: removes germs & fine particles; 3rd: removes Norovirus (99.99%); 4th: removes harmful contaminants']],'COLOR':[['Color','Silver']],'WATER SUPPLY':[['Ambient','Instant'],['Hot','Instant'],['Cold','Instant']],'MAINTENANCE':[['Service Type','Self-Service / Regular Visit']],'DIMENSION':[['Dimension (WxHxD, mm) – with Tray','170 x 419 x 550'],['Dimension (WxHxD, mm) – without Tray','170 x 419 x 410']],'CONVENIENCE':[['Hot Water Control','40°C, 75°C, 85°C'],['Volume Control','120ml, 250ml, 500ml, 1000ml'],['Others','Efficient energy saving; 4-directions moving tap (up/down auto, left/right); child safety lock; 17cm slim design; flexible installation (horizontal/vertical); filter change alert; voice guidance; LG ThinQ™']],'COMPRESSOR':[['Compressor','Smart Inverter Compressor (10-Year Warranty)']],'HYGIENE':[['Hygiene','Total self-service — auto sterilization (internal & outlet), easy filter replacement, filter subscription, UV-LED sterilization, stainless steel water pipe']]},wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I\'m%20interested%20in%20LG%20PuriCare%20Water%20Purifier%20WD516AN'},
-        {category:'water',badge:'WATER',title:'LG Undersink Water Purifier WU525BS',img:'https://subscribe-smarthome.com/images/LG%20Undersink%20Water%20Purifier%20WU525BS.jpeg',gallery:[
-            'https://subscribe-smarthome.com/images/LG%20Undersink%20Water%20Purifier%20WU525BS.jpeg',
-            'https://subscribe-smarthome.com/images/Undersink-Flyer.png',
-            'https://subscribe-smarthome.com/images/Undersink.jpg',
-            'https://subscribe-smarthome.com/images/wu525bs-black.jpg'
-        ],imgAlt:'LG Undersink Water Purifier WU525BS',desc:'9-month 50% off promo: RM110 → RM55/month, T&C apply. Sleek undersink design with modern faucet. 4-stage filtration.',features:["9-Month 50% Off", "Hot Cold Ambient", "LG ThinQ", "7-Year Warranty"],price:'RM55',outright:'RM5,200',promo:'9 months 50% OFF',oldPrice:'RM110',save:'Save up to RM495',badges:['WQA Gold Seal','Hot Cold & Ambient Water','Auto Sterilization','LG ThinQ'],limited:true,specs:{'GENERAL':[['Color','Solid Black'],['Design','No'],['Flexible Installation','No'],['Installation Type','Under-Sink Type'],['Product Dimension (WxHxD, mm)','170 x 420 x 410'],['Faucet (ØxHxD, mm)','48 x 264 x 188'],['Display Function','No'],['Water Supply','Instant']],'PERFORMANCE & FUNCTIONS':[['Filters','Pre Carbon Block Plus Filter, Ultra Filtration (Virus Reduction)'],['Digital Sterilizing Care','Yes'],['Filter Change Indicator','Yes'],['Voice Guidance','No'],['4-Directions Moving Tap','No'],['Child Safety Lock','Yes'],['Volume Control (mL)','120, 250, 500'],['Heating Method','Induction Heater'],['Hot Water Temperature Control (°C)','85, 75, 40'],['Filter Type','UF'],['Internal Sterilize (Auto)','Yes'],['Internal Sterilize (Auto/Manual)','Yes'],['Inverter Compressor (10-Year Warranty)','Yes'],['Maintenance Method','Visit Care Service (Every 6 Months) / Self-Service (No Visit)'],['Outlet Sterilize (Manual)','Yes'],['180° Rotating Tap','No'],['Up-Down Moving Tap','No']],'SMART TECHNOLOGY':[['ThinQ (Wi-Fi)','Yes']]},wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I\'m%20interested%20in%20LG%20Undersink%20Water%20Purifier%20WU525BS'},
-        {category:'water',badge:'WATER',title:'LG Objet Collection (4 Colors) WD518AN',img:'https://subscribe-smarthome.com/images/LG%20Objet%20Collection%20(4%20Colors)%20WD518AN.jpeg',gallery:[
-            'https://subscribe-smarthome.com/images/LG%20Objet%20Collection%20(4%20Colors)%20WD518AN.jpeg',
-            'https://subscribe-smarthome.com/images/wpc6.jpg',
-            'https://subscribe-smarthome.com/images/ObjetCollection2.jpg',
-            'https://subscribe-smarthome.com/images/wd518an-pink.jpg',
-            'https://subscribe-smarthome.com/images/wd518an-white.jpg',
-            'https://subscribe-smarthome.com/images/wd518an-beige.jpg',
-            'https://subscribe-smarthome.com/images/wd518an-grey.jpg'
-        ],videos:[
-            'https://subscribe-smarthome.com/images/wpcv5.webm',
-            'https://subscribe-smarthome.com/images/wpcv6.webm',
-            'https://subscribe-smarthome.com/images/wpcv2.mp4'
-        ],imgAlt:'LG Objet Collection (4 Colors) WD518AN',desc:'12-month 77% off promo: RM70 → RM17/month, T&C apply. Available in 5 elegant colors: Calming Pink, Calming Blue, Calming Gray, Calming White, and Calming Beige. UV auto sterilization with instant hot water.',features:["12-Month 77% Off", "Instant Hot Water", "UV Auto Sterilization", "7-Year Warranty"],price:'RM17',oldPrice:'RM70',outright:'RM3,200',promo:'12 months 77% OFF',tnc:true,specs:{'GENERAL':[['Color','Cream Gray'],['Design','17cm Slim Design'],['Flexible Installation','Yes'],['Installation Type','Desk Type'],['Product Dimension (WxHxD, mm)','168 x 398 x 400'],['Faucet (ØxHxD, mm)','No'],['Display Function','No'],['Water Supply','Instant']],'PERFORMANCE & FUNCTIONS':[['Filters','Pre Carbon Block+ (9 Heavy Metal Removal), Ultra Filtration (Virus Removal)'],['Digital Sterilizing Care','No'],['Filter Change Indicator','Yes'],['Voice Guidance','Yes'],['4-Directions Moving Tap','No'],['Child Safety Lock','Yes'],['Volume Control (mL)','120, 250, 500, 1000'],['Heating Method','Induction Heater'],['Hot Water Temperature Control (°C)','85, 75, 40'],['Filter Type','UF'],['Internal Sterilize (Auto)','Yes'],['Internal Sterilize (Auto/Manual)','No'],['Inverter Compressor (10-Year Warranty)','Yes'],['Maintenance Method','Visit Care Service (Every 3 Months) / Self-Service (No Visit)'],['Outlet Sterilize (Manual)','Yes'],['180° Rotating Tap','No'],['Up-Down Moving Tap','Yes']],'SMART TECHNOLOGY':[['ThinQ (Wi-Fi)','Yes']]},wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I\'m%20interested%20in%20LG%20Objet%20Collection%20(4%20Colors)%20WD518AN'},
-        {category:'air',badge:'AIR',title:'16L Dual Inverter Dehumidifier DD16GM',img:'https://subscribe-smarthome.com/images/16L%20Dual%20Inverter%20Dehumidifier%20DD16GM.jpeg',gallery:[
-            'https://subscribe-smarthome.com/images/16L%20Dual%20Inverter%20Dehumidifier%20DD16GM.jpeg',
-            
-            'https://subscribe-smarthome.com/images/dd16gm-1.jpg',
-            'https://subscribe-smarthome.com/images/dd16gm-2.jpg'
-        ],imgAlt:'16L Dual Inverter Dehumidifier DD16GM',desc:'Dual Inverter Compressor with compact design. Hidden handle & cord.',features:["Dual Inverter", "Compact Design", "LG ThinQ", "7-Year Warranty"],price:'RM35',oldPrice:'RM70',outright:'RM3,000',promo:'9 months 50% OFF',plans:[['7-Year Self-Service Plan','RM70','RM35','50% off first 9 months']],wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I\'m%20interested%20in%2016L%20Dual%20Inverter%20Dehumidifier%20DD16GM'},
-        {category:'air',badge:'AIR',title:'LG Alpha Pet Single Booster AS65GDBY0',img:'https://subscribe-smarthome.com/images/LG%20PuriCare%20360%20Alpha%20Pet%20Single%20Beige.jpeg',gallery:['https://subscribe-smarthome.com/images/LG%20PuriCare%20360%20Alpha%20Pet%20Single%20Beige.jpeg',
-            'https://subscribe-smarthome.com/images/AlphaPetSingle.jpg',
-            'https://subscribe-smarthome.com/images/alphapet-single-1.jpg',
-            'https://subscribe-smarthome.com/images/alphapet-single-2.jpg'
-        ],imgAlt:'LG Alpha Pet Single Booster AS65GDBY0',desc:'September offer: RM5/month off for the whole contract — RM70/month on the 7-year self-service plan (normal RM75), save up to RM420. T&C apply. PuriCare 360° with HEPA H13, PM 1.0 sensor, UVnano and Clean Booster.',features:["Covers 61 m\u00b2 (~660 sqft)", "PM 1.0 Filtration", "Single Booster", "Pet Mode", "7-Year Warranty"],price:'RM70',oldPrice:'RM75',outright:'RM3,550',contractOff:'RM5',contractSave:'RM420',save:'Save up to RM420',plans:[['7-Year Self Service','RM75','RM70','Save RM420 over the contract'],['7-Year Regular Visit','RM95','RM90','Save RM420 over the contract'],['5-Year Self Service','RM105','RM100','Save RM300 over the contract'],['5-Year Regular Visit','RM125','RM120','Save RM300 over the contract']],wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I\'m%20interested%20in%20LG%20Alpha%20Pet%20Single%20Booster%20AS65GDBY0'},
-        {category:'air',badge:'AIR',title:'LG Alpha Pet Double Booster AS10GDBY0',img:'https://subscribe-smarthome.com/images/LG%20Alpha%20Pet%20Double%20Booster%20AS10GDBY0.jpeg',gallery:[
-            'https://subscribe-smarthome.com/images/LG%20Alpha%20Pet%20Double%20Booster%20AS10GDBY0.jpeg',
-            'https://subscribe-smarthome.com/images/AlphaPetDouble.jpg',
-            'https://subscribe-smarthome.com/images/alphapet-double-1.jpg',
-            'https://subscribe-smarthome.com/images/alphapet-double-2.jpg',
-            'https://subscribe-smarthome.com/images/alphapet-double-3.jpg'
-        ],imgAlt:'LG Alpha Pet Double Booster AS10GDBY0',desc:'Advanced air purifier for pet owners with Double Booster technology.',features:["Covers 104 m\u00b2 (~1,120 sqft)", "PM 1.0 Filtration", "Double Booster", "Pet Mode", "7-Year Warranty"],price:'RM53',oldPrice:'RM105',outright:'RM4,600',plans:[['7-Year Self-Service Plan','RM105','RM53','50% off first 9 months']],wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I\'m%20interested%20in%20LG%20Alpha%20Pet%20Double%20Booster%20AS10GDBY0'},
-        {category:'air',badge:'AIR',title:'LG Cat Tower Air Purifier AS25GCBZ0',img:'https://subscribe-smarthome.com/images/LG%20Cat%20Tower%20Air%20Purifier%20AS25GCBZ0.jpeg',gallery:[
-            'https://subscribe-smarthome.com/images/LG%20Cat%20Tower%20Air%20Purifier%20AS25GCBZ0.jpeg',
-            'https://subscribe-smarthome.com/images/CatTower.jpg',
-            'https://subscribe-smarthome.com/images/cattower-1.jpg',
-            'https://subscribe-smarthome.com/images/cattower-2.jpg'
-        ],imgAlt:'LG Cat Tower Air Purifier AS25GCBZ0',desc:'9-month 50% off promo: RM70 → RM35/month, T&C apply. Unique air purifier with built-in cat resting platform. 550sf coverage.',features:["Covers 51 m\u00b2 (~550 sqft)", "PM 1.0 Filtration", "Cat Platform", "9-Month 50% Off"],price:'RM35',oldPrice:'RM70',outright:'RM3,200',promo:'9 months 50% OFF',plans:[['7-Year Self-Service Plan','RM70','RM35','50% off first 9 months']],wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I\'m%20interested%20in%20LG%20Cat%20Tower%20Air%20Purifier%20AS25GCBZ0'},
-        {category:'washer',badge:'WASHER',title:'LG WashTower 14KG/10KG WT1410NHB',img:'https://subscribe-smarthome.com/images/LG%20WashTower%2014KG%2010KG%20WT1410NHB.jpeg',gallery:[
-            'https://subscribe-smarthome.com/images/LG%20WashTower%2014KG%2010KG%20WT1410NHB.jpeg',
-            'https://subscribe-smarthome.com/images/WashTower14KGW10KWD.jpg',
-            'https://subscribe-smarthome.com/images/WashTower1410.jpg',
-            'https://subscribe-smarthome.com/images/washtower-1.jpg',
-            'https://subscribe-smarthome.com/images/washtower-2.jpg',
-            'https://subscribe-smarthome.com/images/washtower-3.jpg'
-        ],imgAlt:'LG WashTower 14KG/10KG WT1410NHB',desc:'Premium stacked washer dryer tower with AI DD technology. TurboWash 360°.',features:["AI DD", "TurboWash 360\u00b0", "Steam+", "5-Year Warranty"],price:'RM169',oldPrice:'RM210',outright:'RM8,899',specs:{'CAPACITY':[['Max Wash Capacity (kg)','14'],['Max Dry Capacity (kg)','10']],'CONTROL & DISPLAY':[['Display Type','Full Touch LED'],['Door Lock Indication (Washer)','Yes'],['Delay Timer','No']],'DIMENSIONS & WEIGHTS':[['Product Dimensions (WxHxD, mm)','600 x 1655 x 660'],['Weight (kg)','128.0']],'FEATURES (WASHER)':[['Type','Front Load Washer'],['6 Motion DD','Yes'],['AI DD','Yes'],['Inverter Direct Drive','Yes'],['Steam','Yes'],['TurboWash 360°','Yes'],['Stainless Steel Drum','Yes'],['Water Level','Auto'],['Water Feed','Cold Only'],['Auto Restart','Yes']],'FEATURES (DRYER)':[['Type','Condenser Dryer (Ventless)'],['DUAL Inverter Heat Pump','Yes'],['Heat Source Type','Heat Pump Electric'],['Dual Dry','Yes'],['Sensor Dry','Yes'],['Auto Cleaning Condenser','Yes'],['Dual Lint Filter','Yes']],'AVAILABLE PROGRAMS (WASHER)':[['Programs','Cotton, AI Wash, Delicates, Duvet, Easy Care, Gentle Care, Mix (Mixed Fabric), Quick Wash, Rinse+Spin, Tub Clean, Wool (Hand/Wool), Downloaded Cycle']],'AVAILABLE PROGRAMS (DRYER)':[['Programs','Cotton, Allergy Care, Delicates, Downloaded Cycle, Duvet, Mix (Mixed Fabric), Quick Dry, Refresh']],'MATERIAL & FINISH':[['Body Color','Platinum Black'],['Door Type','Black Tinted Tempered Glass Cover']],'SMART TECHNOLOGY':[['ThinQ (Wi-Fi)','Yes'],['Smart Diagnosis','Yes'],['Remote Start and Cycle Monitor','Yes'],['Tub Clean Coach (Washer)','Yes'],['WashTower Smart Pairing','Yes']]},wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I\'m%20interested%20in%20LG%20WashTower%2014KG/10KG%20WT1410NHB'},
-        {category:'washer',badge:'WASHER',title:'LG WashTower 25KG/20KG WT2520NHEGR',img:'https://subscribe-smarthome.com/images/LG%20WashTower%2025KG%2020KG%20WT2520NHEGR.jpeg',gallery:[
-            'https://subscribe-smarthome.com/images/LG%20WashTower%2025KG%2020KG%20WT2520NHEGR.jpeg',
-            'https://subscribe-smarthome.com/images/WashTower25KGW20KGD.jpg',
-            'https://subscribe-smarthome.com/images/WashTower2520.jpg',
-            'https://subscribe-smarthome.com/images/washtower2520-1.jpg'
-        ],imgAlt:'LG WashTower 25KG/20KG WT2520NHEGR',desc:'Extra large capacity washer dryer tower. 25KG wash & 20KG dry capacity.',features:["AI DD", "25KG Wash", "20KG Dry", "5-Year Warranty"],price:'RM199',oldPrice:'RM280',outright:'RM11,999',wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I\'m%20interested%20in%20LG%20WashTower%2025KG/20KG%20WT2520NHEGR'},
-        {category:'washer',badge:'WASHER',title:'LG AI DD 15KG Wash 8KG Dry F2515RNTKAR',img:'https://subscribe-smarthome.com/images/LG%20AI%20DD%2015KG%20Wash%208KG%20Dry%20F2515RNTKAR.jpeg',gallery:['https://subscribe-smarthome.com/images/LG%20AI%20DD%2015KG%20Wash%208KG%20Dry%20F2515RNTKAR.jpeg',
-            'images/59.png',
-            
-            'https://subscribe-smarthome.com/images/AIDD15KGWash8KGDry.jpg',
-            'https://subscribe-smarthome.com/images/AIDD15KGWash8KGDry.jpg',
-            'https://subscribe-smarthome.com/images/aidd15kg-1.jpg',
-            'https://subscribe-smarthome.com/images/aidd15kg-2.jpg',
-            'https://subscribe-smarthome.com/images/aidd15kg-3.jpg',
-            'https://subscribe-smarthome.com/images/aidd15kg-4.jpg'
-        ],imgAlt:'LG AI DD 15KG Wash 8KG Dry F2515RNTKAR',desc:'77% off first 12 months, T&C apply. Plans: 7-Yr Combine RM85 → RM20/mth · 5-Yr Regular Visit RM115 → RM27/mth · 5-Yr Combine RM105 → RM25/mth.',features:["AI DD", "15KG Wash", "8KG Dry", "5-Year Warranty"],price:'RM20',oldPrice:'RM85',outright:'RM5,399',wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I\'m%20interested%20in%20LG%20AI%20DD%2015KG%20Wash%208KG%20Dry%20F2515RNTKAR'},
-        {category:'washer',badge:'WASHER',title:'LG AI DD 20KG Washing Machine F2520SNEKR',img:'https://subscribe-smarthome.com/images/LG%20AI%20DD%2020KG%20Washing%20Machine%20F2520SNEKR.jpeg',gallery:[
-            'https://subscribe-smarthome.com/images/LG%20AI%20DD%2020KG%20Washing%20Machine%20F2520SNEKR.jpeg',
-            'https://subscribe-smarthome.com/images/AIDD20KG.jpg',
-            'https://subscribe-smarthome.com/images/aidd20kg-1.jpg',
-            'https://subscribe-smarthome.com/images/aidd20kg-2.jpg',
-            'https://subscribe-smarthome.com/images/aidd20kg-3.jpg',
-            'https://subscribe-smarthome.com/images/aidd20kg-4.jpg'
-        ],imgAlt:'LG AI DD 20KG Washing Machine F2520SNEKR',desc:'77% off first 12 months: RM120 → RM23/mth (best plan), T&C apply. Multiple plans available — WhatsApp for the full plan table.',features:["AI DD", "20KG Capacity", "Turbo 360\u00b0", "5-Year Warranty"],price:'RM23',oldPrice:'RM120',outright:'RM5,999',wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I\'m%20interested%20in%20LG%20AI%20DD%2020KG%20Washing%20Machine%20F2520SNEKR'},
-        {category:'washer',badge:'WASHER',title:'LG Heat Pump Dryer 10KG RX10VHP3KR',img:'https://subscribe-smarthome.com/images/LG%20Heat%20Pump%20Dryer%2010KG%20RX10VHP3KR.jpeg',gallery:[
-            'https://subscribe-smarthome.com/images/LG%20Heat%20Pump%20Dryer%2010KG%20RX10VHP3KR.jpeg',
-            'https://subscribe-smarthome.com/images/AIDD105KG.jpg',
-            'https://subscribe-smarthome.com/images/aidd105kg-1.jpg',
-            'https://subscribe-smarthome.com/images/aidd105kg-2.jpg',
-            'https://subscribe-smarthome.com/images/aidd105kg-3.jpg'
-        ],imgAlt:'LG Heat Pump Dryer 10KG RX10VHP3KR',desc:'10kg Dual Inverter Heat Pump dryer in Black. Promo from RM140 → RM65/mth, T&C apply. Multiple plans available.',features:["10KG Heat Pump", "Dual Inverter", "Gentle Drying", "LG ThinQ"],price:'RM65',oldPrice:'RM140',outright:'RM3,899',wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I\'m%20interested%20in%20LG%20Heat%20Pump%20Dryer%2010KG%20RX10VHP3KR'},
-        {category:'fridge',badge:'FRIDGE',title:'LG Door In Door Fridge 635L GC-J257SQNW',img:'https://subscribe-smarthome.com/images/LG%20Door%20In%20Door%20Fridge%20635L%20GC-J257SQNW.jpeg',gallery:[
-            'https://subscribe-smarthome.com/images/LG%20Door%20In%20Door%20Fridge%20635L%20GC-J257SQNW.jpeg',
-            'images/51.png',
-            'https://subscribe-smarthome.com/images/FridgeDoorInDoor635L.jpg'
-        ],imgAlt:'LG Door In Door Fridge 635L GC-J257SQNW',desc:'9-month 50% off promo: RM130 → RM65/month, T&C apply. Premium side-by-side refrigerator with Door In Door convenience. 635L capacity.',features:["9-Month 50% Off", "Door In Door", "635L Capacity", "Water Dispenser"],price:'RM65',oldPrice:'RM130',outright:'RM5,299',specs:{'BASIC SPEC':[['Product Type','Side by Side']],'CONTROL & DISPLAY':[['Door Alarm','Yes'],['Internal LED Display','LED Display'],['Express Freeze','Yes']],'DIMENSIONS & WEIGHT':[['Product Dimension (WxHxD, mm)','913 x 1790 x 735'],['Product Weight (kg)','121'],['Packing Weight (kg)','131']],'FEATURES':[['Door Cooling+','Yes'],['Door-in-Door','Yes'],['LINEAR Cooling','Yes'],['InstaView','No']],'ICE & WATER SYSTEM':[['Ice & Water Dispenser','Cube & Crushed Ice'],['Water Only Dispenser','External'],['Automatic Ice Maker','Yes (Spaceplus)'],['Plumbing','No plumbing required']],'MATERIAL & FINISH':[['Door (Material)','PET'],['Finish (Door)','Matte Black PCM'],['Handle Type','Pocket (Clad)']],'PERFORMANCE':[['Compressor Type','Smart Inverter Compressor (BLDC)'],['Energy Consumption (kWh/Year)','N/A']],'REFRIGERATOR COMPARTMENT':[['Door Basket (Transparent)','4'],['Shelf (Tempered Glass)','3'],['Vegetable Box','Yes (2)'],['Hygiene Fresh+','Yes'],['Refrigerator Light','Top LED']],'FREEZER COMPARTMENT':[['Door Basket (Transparent)','2'],['Shelf (Tempered Glass)','3'],['Drawer (Freezer)','2 Transparent'],['Freezer Light','Top LED']],'SMART TECHNOLOGY':[['ThinQ (Wi-Fi)','Yes'],['Smart Diagnosis','Yes']]},wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I\'m%20interested%20in%20LG%20Door%20In%20Door%20Fridge%20635L'},
-        {category:'fridge',badge:'FRIDGE',title:'LG Top Freezer Fridge 493L GN-B452PQBK',img:'https://subscribe-smarthome.com/images/LG%20Top%20Freezer%20Fridge%20493L%20GN-B452PQBK.jpeg',gallery:[
-            'https://subscribe-smarthome.com/images/LG%20Top%20Freezer%20Fridge%20493L%20GN-B452PQBK.jpeg',
-            'https://subscribe-smarthome.com/images/FridgeTopFreezer493L.jpg'
-        ],imgAlt:'LG Top Freezer Fridge 493L GN-B452PQBK',desc:'50% off promo: RM80 → RM40/mth (24-mth promo) or RM100 → RM50/mth (12-mth promo), T&C apply.',features:["Top Freezer", "493L Capacity", "Smart Inverter", "5-Year Warranty"],price:'RM40',oldPrice:'RM80',outright:'RM2,899',specs:{'BASIC SPEC':[['Product Type','Top Mount'],['Energy Consumption Grade','4 Star']],'CONTROL & DISPLAY':[['Door Alarm','Yes'],['External LED Display','Yes'],['Express Freeze','Yes'],['Express Cool','No']],'DIMENSIONS & WEIGHT':[['Product Dimension (WxHxD, mm)','700 x 1845 x 725'],['Product Weight (kg)','73'],['Packing Weight (kg)','80']],'FEATURES':[['Door Cooling+','Yes'],['Door-in-Door','No'],['LINEAR Cooling','Yes']],'ICE & WATER SYSTEM':[['Water Only Dispenser','External'],['Automatic Ice Maker','Yes (Spaceplus)']],'MATERIAL & FINISH':[['Door (Material)','VCM'],['Finish (Door)','Essence Matte Black'],['Handle Type','Horizontal Pocket with Chrome']],'PERFORMANCE':[['Compressor Type','Smart Inverter Compressor (BLDC)'],['Energy Consumption (kWh/Year)','397']],'REFRIGERATOR COMPARTMENT':[['Door Basket (Transparent)','1 Water Tank + 2 Full'],['Shelf (Tempered Glass)','2'],['Vegetable Box','Yes (1)'],['Hygiene Fresh+','No'],['Refrigerator Light','Top LED']],'FREEZER COMPARTMENT':[['Door Basket (Transparent)','2'],['Shelf (Tempered Glass)','1'],['Freezer Light','Top LED']],'SMART TECHNOLOGY':[['ThinQ (Wi-Fi)','Yes'],['Smart Diagnosis','Yes']]},wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I\'m%20interested%20in%20LG%20Top%20Freezer%20Fridge%20493L'},
-        {category:'ac',badge:'AC',title:'LG ArtCool 1.5 HP S3-Q12JARPA',img:'https://subscribe-smarthome.com/images/LG%20ArtCool%201.5%20HP%20S3-Q12JARPA.jpeg',gallery:[
-            'https://subscribe-smarthome.com/images/LG%20ArtCool%201.5%20HP%20S3-Q12JARPA.jpeg',
-            'https://subscribe-smarthome.com/images/ArtCool1.5HP.jpg',
-            'https://subscribe-smarthome.com/images/aca2.jpg',
-            'https://subscribe-smarthome.com/images/aca4.jpg',
-            'https://subscribe-smarthome.com/images/aca1.jpg'
-        ],videos:[
-            'https://subscribe-smarthome.com/images/acav1.mp4',
-            'https://subscribe-smarthome.com/images/acav2.mp4',
-            'https://subscribe-smarthome.com/images/acav3.mp4',
-            'https://subscribe-smarthome.com/images/acav4.mp4'
-        ],imgAlt:'LG ArtCool 1.5 HP S3-Q12JARPA',desc:'Premium wall-mounted AC with sleek mirror glass design. Plasmaster Ionizer++.',features:["Plasmaster Ionizer++", "1.5 HP", "Energy Saving", "5-Year Warranty"],price:'RM50',oldPrice:'RM100',outright:'RM3,089',specs:{'COOLING':[['4-Way Airflow','Up-Down / Left-Right'],['Airflow Direction Control (Left & Right)','Yes'],['Airflow Direction Control (Up & Down)','Yes (6 Steps)'],['Comfort Air','Yes'],['Fan Speed','6 Steps'],['Power Cooling','Yes']],'AIR PURIFYING':[['Ionizer','Yes']],'CONVENIENCE':[['Auto Restart','Yes'],['Fan Mode','Yes'],['Filter Alarm','N/A'],['Forced Switch Operation','Yes'],['Human Body Detecting','N/A'],['On/Off Reservation (24Hr)','Yes'],['Remote Controller','Yes'],['Smart Diagnosis','Yes'],['ThinQ (Wi-Fi)','Yes'],['Voice Control (3rd Party Device)','N/A']],'ENERGY SAVING':[['Active Energy Control','Yes'],['Energy Display','Yes'],['Energy Monitoring','Yes'],['ICA (I Control Ampere)','N/A']],'DESIGN':[['Color (Body)','White'],['Color (Discharge)','Black'],['Display','Number Display']],'FILTER':[['Allergy Filter','Yes'],['Fine Dust Filter','N/A']],'HYGIENE':[['Auto Cleaning','Yes']],'GENERAL':[['Cooling Capacity Max (W)','3957'],['Cooling Capacity Rated/Min (W)','3520 / 586'],['Cooling Power Consumption Rated/Min (W)','1030 / 200'],['HVAC Type','C/O'],['Indoor Unit Dimension WxHxD (mm)','837 x 308 x 192'],['Indoor Unit Weight (kg)','9.6'],['Outdoor Unit Dimension WxHxD (mm)','717 x 495 x 230'],['Outdoor Unit Weight (kg)','23.0'],['Product Type','Wall Mounted, Inverter'],['Rated Input Voltage','220–240V, 50Hz'],['Refrigerant Type','R32']],'DEHUMIDIFICATION':[['Dehumidification','Yes'],['Humidity Sensor','N/A']]},wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%20want%20to%20subscribe%20to%20LG%20ArtCool%201.5%20HP'},
-        {category:'ac',badge:'AC',title:'LG ArtCool 2.5 HP S3-Q24K2RPA',img:'https://subscribe-smarthome.com/images/LG%20ArtCool%202.5%20HP%20S3-Q24K2RPA.jpeg',gallery:[
-            'https://subscribe-smarthome.com/images/LG%20ArtCool%202.5%20HP%20S3-Q24K2RPA.jpeg',
-            'https://subscribe-smarthome.com/images/ArtCool2.5HP.jpg',
-            'https://subscribe-smarthome.com/images/aca2.jpg',
-            'https://subscribe-smarthome.com/images/aca4.jpg',
-            'https://subscribe-smarthome.com/images/aca1.jpg'
-        ],videos:[
-            'https://subscribe-smarthome.com/images/acav1.mp4',
-            'https://subscribe-smarthome.com/images/acav2.mp4',
-            'https://subscribe-smarthome.com/images/acav3.mp4',
-            'https://subscribe-smarthome.com/images/acav4.mp4'
-        ],imgAlt:'LG ArtCool 2.5 HP S3-Q24K2RPA',desc:'Premium wall-mounted AC with sleek mirror glass design. For larger rooms.',features:["Plasmaster Ionizer++", "2.5 HP", "Energy Saving", "5-Year Warranty"],price:'RM65',oldPrice:'RM130',outright:'RM5,599',specs:{'COOLING':[['4-Way Airflow','Up-Down / Left-Right'],['Airflow Direction Control (Left & Right)','Yes'],['Airflow Direction Control (Up & Down)','Yes (6 Steps)'],['Comfort Air','Yes'],['Fan Speed','6 Steps'],['Power Cooling','Yes']],'AIR PURIFYING':[['Ionizer','Yes']],'CONVENIENCE':[['Auto Restart','Yes'],['Fan Mode','Yes'],['Filter Alarm','N/A'],['Forced Switch Operation','Yes'],['Human Body Detecting','N/A'],['On/Off Reservation (24Hr)','Yes'],['Remote Controller','Yes'],['Smart Diagnosis','Yes'],['ThinQ (Wi-Fi)','Yes'],['Voice Control (3rd Party Device)','N/A']],'ENERGY SAVING':[['Active Energy Control','Yes'],['Energy Display','Yes'],['Energy Monitoring','Yes'],['ICA (I Control Ampere)','N/A']],'DESIGN':[['Color (Body)','White'],['Color (Discharge)','Black'],['Display','Number Display']],'FILTER':[['Allergy Filter','Yes'],['Fine Dust Filter','N/A']],'HYGIENE':[['Auto Cleaning','Yes']],'GENERAL':[['Cooling Capacity Max (W)','6975'],['Cooling Capacity Rated/Min (W)','6300 / 1114'],['Cooling Power Consumption Rated/Min (W)','1850 / 320'],['HVAC Type','C/O'],['Indoor Unit Dimension WxHxD (mm)','998 x 345 x 212'],['Indoor Unit Weight (kg)','11.9'],['Outdoor Unit Dimension WxHxD (mm)','870 x 650 x 330'],['Outdoor Unit Weight (kg)','42.5'],['Product Type','Wall Mounted, Inverter'],['Rated Input Voltage','220–240V, 50Hz'],['Refrigerant Type','R32']],'DEHUMIDIFICATION':[['Dehumidification','Yes'],['Humidity Sensor','N/A']]},wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%20want%20to%20subscribe%20to%20LG%20ArtCool%202.5%20HP'},
-        {category:'ac',badge:'AC',title:'LG DUALCOOL 1.0 HP S3-Q09JAPPA',img:'https://subscribe-smarthome.com/images/LG%20DUALCOOL%201.0%20HP%20S3-Q09JAPPA.jpeg',gallery:[
-            'https://subscribe-smarthome.com/images/LG%20DUALCOOL%201.0%20HP%20S3-Q09JAPPA.jpeg',
-            'https://subscribe-smarthome.com/images/DualCoolWithPurifier1HP.jpg',
-            'https://subscribe-smarthome.com/images/ac1.jpg',
-            'https://subscribe-smarthome.com/images/ac5.jpg',
-            'https://subscribe-smarthome.com/images/ac7.jpg'
-        ],videos:[
-            'https://subscribe-smarthome.com/images/acv2.webm',
-            'https://subscribe-smarthome.com/images/acv3.mp4',
-            'https://subscribe-smarthome.com/images/acv4.mp4'
-        ],imgAlt:'LG DUALCOOL 1.0 HP S3-Q09JAPPA',desc:'Wall-mounted AC with built-in air purification. Plasmaster Ionizer++.',features:["Air Purification", "1.0 HP", "Energy Saving", "5-Year Warranty"],price:'RM40',oldPrice:'RM80',outright:'RM2,269',wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%20want%20to%20subscribe%20to%20LG%20DUALCOOL%201.0%20HP'},
-        {category:'ac',badge:'AC',title:'LG DUALCOOL Premium 2.0 HP S3-Q18KLPPA',img:'https://subscribe-smarthome.com/images/LG%20DUALCOOL%20Premium%202.0%20HP%20S3-Q18KLPPA.jpeg',gallery:[
-            'https://subscribe-smarthome.com/images/LG%20DUALCOOL%20Premium%202.0%20HP%20S3-Q18KLPPA.jpeg',
-            'https://subscribe-smarthome.com/images/DualCoolWithPurifier2HP.jpg',
-            'https://subscribe-smarthome.com/images/ac1.jpg',
-            'https://subscribe-smarthome.com/images/ac5.jpg',
-            'https://subscribe-smarthome.com/images/ac7.jpg'
-        ],videos:[
-            'https://subscribe-smarthome.com/images/acv2.webm',
-            'https://subscribe-smarthome.com/images/acv3.mp4',
-            'https://subscribe-smarthome.com/images/acv4.mp4'
-        ],imgAlt:'LG DUALCOOL Premium 2.0 HP S3-Q18KLPPA',desc:'Premium wall-mounted AC with built-in air purification for larger spaces.',features:["Air Purification", "2.0 HP", "Premium Design", "5-Year Warranty"],price:'RM55',oldPrice:'RM110',outright:'RM4,109',wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%20want%20to%20subscribe%20to%20LG%20DUALCOOL%20Premium%202.0%20HP'},
-                {category:'tv',badge:'TV',title:'LG NANO 4K UHD Smart TV 55" AI',img:'https://subscribe-smarthome.com/images/LG%20NANO%204K%20UHD%20Smart%20TV%2055%20AI%2055NU855BPSA.jpeg',gallery:['https://subscribe-smarthome.com/images/LG%20NANO%204K%20UHD%20Smart%20TV%2055%20AI%2055NU855BPSA.jpeg'],imgAlt:'LG NANO 4K UHD Smart TV 55 inch AI',desc:'55" 4K UHD NanoCell Smart TV with AI picture & sound. 9-month 50% off promo (RM55 → RM28/month), plus free 5-year extended warranty. T&C apply.',features:["55\" 4K UHD NanoCell", "AI Picture & Sound", "9-Month 50% Off", "Free 5-Year Extended Warranty"],price:'RM28',oldPrice:'RM55',outright:'RM2,599',wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%27m%20interested%20in%20LG%20NANO%204K%20UHD%20Smart%20TV%2055%20inch%2C%20saw%20the%20RM28%2Fmonth%20promo'},
-        {category:'tv',badge:'TV',title:'LG NANO 4K UHD Smart TV 50" AI',img:'https://subscribe-smarthome.com/images/LG%20NANO%204K%20UHD%20Smart%20TV%2050%20AI%2050NU850B6LA.jpeg',gallery:['https://subscribe-smarthome.com/images/LG%20NANO%204K%20UHD%20Smart%20TV%2050%20AI%2050NU850B6LA.jpeg'],imgAlt:'LG NANO 4K UHD Smart TV 50 inch AI',desc:'50" 4K UHD NanoCell Smart TV with AI picture & sound. 9-month 50% off promo (RM50 → RM25/month), plus free 5-year extended warranty. T&C apply.',features:["50\" 4K UHD NanoCell", "AI Picture & Sound", "9-Month 50% Off", "Free 5-Year Extended Warranty"],price:'RM25',oldPrice:'RM50',outright:'RM2,299',wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%27m%20interested%20in%20LG%20NANO%204K%20UHD%20Smart%20TV%2050%20inch%2C%20saw%20the%20RM25%2Fmonth%20promo'},
-        {category:'ac',badge:'AC',title:'LG DUAL COOL AI 1.5 HP S3NQ120AGZB',img:'https://subscribe-smarthome.com/images/LG%20DUAL%20COOL%20AI%201.5%20HP%20S3NQ120AGZB.ATWGSE1.jpeg',gallery:['https://subscribe-smarthome.com/images/LG%20DUAL%20COOL%20AI%201.5%20HP%20S3NQ120AGZB.ATWGSE1.jpeg'],imgAlt:'LG DUAL COOL AI 1.5 HP S3NQ120AGZB',desc:'AI-powered DUAL Inverter air conditioner with smart cooling and energy saving. Control anywhere with LG ThinQ.',features:["AI Smart Cooling", "Dual Inverter", "Energy Saving", "LG ThinQ"],price:'RM48',oldPrice:'RM95',outright:'N/A',wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%27m%20interested%20in%20LG%20DUAL%20COOL%20AI%201.5%20HP%20S3NQ120AGZB'},
-        {category:'tv',badge:'TV',title:'LG QNED evo AI Mini LED 4K 55\" 55QNED87BSA',img:'https://subscribe-smarthome.com/images/LG%20QNED%20evo%20AI%20Mini%20LED%204K%2055%2055QNED87BSA.jpeg',gallery:['https://subscribe-smarthome.com/images/LG%20QNED%20evo%20AI%20Mini%20LED%204K%2055%2055QNED87BSA.jpeg'],imgAlt:'LG QNED evo AI Mini LED 4K 55 inch 55QNED87BSA',desc:'55\" QNED evo AI Mini LED 4K Smart TV. 9-month 50% off promo: RM100 → RM50/month. T&C apply.',features:["55\" Mini LED 4K", "QNED evo AI", "9-Month 50% Off", "webOS Smart TV"],price:'RM50',oldPrice:'RM100',outright:'N/A',wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%27m%20interested%20in%20LG%20QNED%20evo%2055%20inch%2C%20saw%20the%20RM50%2Fmonth%20promo'},
-        {category:'tv',badge:'TV',title:'LG QNED evo AI Mini LED 4K 65\" 65QNED87BSA',img:'https://subscribe-smarthome.com/images/LG%20QNED%20evo%20AI%20Mini%20LED%204K%2065%2065QNED87BSA.jpeg',gallery:['https://subscribe-smarthome.com/images/LG%20QNED%20evo%20AI%20Mini%20LED%204K%2065%2065QNED87BSA.jpeg'],imgAlt:'LG QNED evo AI Mini LED 4K 65 inch 65QNED87BSA',desc:'65\" QNED evo AI Mini LED 4K Smart TV. 9-month 50% off promo: RM115 → RM58/month. T&C apply.',features:["65\" Mini LED 4K", "QNED evo AI", "9-Month 50% Off", "webOS Smart TV"],price:'RM58',oldPrice:'RM115',outright:'N/A',wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%27m%20interested%20in%20LG%20QNED%20evo%2065%20inch%2C%20saw%20the%20RM58%2Fmonth%20promo'},
-        {category:'tv',badge:'TV',title:'LG QNED evo AI Mini LED 4K 75\" 75QNED87BSA',img:'https://subscribe-smarthome.com/images/LG%20QNED%20evo%20AI%20Mini%20LED%204K%2075%2075QNED87BSA.jpeg',gallery:['https://subscribe-smarthome.com/images/LG%20QNED%20evo%20AI%20Mini%20LED%204K%2075%2075QNED87BSA.jpeg'],imgAlt:'LG QNED evo AI Mini LED 4K 75 inch 75QNED87BSA',desc:'75\" QNED evo AI Mini LED 4K Smart TV. 9-month 50% off promo: RM170 → RM85/month. T&C apply.',features:["75\" Mini LED 4K", "QNED evo AI", "9-Month 50% Off", "webOS Smart TV"],price:'RM85',oldPrice:'RM170',outright:'N/A',wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%27m%20interested%20in%20LG%20QNED%20evo%2075%20inch%2C%20saw%20the%20RM85%2Fmonth%20promo'},
-        {category:'tv',badge:'AUDIO',title:'LG Soundbar 5.1ch S60TR',img:'https://subscribe-smarthome.com/images/LG%20Soundbar%205.1%20S60TR.jpeg',gallery:['https://subscribe-smarthome.com/images/LG%20Soundbar%205.1%20S60TR.jpeg'],imgAlt:'LG Soundbar 5.1ch S60TR',desc:'77% off first 12 months: RM50 → RM12/mth (best plan), T&C apply. 5.1ch with wireless rear speakers.',features:["5.1 Channel", "Wireless Rear Speakers", "Subwoofer Included", "Dolby Digital"],price:'RM12',oldPrice:'RM50',outright:'RM1,349',wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%27m%20interested%20in%20LG%20Soundbar%205.1ch%20S60TR'},
-        {category:'tv',badge:'AUDIO',title:'LG Soundbar 570W 5.1.3ch S90TY',img:'https://subscribe-smarthome.com/images/LG%20Soundbar%20570W%205.1.3ch%20High%20Res%20S90TY.jpeg',gallery:['https://subscribe-smarthome.com/images/LG%20Soundbar%20570W%205.1.3ch%20High%20Res%20S90TY.jpeg'],imgAlt:'LG Soundbar 570W 5.1.3ch High Res S90TY',desc:'570W 5.1.3ch high-res soundbar with Dolby Atmos. 50% off first 9 months: RM60 → RM30/month. T&C apply.',features:["570W 5.1.3ch", "Dolby Atmos", "Hi-Res Audio", "Wireless Subwoofer"],price:'RM30',oldPrice:'RM60',outright:'RM3,599',wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%27m%20interested%20in%20LG%20Soundbar%20570W%20S90TY'},
-        {category:'ac',badge:'AC',title:'LG DUAL COOL AI 2.5 HP S3-Q2412GZC',img:'https://subscribe-smarthome.com/images/LG%20DUALCOOL%20Premium%202.5%20HP%20S3-Q24K2PPA.jpeg',gallery:['https://subscribe-smarthome.com/images/LG%20DUALCOOL%20Premium%202.5%20HP%20S3-Q24K2PPA.jpeg'],imgAlt:'LG DUAL COOL AI 2.5 HP S3-Q2412GZC',desc:'9-month 50% off promo: RM125 \u2192 RM63/month, T&C apply. 2.5 HP DUAL COOL AI with Dual Inverter and LG ThinQ control.',features:["9-Month 50% Off", "2.5 HP", "Dual Inverter", "LG ThinQ"],price:'RM63',promo:'9 months 50% OFF',oldPrice:'RM125',outright:'N/A',wa:'https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%27m%20interested%20in%20LG%20DUAL%20COOL%20AI%202.5%20HP%20S3-Q2412GZC'}
+        {"category": "water", "badge": "WATER", "title": "LG PuriCare Water Purifier WD516AN", "img": "https://subscribe-smarthome.com/images/LG%20PuriCare%20Water%20Purifier%20WD516AN.jpeg", "gallery": ["https://subscribe-smarthome.com/images/LG%20PuriCare%20Water%20Purifier%20WD516AN.jpeg", "https://subscribe-smarthome.com/images/wpa18.jpg", "https://subscribe-smarthome.com/images/WaterPurifiers.jpg", "https://subscribe-smarthome.com/images/wd516an-silver.jpg", "https://subscribe-smarthome.com/images/wd516an-navy.jpg"], "videos": ["https://subscribe-smarthome.com/images/wpav2.mp4", "https://subscribe-smarthome.com/images/wpav3.mp4"], "imgAlt": "LG PuriCare Water Purifier WD516AN", "desc": "Tankless water purifier with hot, ambient and cold water, 4-stage filtration and UV sterilization. Slim 168 mm. Colours: Calming Navy, Silver. Double Huat88 promo: 88% off the monthly fee for the first 8 or 12 months (depending on plan), from RM8/month. T&C apply.", "features": ["88% Off Promo", "7-Year Plan", "Hot, Ambient & Cold", "4-Stage Filter"], "badges": ["WQA Gold Seal", "Hot Cold & Ambient Water", "Auto Sterilization", "LG ThinQ"], "colorsNote": "Calming Navy / Silver", "specs": {"FILTER": [["Type", "UF (Ultra Filtration)"], ["Stage", "4-Stage All Puri Filter System — 1st: removes 9 heavy metals; 2nd: removes germs & fine particles; 3rd: removes Norovirus (99.99%); 4th: removes harmful contaminants"]], "COLOR": [["Color", "Silver"]], "WATER SUPPLY": [["Ambient", "Instant"], ["Hot", "Instant"], ["Cold", "Instant"]], "MAINTENANCE": [["Service Type", "Self-Service / Regular Visit"]], "DIMENSION": [["Dimension (WxHxD, mm) – with Tray", "170 x 419 x 550"], ["Dimension (WxHxD, mm) – without Tray", "170 x 419 x 410"]], "CONVENIENCE": [["Hot Water Control", "40°C, 75°C, 85°C"], ["Volume Control", "120ml, 250ml, 500ml, 1000ml"], ["Others", "Efficient energy saving; 4-directions moving tap (up/down auto, left/right); child safety lock; 17cm slim design; flexible installation (horizontal/vertical); filter change alert; voice guidance; LG ThinQ™"]], "COMPRESSOR": [["Compressor", "Smart Inverter Compressor (10-Year Warranty)"]], "HYGIENE": [["Hygiene", "Total self-service — auto sterilization (internal & outlet), easy filter replacement, filter subscription, UV-LED sterilization, stainless steel water pipe"]], "OUTRIGHT PURCHASE": [["1 Year Self-Service", "RM3,200"], ["1 Year Combine Maintenance", "RM3,600"], ["1 Year Regular Visit", "RM4,000"]]}, "price": "RM8", "oldPrice": "RM70", "promoMonths": "8 or 12", "outright": "From RM3,200", "plans": [["7-Year Self-Service", "RM70", "RM8", "88% off first 8 or 12 months"], ["7-Year Combine Maintenance", "RM80", "RM10", "88% off first 8 or 12 months"], ["7-Year Regular Visit", "RM90", "RM11", "88% off first 8 or 12 months"], ["5-Year Self-Service", "RM100", "RM12", "88% off first 8 or 12 months"], ["5-Year Combine Maintenance", "RM110", "RM13", "88% off first 8 or 12 months"], ["5-Year Regular Visit", "RM120", "RM14", "88% off first 8 or 12 months"]], "huat88": true, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20PuriCare%20Water%20Purifier%20WD516AN"},
+        {"category": "water", "badge": "WATER", "title": "LG Objet Collection Water Purifier WD518AN", "img": "https://subscribe-smarthome.com/images/LG%20Objet%20Collection%20(4%20Colors)%20WD518AN.jpeg", "gallery": ["https://subscribe-smarthome.com/images/LG%20Objet%20Collection%20(4%20Colors)%20WD518AN.jpeg", "https://subscribe-smarthome.com/images/wpc6.jpg", "https://subscribe-smarthome.com/images/ObjetCollection2.jpg", "https://subscribe-smarthome.com/images/wd518an-pink.jpg", "https://subscribe-smarthome.com/images/wd518an-white.jpg", "https://subscribe-smarthome.com/images/wd518an-beige.jpg", "https://subscribe-smarthome.com/images/wd518an-grey.jpg"], "videos": ["https://subscribe-smarthome.com/images/wpcv5.webm", "https://subscribe-smarthome.com/images/wpcv6.webm", "https://subscribe-smarthome.com/images/wpcv2.mp4"], "imgAlt": "LG Objet Collection Water Purifier WD518AN", "desc": "Objet Collection water purifier with hot, ambient and cold water and UV auto sterilization. Slim 168 mm. Colours: Calming Beige, Calming Cream Grey. Double Huat88 promo: 88% off the monthly fee for the first 8 or 12 months (depending on plan), from RM8/month. T&C apply.", "features": ["88% Off Promo", "7-Year Plan", "Hot, Ambient & Cold", "UV Sterilization"], "colorsNote": "Calming Beige / Calming Cream Grey", "specs": {"GENERAL": [["Color", "Cream Gray"], ["Design", "17cm Slim Design"], ["Flexible Installation", "Yes"], ["Installation Type", "Desk Type"], ["Product Dimension (WxHxD, mm)", "168 x 398 x 400"], ["Faucet (ØxHxD, mm)", "No"], ["Display Function", "No"], ["Water Supply", "Instant"]], "PERFORMANCE & FUNCTIONS": [["Filters", "Pre Carbon Block+ (9 Heavy Metal Removal), Ultra Filtration (Virus Removal)"], ["Digital Sterilizing Care", "No"], ["Filter Change Indicator", "Yes"], ["Voice Guidance", "Yes"], ["4-Directions Moving Tap", "No"], ["Child Safety Lock", "Yes"], ["Volume Control (mL)", "120, 250, 500, 1000"], ["Heating Method", "Induction Heater"], ["Hot Water Temperature Control (°C)", "85, 75, 40"], ["Filter Type", "UF"], ["Internal Sterilize (Auto)", "Yes"], ["Internal Sterilize (Auto/Manual)", "No"], ["Inverter Compressor (10-Year Warranty)", "Yes"], ["Maintenance Method", "Visit Care Service (Every 3 Months) / Self-Service (No Visit)"], ["Outlet Sterilize (Manual)", "Yes"], ["180° Rotating Tap", "No"], ["Up-Down Moving Tap", "Yes"]], "SMART TECHNOLOGY": [["ThinQ (Wi-Fi)", "Yes"]], "OUTRIGHT PURCHASE": [["1 Year Self-Service", "RM3,200"], ["1 Year Combine Maintenance", "RM3,600"], ["1 Year Regular Visit", "RM4,000"]]}, "price": "RM8", "oldPrice": "RM70", "promoMonths": "8 or 12", "outright": "From RM3,200", "plans": [["7-Year Self-Service", "RM70", "RM8", "88% off first 8 or 12 months"], ["7-Year Combine Maintenance", "RM80", "RM10", "88% off first 8 or 12 months"], ["7-Year Regular Visit", "RM90", "RM11", "88% off first 8 or 12 months"], ["5-Year Self-Service", "RM100", "RM12", "88% off first 8 or 12 months"], ["5-Year Combine Maintenance", "RM110", "RM13", "88% off first 8 or 12 months"], ["5-Year Regular Visit", "RM120", "RM14", "88% off first 8 or 12 months"]], "huat88": true, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Objet%20Collection%20Water%20Purifier%20WD518AN"},
+        {"category": "water", "badge": "WATER", "title": "LG ATOM U Undersink Water Purifier WU525BS", "img": "https://subscribe-smarthome.com/images/LG%20Undersink%20Water%20Purifier%20WU525BS.jpeg", "gallery": ["https://subscribe-smarthome.com/images/LG%20Undersink%20Water%20Purifier%20WU525BS.jpeg", "https://subscribe-smarthome.com/images/Undersink-Flyer.png", "https://subscribe-smarthome.com/images/Undersink.jpg", "https://subscribe-smarthome.com/images/wu525bs-black.jpg"], "imgAlt": "LG ATOM U Undersink Water Purifier WU525BS", "desc": "Undersink water purifier: a slim faucet gives hot, ambient and cold water while the filter unit hides under the sink. Colours: Black, Silver. Double Huat88 promo: 88% off the monthly fee for the first 8 or 12 months (depending on plan), from RM13/month. T&C apply.", "features": ["88% Off Promo", "7-Year Plan", "Hot, Ambient & Cold", "Undersink Design"], "badges": ["WQA Gold Seal", "Hot Cold & Ambient Water", "Auto Sterilization", "LG ThinQ"], "colorsNote": "Black / Silver", "specs": {"GENERAL": [["Color", "Solid Black"], ["Design", "No"], ["Flexible Installation", "No"], ["Installation Type", "Under-Sink Type"], ["Product Dimension (WxHxD, mm)", "170 x 420 x 410"], ["Faucet (ØxHxD, mm)", "48 x 264 x 188"], ["Display Function", "No"], ["Water Supply", "Instant"]], "PERFORMANCE & FUNCTIONS": [["Filters", "Pre Carbon Block Plus Filter, Ultra Filtration (Virus Reduction)"], ["Digital Sterilizing Care", "Yes"], ["Filter Change Indicator", "Yes"], ["Voice Guidance", "No"], ["4-Directions Moving Tap", "No"], ["Child Safety Lock", "Yes"], ["Volume Control (mL)", "120, 250, 500"], ["Heating Method", "Induction Heater"], ["Hot Water Temperature Control (°C)", "85, 75, 40"], ["Filter Type", "UF"], ["Internal Sterilize (Auto)", "Yes"], ["Internal Sterilize (Auto/Manual)", "Yes"], ["Inverter Compressor (10-Year Warranty)", "Yes"], ["Maintenance Method", "Visit Care Service (Every 6 Months) / Self-Service (No Visit)"], ["Outlet Sterilize (Manual)", "Yes"], ["180° Rotating Tap", "No"], ["Up-Down Moving Tap", "No"]], "SMART TECHNOLOGY": [["ThinQ (Wi-Fi)", "Yes"]], "OUTRIGHT PURCHASE": [["1 Year Self-Service", "RM5,200"], ["1 Year Combine Maintenance", "RM5,600"], ["1 Year Regular Visit", "RM6,000"]]}, "price": "RM13", "oldPrice": "RM110", "promoMonths": "8 or 12", "outright": "From RM5,200", "plans": [["7-Year Self-Service", "RM110", "RM13", "88% off first 8 or 12 months"], ["7-Year Combine Maintenance", "RM120", "RM14", "88% off first 8 or 12 months"], ["7-Year Regular Visit", "RM130", "RM16", "88% off first 8 or 12 months"], ["5-Year Self-Service", "RM140", "RM17", "88% off first 8 or 12 months"], ["5-Year Combine Maintenance", "RM150", "RM18", "88% off first 8 or 12 months"], ["5-Year Regular Visit", "RM160", "RM19", "88% off first 8 or 12 months"]], "huat88": true, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20ATOM%20U%20Undersink%20Water%20Purifier%20WU525BS"},
+        {"category": "air", "badge": "AIR", "title": "LG AeroMini Air Purifier AS30GGW10", "img": "https://subscribe-smarthome.com/images/lg-aeromini-AS30GGW10.jpg", "gallery": ["https://subscribe-smarthome.com/images/lg-aeromini-AS30GGW10.jpg"], "imgAlt": "LG AeroMini Air Purifier AS30GGW10", "desc": "Compact air purifier for bedrooms and small rooms. Double Huat88 promo: 88% off the monthly fee for the first 6 or 8 months (depending on plan), from RM5/month. T&C apply.", "features": ["88% Off Promo", "7-Year Plan", "Compact Size"], "specs": {"GENERAL": [["Dimensions (W x H x D)", "250 x 360 x 250 mm"], ["Colour", "White"]], "SERVICE": [["Self-Service", "Once every 12 months"], ["Regular Visit", "Once every 12 months"]]}, "price": "RM5", "oldPrice": "RM40", "promoMonths": "6 or 8", "outright": "RM900 (no service)", "plans": [["7-Year Self-Service", "RM40", "RM5", "88% off first 6 or 8 months"], ["7-Year Regular Visit", "RM50", "RM6", "88% off first 6 or 8 months"], ["5-Year Self-Service", "RM60", "RM7", "88% off first 6 or 8 months"], ["5-Year Regular Visit", "RM70", "RM8", "88% off first 6 or 8 months"]], "huat88": true, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20AeroMini%20Air%20Purifier%20AS30GGW10"},
+        {"category": "air", "badge": "AIR", "title": "LG HIT Air Purifier AS60GHBT0", "img": "https://subscribe-smarthome.com/images/lg-hit-air-purifier-AS60GHBT0.jpg", "gallery": ["https://subscribe-smarthome.com/images/lg-hit-air-purifier-AS60GHBT0.jpg"], "imgAlt": "LG HIT Air Purifier AS60GHBT0", "desc": "Round air purifier with 360° purification, in Blue. Double Huat88 promo: 88% off the monthly fee for the first 6 or 8 months (depending on plan), from RM7/month. T&C apply.", "features": ["88% Off Promo", "7-Year Plan", "360° Purification"], "specs": {"GENERAL": [["Dimensions (W x H x D)", "315 x 511 x 315 mm (with tray)"], ["Colour", "Blue"]], "SERVICE": [["Self-Service", "Once every 12 months"], ["Regular Visit", "Once every 12 months"]]}, "price": "RM7", "oldPrice": "RM55", "promoMonths": "6 or 8", "outright": "RM2,100 (no service)", "plans": [["7-Year Self-Service", "RM55", "RM7", "88% off first 6 or 8 months"], ["7-Year Regular Visit", "RM75", "RM9", "88% off first 6 or 8 months"], ["5-Year Self-Service", "RM85", "RM10", "88% off first 6 or 8 months"], ["5-Year Regular Visit", "RM105", "RM13", "88% off first 6 or 8 months"]], "huat88": true, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20HIT%20Air%20Purifier%20AS60GHBT0"},
+        {"category": "air", "badge": "AIR", "title": "LG WallFit Air Purifier AS60GLSG0", "img": "https://subscribe-smarthome.com/images/lg-wallfit-AS60GLSG0.jpg", "gallery": ["https://subscribe-smarthome.com/images/lg-wallfit-AS60GLSG0.jpg"], "imgAlt": "LG WallFit Air Purifier AS60GLSG0", "desc": "Slim air purifier, only 180 mm deep, so it sits close to the wall. Double Huat88 promo: 88% off the monthly fee for the first 6 or 8 months (depending on plan), from RM7/month. T&C apply.", "features": ["88% Off Promo", "7-Year Plan", "Wall-Fit Design"], "specs": {"GENERAL": [["Dimensions (W x H x D)", "560 x 540 x 180 mm"], ["Colour", "Beige"]], "SERVICE": [["Self-Service", "Once every 12 months"], ["Regular Visit", "Once every 12 months"]]}, "price": "RM7", "oldPrice": "RM60", "promoMonths": "6 or 8", "outright": "RM2,500 (no service)", "plans": [["7-Year Self-Service", "RM60", "RM7", "88% off first 6 or 8 months"], ["7-Year Regular Visit", "RM80", "RM10", "88% off first 6 or 8 months"], ["5-Year Self-Service", "RM90", "RM11", "88% off first 6 or 8 months"], ["5-Year Regular Visit", "RM110", "RM13", "88% off first 6 or 8 months"]], "huat88": true, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20WallFit%20Air%20Purifier%20AS60GLSG0"},
+        {"category": "air", "badge": "AIR", "title": "LG Aero Booster Air Purifier AS55GGSY0", "img": "https://subscribe-smarthome.com/images/LG%20Aero%20Booster%20Air%20Purifier%20AS55GGSY0.jpeg", "gallery": ["https://subscribe-smarthome.com/images/LG%20Aero%20Booster%20Air%20Purifier%20AS55GGSY0.jpeg", "https://subscribe-smarthome.com/images/aerobooster-1.jpg", "https://subscribe-smarthome.com/images/aerobooster-2.jpg"], "imgAlt": "LG Aero Booster Air Purifier AS55GGSY0", "desc": "Tower air purifier with a booster fan for faster air circulation. Double Huat88 promo: 88% off the monthly fee for the first 6 or 8 months (depending on plan), from RM8/month. T&C apply.", "features": ["88% Off Promo", "7-Year Plan", "PM 1.0 Filtration"], "specs": {"GENERAL": [["Dimensions (W x H x D)", "240 x 997 x 240 mm"]], "SERVICE": [["Self-Service", "Once every 12 months"], ["Regular Visit", "Once every 12 months"]]}, "price": "RM8", "oldPrice": "RM70", "promoMonths": "6 or 8", "outright": "RM3,300 (no service)", "plans": [["7-Year Self-Service", "RM70", "RM8", "88% off first 6 or 8 months"], ["7-Year Regular Visit", "RM90", "RM11", "88% off first 6 or 8 months"], ["5-Year Self-Service", "RM100", "RM12", "88% off first 6 or 8 months"], ["5-Year Regular Visit", "RM120", "RM14", "88% off first 6 or 8 months"]], "huat88": true, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Aero%20Booster%20Air%20Purifier%20AS55GGSY0"},
+        {"category": "air", "badge": "AIR", "title": "LG AeroCat Tower Air Purifier AS25GCBZ0", "img": "https://subscribe-smarthome.com/images/LG%20Cat%20Tower%20Air%20Purifier%20AS25GCBZ0.jpeg", "gallery": ["https://subscribe-smarthome.com/images/LG%20Cat%20Tower%20Air%20Purifier%20AS25GCBZ0.jpeg", "https://subscribe-smarthome.com/images/CatTower.jpg", "https://subscribe-smarthome.com/images/cattower-1.jpg", "https://subscribe-smarthome.com/images/cattower-2.jpg"], "imgAlt": "LG AeroCat Tower Air Purifier AS25GCBZ0", "desc": "Air purifier with a built-in cat resting platform. Covers about 550 sq ft. Double Huat88 promo: 88% off the monthly fee for the first 6 or 8 months (depending on plan), from RM8/month. T&C apply.", "features": ["88% Off Promo", "7-Year Plan", "Cat Platform"], "specs": {"GENERAL": [["Dimensions (W x H x D)", "710 x 800 x 422 mm (with tray)"], ["Colour", "Brown"]], "SERVICE": [["Self-Service", "Once every 12 months"], ["Regular Visit", "Once every 12 months"]]}, "price": "RM8", "oldPrice": "RM70", "promoMonths": "6 or 8", "outright": "RM3,200 (no service)", "plans": [["7-Year Self-Service", "RM70", "RM8", "88% off first 6 or 8 months"], ["7-Year Regular Visit", "RM90", "RM11", "88% off first 6 or 8 months"], ["5-Year Self-Service", "RM100", "RM12", "88% off first 6 or 8 months"], ["5-Year Regular Visit", "RM120", "RM14", "88% off first 6 or 8 months"]], "huat88": true, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20AeroCat%20Tower%20Air%20Purifier%20AS25GCBZ0"},
+        {"category": "air", "badge": "AIR", "title": "LG Alpha Pet Single Booster AS65GDBY0", "img": "https://subscribe-smarthome.com/images/LG%20PuriCare%20360%20Alpha%20Pet%20Single%20Beige.jpeg", "gallery": ["https://subscribe-smarthome.com/images/LG%20PuriCare%20360%20Alpha%20Pet%20Single%20Beige.jpeg", "https://subscribe-smarthome.com/images/AlphaPetSingle.jpg", "https://subscribe-smarthome.com/images/alphapet-single-1.jpg", "https://subscribe-smarthome.com/images/alphapet-single-2.jpg"], "imgAlt": "LG Alpha Pet Single Booster AS65GDBY0", "desc": "PuriCare 360° with HEPA H13, PM 1.0 sensor and Clean Booster. Covers about 660 sq ft. Double Huat88 promo: 88% off the monthly fee for the first 6 or 8 months (depending on plan), from RM9/month. T&C apply.", "features": ["88% Off Promo", "7-Year Plan", "Pet Mode"], "specs": {"GENERAL": [["Dimensions (W x H x D)", "347 x 612 x 347 mm"]], "SERVICE": [["Self-Service", "Once every 12 months"], ["Regular Visit", "Once every 12 months"]]}, "price": "RM9", "oldPrice": "RM75", "promoMonths": "6 or 8", "outright": "RM3,550 (no service)", "plans": [["7-Year Self-Service", "RM75", "RM9", "88% off first 6 or 8 months"], ["7-Year Regular Visit", "RM95", "RM11", "88% off first 6 or 8 months"], ["5-Year Self-Service", "RM105", "RM13", "88% off first 6 or 8 months"], ["5-Year Regular Visit", "RM125", "RM15", "88% off first 6 or 8 months"]], "huat88": true, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Alpha%20Pet%20Single%20Booster%20AS65GDBY0"},
+        {"category": "air", "badge": "AIR", "title": "LG Alpha Pet Double Booster AS10GDBY0", "img": "https://subscribe-smarthome.com/images/LG%20Alpha%20Pet%20Double%20Booster%20AS10GDBY0.jpeg", "gallery": ["https://subscribe-smarthome.com/images/LG%20Alpha%20Pet%20Double%20Booster%20AS10GDBY0.jpeg", "https://subscribe-smarthome.com/images/AlphaPetDouble.jpg", "https://subscribe-smarthome.com/images/alphapet-double-1.jpg", "https://subscribe-smarthome.com/images/alphapet-double-2.jpg", "https://subscribe-smarthome.com/images/alphapet-double-3.jpg"], "imgAlt": "LG Alpha Pet Double Booster AS10GDBY0", "desc": "Double Booster air purifier for pet owners and open-plan homes. Covers about 1,120 sq ft. Double Huat88 promo: 88% off the monthly fee for the first 6 or 8 months (depending on plan), from RM13/month. T&C apply.", "features": ["88% Off Promo", "7-Year Plan", "Double Booster"], "specs": {"GENERAL": [["Dimensions (W x H x D)", "377 x 1100 x 377 mm"]], "SERVICE": [["Self-Service", "Once every 12 months"], ["Regular Visit", "Once every 12 months"]]}, "price": "RM13", "oldPrice": "RM105", "promoMonths": "6 or 8", "outright": "RM4,600 (no service)", "plans": [["7-Year Self-Service", "RM105", "RM13", "88% off first 6 or 8 months"], ["7-Year Regular Visit", "RM125", "RM15", "88% off first 6 or 8 months"], ["5-Year Self-Service", "RM135", "RM16", "88% off first 6 or 8 months"], ["5-Year Regular Visit", "RM155", "RM19", "88% off first 6 or 8 months"]], "huat88": true, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Alpha%20Pet%20Double%20Booster%20AS10GDBY0"},
+        {"category": "washer", "badge": "WASHER", "title": "LG Washer Dryer 11KG/7KG FX1411R5WR", "img": "https://subscribe-smarthome.com/images/lg-washer-dryer-FX1411R5WR.jpg", "gallery": ["https://subscribe-smarthome.com/images/lg-washer-dryer-FX1411R5WR.jpg"], "imgAlt": "LG Washer Dryer 11KG/7KG FX1411R5WR", "desc": "Front load washer dryer: 11 kg wash, 7 kg dry. Double Huat88 promo: 88% off the monthly fee for the first 6 or 8 months (depending on plan), from RM9/month. T&C apply.", "features": ["88% Off Promo", "7-Year Plan", "11KG Wash", "7KG Dry"], "specs": {"GENERAL": [["Dimensions (W x H x D)", "600 x 850 x 565 mm"]], "SERVICE": [["Regular Visit / Self-Service", "Every 6 months"], ["Combine Maintenance", "Self-service every 6 months + regular visit every 12 months"]]}, "price": "RM9", "oldPrice": "RM75", "promoMonths": "6 or 8", "outright": "N/A", "plans": [["7-Year Combine Maintenance", "RM75", "RM9", "88% off first 6 or 8 months"], ["7-Year Regular Visit", "RM95", "RM11", "88% off first 6 or 8 months"], ["5-Year Combine Maintenance", "RM95", "RM11", "88% off first 6 or 8 months"], ["5-Year Regular Visit", "RM115", "RM14", "88% off first 6 or 8 months"]], "huat88": true, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Washer%20Dryer%2011KG/7KG%20FX1411R5WR"},
+        {"category": "washer", "badge": "WASHER", "title": "LG Front Load Dryer RX10VHP3WR", "img": "https://subscribe-smarthome.com/images/lg-dryer-RX10VHP3WR.jpg", "gallery": ["https://subscribe-smarthome.com/images/lg-dryer-RX10VHP3WR.jpg"], "imgAlt": "LG Front Load Dryer RX10VHP3WR", "desc": "Front load dryer in white. Double Huat88 promo: 88% off the monthly fee for the first 6 months, from RM16/month. T&C apply.", "features": ["88% Off Promo", "5-Year Plan", "Front Load Dryer"], "specs": {"GENERAL": [["Dimensions (W x H x D)", "600 x 850 x 660 mm"]], "SERVICE": [["Regular Visit / Self-Service", "Every 6 months"], ["Combine Maintenance", "Self-service every 6 months + regular visit every 12 months"]]}, "price": "RM16", "oldPrice": "RM130", "promoMonths": "6", "outright": "N/A", "plans": [["5-Year Combine Maintenance", "RM130", "RM16", "88% off first 6 months"], ["5-Year Regular Visit", "RM140", "RM17", "88% off first 6 months"]], "huat88": true, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Front%20Load%20Dryer%20RX10VHP3WR"},
+        {"category": "washer", "badge": "WASHER", "title": "LG Heat Pump Dryer 10KG RX10VHP3KR", "img": "https://subscribe-smarthome.com/images/LG%20Heat%20Pump%20Dryer%2010KG%20RX10VHP3KR.jpeg", "gallery": ["https://subscribe-smarthome.com/images/LG%20Heat%20Pump%20Dryer%2010KG%20RX10VHP3KR.jpeg", "https://subscribe-smarthome.com/images/AIDD105KG.jpg", "https://subscribe-smarthome.com/images/aidd105kg-1.jpg", "https://subscribe-smarthome.com/images/aidd105kg-2.jpg", "https://subscribe-smarthome.com/images/aidd105kg-3.jpg"], "imgAlt": "LG Heat Pump Dryer 10KG RX10VHP3KR", "desc": "10 kg heat pump dryer in black. Double Huat88 promo: 88% off the monthly fee for the first 6 months, from RM16/month. T&C apply.", "features": ["88% Off Promo", "5-Year Plan", "Heat Pump"], "specs": {"GENERAL": [["Dimensions (W x H x D)", "560 x 850 x 660 mm"]], "SERVICE": [["Regular Visit / Self-Service", "Every 6 months"], ["Combine Maintenance", "Self-service every 6 months + regular visit every 12 months"]]}, "price": "RM16", "oldPrice": "RM130", "promoMonths": "6", "outright": "N/A", "plans": [["5-Year Combine Maintenance", "RM130", "RM16", "88% off first 6 months"], ["5-Year Regular Visit", "RM140", "RM17", "88% off first 6 months"]], "huat88": true, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Heat%20Pump%20Dryer%2010KG%20RX10VHP3KR"},
+        {"category": "washer", "badge": "WASHER", "title": "LG WashTower 14KG/10KG WT1410NHB", "img": "https://subscribe-smarthome.com/images/LG%20WashTower%2014KG%2010KG%20WT1410NHB.jpeg", "gallery": ["https://subscribe-smarthome.com/images/LG%20WashTower%2014KG%2010KG%20WT1410NHB.jpeg", "https://subscribe-smarthome.com/images/WashTower14KGW10KWD.jpg", "https://subscribe-smarthome.com/images/WashTower1410.jpg", "https://subscribe-smarthome.com/images/washtower-1.jpg", "https://subscribe-smarthome.com/images/washtower-2.jpg", "https://subscribe-smarthome.com/images/washtower-3.jpg"], "imgAlt": "LG WashTower 14KG/10KG WT1410NHB", "desc": "Stacked washer and dryer tower with AI DD and TurboWash 360°. Double Huat88 promo: 88% off the monthly fee for the first 6 or 8 months (depending on plan), from RM20/month. T&C apply.", "features": ["88% Off Promo", "7-Year Plan", "AI DD"], "specs": {"CAPACITY": [["Max Wash Capacity (kg)", "14"], ["Max Dry Capacity (kg)", "10"]], "CONTROL & DISPLAY": [["Display Type", "Full Touch LED"], ["Door Lock Indication (Washer)", "Yes"], ["Delay Timer", "No"]], "DIMENSIONS & WEIGHTS": [["Product Dimensions (WxHxD, mm)", "600 x 1655 x 660"], ["Weight (kg)", "128.0"]], "FEATURES (WASHER)": [["Type", "Front Load Washer"], ["6 Motion DD", "Yes"], ["AI DD", "Yes"], ["Inverter Direct Drive", "Yes"], ["Steam", "Yes"], ["TurboWash 360°", "Yes"], ["Stainless Steel Drum", "Yes"], ["Water Level", "Auto"], ["Water Feed", "Cold Only"], ["Auto Restart", "Yes"]], "FEATURES (DRYER)": [["Type", "Condenser Dryer (Ventless)"], ["DUAL Inverter Heat Pump", "Yes"], ["Heat Source Type", "Heat Pump Electric"], ["Dual Dry", "Yes"], ["Sensor Dry", "Yes"], ["Auto Cleaning Condenser", "Yes"], ["Dual Lint Filter", "Yes"]], "AVAILABLE PROGRAMS (WASHER)": [["Programs", "Cotton, AI Wash, Delicates, Duvet, Easy Care, Gentle Care, Mix (Mixed Fabric), Quick Wash, Rinse+Spin, Tub Clean, Wool (Hand/Wool), Downloaded Cycle"]], "AVAILABLE PROGRAMS (DRYER)": [["Programs", "Cotton, Allergy Care, Delicates, Downloaded Cycle, Duvet, Mix (Mixed Fabric), Quick Dry, Refresh"]], "MATERIAL & FINISH": [["Body Color", "Platinum Black"], ["Door Type", "Black Tinted Tempered Glass Cover"]], "SMART TECHNOLOGY": [["ThinQ (Wi-Fi)", "Yes"], ["Smart Diagnosis", "Yes"], ["Remote Start and Cycle Monitor", "Yes"], ["Tub Clean Coach (Washer)", "Yes"], ["WashTower Smart Pairing", "Yes"]], "SERVICE": [["Regular Visit / Self-Service", "Every 6 months"], ["Combine Maintenance", "Self-service every 6 months + regular visit every 12 months"]]}, "price": "RM20", "oldPrice": "RM169", "promoMonths": "6 or 8", "outright": "N/A", "plans": [["7-Year Combine Maintenance", "RM169", "RM20", "88% off first 6 or 8 months"], ["7-Year Regular Visit", "RM179", "RM21", "88% off first 6 or 8 months"], ["5-Year Combine Maintenance", "RM189", "RM23", "88% off first 6 or 8 months"], ["5-Year Regular Visit", "RM199", "RM24", "88% off first 6 or 8 months"]], "huat88": true, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20WashTower%2014KG/10KG%20WT1410NHB"},
+        {"category": "washer", "badge": "WASHER", "title": "LG WashTower 25KG/20KG WT2520NHEGR", "img": "https://subscribe-smarthome.com/images/LG%20WashTower%2025KG%2020KG%20WT2520NHEGR.jpeg", "gallery": ["https://subscribe-smarthome.com/images/LG%20WashTower%2025KG%2020KG%20WT2520NHEGR.jpeg", "https://subscribe-smarthome.com/images/WashTower25KGW20KGD.jpg", "https://subscribe-smarthome.com/images/WashTower2520.jpg", "https://subscribe-smarthome.com/images/washtower2520-1.jpg"], "imgAlt": "LG WashTower 25KG/20KG WT2520NHEGR", "desc": "Extra-large washer and dryer tower: 25 kg wash and 20 kg dry. Double Huat88 promo: 88% off the monthly fee for the first 6 or 8 months (depending on plan), from RM30/month. T&C apply.", "features": ["88% Off Promo", "7-Year Plan", "25KG Wash", "20KG Dry"], "specs": {"GENERAL": [["Dimensions (W x H x D)", "700 x 1890 x 830 mm"]], "SERVICE": [["Regular Visit / Self-Service", "Every 6 months"], ["Combine Maintenance", "Self-service every 6 months + regular visit every 12 months"]]}, "price": "RM30", "oldPrice": "RM250", "promoMonths": "6 or 8", "outright": "N/A", "plans": [["7-Year Combine Maintenance", "RM250", "RM30", "88% off first 6 or 8 months"], ["7-Year Regular Visit", "RM260", "RM31", "88% off first 6 or 8 months"], ["5-Year Combine Maintenance", "RM270", "RM32", "88% off first 6 or 8 months"], ["5-Year Regular Visit", "RM280", "RM34", "88% off first 6 or 8 months"]], "huat88": true, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20WashTower%2025KG/20KG%20WT2520NHEGR"},
+        {"category": "washer", "badge": "WASHER", "title": "LG Front Load Washer FX1412S5GR", "img": "https://subscribe-smarthome.com/images/lg-washer-FX1412S5GR.jpg", "gallery": ["https://subscribe-smarthome.com/images/lg-washer-FX1412S5GR.jpg"], "imgAlt": "LG Front Load Washer FX1412S5GR", "desc": "Front load washing machine. Promo: RM20 off (5-year plans) or RM14 off (7-year plans) the monthly fee for the whole contract, from RM56/month. T&C apply.", "features": ["RM14–RM20 Off Monthly", "7-Year Plan", "Front Load Washer"], "specs": {"GENERAL": [["Dimensions (W x H x D)", "600 x 850 x 565 mm"]], "SERVICE": [["Regular Visit / Self-Service", "Every 6 months"], ["Combine Maintenance", "Self-service every 6 months + regular visit every 12 months"]]}, "price": "RM56", "oldPrice": "RM70", "contractOff": "RM14–RM20", "contractSave": "RM1,200", "save": "Save up to RM1,200", "outright": "N/A", "plans": [["7-Year Combine Maintenance", "RM70", "RM56", "RM14 off until contract end"], ["5-Year Combine Maintenance", "RM90", "RM70", "RM20 off until contract end"], ["7-Year Regular Visit", "RM90", "RM76", "RM14 off until contract end"], ["5-Year Regular Visit", "RM110", "RM90", "RM20 off until contract end"]], "huat88": false, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Front%20Load%20Washer%20FX1412S5GR"},
+        {"category": "washer", "badge": "WASHER", "title": "LG AI DD 15KG Wash 8KG Dry F2515RNTKAR", "img": "https://subscribe-smarthome.com/images/LG%20AI%20DD%2015KG%20Wash%208KG%20Dry%20F2515RNTKAR.jpeg", "gallery": ["https://subscribe-smarthome.com/images/LG%20AI%20DD%2015KG%20Wash%208KG%20Dry%20F2515RNTKAR.jpeg", "images/59.png", "https://subscribe-smarthome.com/images/AIDD15KGWash8KGDry.jpg", "https://subscribe-smarthome.com/images/AIDD15KGWash8KGDry.jpg", "https://subscribe-smarthome.com/images/aidd15kg-1.jpg", "https://subscribe-smarthome.com/images/aidd15kg-2.jpg", "https://subscribe-smarthome.com/images/aidd15kg-3.jpg", "https://subscribe-smarthome.com/images/aidd15kg-4.jpg"], "imgAlt": "LG AI DD 15KG Wash 8KG Dry F2515RNTKAR", "desc": "Front load washer dryer with AI DD: 15 kg wash, 8 kg dry. Promo: RM20 off the monthly fee for the whole contract, from RM90/month. T&C apply.", "features": ["RM20 Off Monthly", "7-Year Plan", "15KG Wash", "8KG Dry"], "specs": {"GENERAL": [["Dimensions (W x H x D)", "650 x 950 x 645 mm"]], "SERVICE": [["Regular Visit / Self-Service", "Every 6 months"], ["Combine Maintenance", "Self-service every 6 months + regular visit every 12 months"]]}, "price": "RM90", "oldPrice": "RM110", "contractOff": "RM20", "contractSave": "RM1,680", "save": "Save up to RM1,680", "outright": "N/A", "plans": [["7-Year Combine Maintenance", "RM110", "RM90", "RM20 off until contract end"], ["7-Year Regular Visit", "RM120", "RM100", "RM20 off until contract end"], ["5-Year Combine Maintenance", "RM130", "RM110", "RM20 off until contract end"], ["5-Year Regular Visit", "RM140", "RM120", "RM20 off until contract end"]], "huat88": false, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20AI%20DD%2015KG%20Wash%208KG%20Dry%20F2515RNTKAR"},
+        {"category": "fridge", "badge": "FRIDGE", "title": "LG Top Freezer Fridge 493L GN-F452PQAK", "img": "https://subscribe-smarthome.com/images/lg-fridge-GN-F452PQAK.jpg", "gallery": ["https://subscribe-smarthome.com/images/lg-fridge-GN-F452PQAK.jpg"], "imgAlt": "LG Top Freezer Fridge 493L GN-F452PQAK", "desc": "Top freezer fridge with water dispenser, 493 L. Double Huat88 promo: 88% off the monthly fee for the first 6 months, from RM10/month. T&C apply.", "features": ["88% Off Promo", "5-Year Plan", "493L Capacity"], "specs": {"GENERAL": [["Dimensions (W x H x D)", "700 x 1845 x 725 mm"], ["Colour", "Essence Matte Black"]], "SERVICE": [["Regular Visit", "Every 12 or 24 months, depending on plan"]]}, "price": "RM10", "oldPrice": "RM80", "promoMonths": "6", "outright": "N/A", "plans": [["5-Year Regular Visit (visit every 24 months)", "RM80", "RM10", "88% off first 6 months"], ["5-Year Regular Visit (visit every 12 months)", "RM100", "RM12", "88% off first 6 months"]], "huat88": true, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Top%20Freezer%20Fridge%20493L%20GN-F452PQAK"},
+        {"category": "fridge", "badge": "FRIDGE", "title": "LG Side-by-Side Fridge 665L GC-B257KLJR", "img": "https://subscribe-smarthome.com/images/lg-fridge-GC-B257KLJR.jpg", "gallery": ["https://subscribe-smarthome.com/images/lg-fridge-GC-B257KLJR.jpg"], "imgAlt": "LG Side-by-Side Fridge 665L GC-B257KLJR", "desc": "Side-by-side fridge, 665 L, in silver. Double Huat88 promo: 88% off the monthly fee for the first 8 or 12 months (depending on plan), from RM10/month. T&C apply.", "features": ["88% Off Promo", "7-Year Plan", "665L Capacity"], "specs": {"GENERAL": [["Dimensions (W x H x D)", "913 x 1790 x 735 mm"], ["Colour", "Silver"]], "SERVICE": [["Regular Visit", "Every 12 or 24 months, depending on plan"]]}, "price": "RM10", "oldPrice": "RM85", "promoMonths": "8 or 12", "outright": "N/A", "plans": [["7-Year Regular Visit (visit every 24 months)", "RM85", "RM10", "88% off first 8 or 12 months"], ["7-Year Regular Visit (visit every 12 months)", "RM105", "RM13", "88% off first 8 or 12 months"], ["5-Year Regular Visit (visit every 24 months)", "RM105", "RM13", "88% off first 8 or 12 months"], ["5-Year Regular Visit (visit every 12 months)", "RM125", "RM15", "88% off first 8 or 12 months"]], "huat88": true, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Side-by-Side%20Fridge%20665L%20GC-B257KLJR"},
+        {"category": "fridge", "badge": "FRIDGE", "title": "LG Door In Door Fridge 635L GC-J257SQNW", "img": "https://subscribe-smarthome.com/images/LG%20Door%20In%20Door%20Fridge%20635L%20GC-J257SQNW.jpeg", "gallery": ["https://subscribe-smarthome.com/images/LG%20Door%20In%20Door%20Fridge%20635L%20GC-J257SQNW.jpeg", "images/51.png", "https://subscribe-smarthome.com/images/FridgeDoorInDoor635L.jpg"], "imgAlt": "LG Door In Door Fridge 635L GC-J257SQNW", "desc": "Side-by-side fridge with Door In Door and water dispenser, 635 L. Double Huat88 promo: 88% off the monthly fee for the first 6 months, from RM16/month. T&C apply.", "features": ["88% Off Promo", "5-Year Plan", "635L Capacity"], "specs": {"BASIC SPEC": [["Product Type", "Side by Side"]], "CONTROL & DISPLAY": [["Door Alarm", "Yes"], ["Internal LED Display", "LED Display"], ["Express Freeze", "Yes"]], "DIMENSIONS & WEIGHT": [["Product Dimension (WxHxD, mm)", "913 x 1790 x 735"], ["Product Weight (kg)", "121"], ["Packing Weight (kg)", "131"]], "FEATURES": [["Door Cooling+", "Yes"], ["Door-in-Door", "Yes"], ["LINEAR Cooling", "Yes"], ["InstaView", "No"]], "ICE & WATER SYSTEM": [["Ice & Water Dispenser", "Cube & Crushed Ice"], ["Water Only Dispenser", "External"], ["Automatic Ice Maker", "Yes (Spaceplus)"], ["Plumbing", "No plumbing required"]], "MATERIAL & FINISH": [["Door (Material)", "PET"], ["Finish (Door)", "Matte Black PCM"], ["Handle Type", "Pocket (Clad)"]], "PERFORMANCE": [["Compressor Type", "Smart Inverter Compressor (BLDC)"], ["Energy Consumption (kWh/Year)", "N/A"]], "REFRIGERATOR COMPARTMENT": [["Door Basket (Transparent)", "4"], ["Shelf (Tempered Glass)", "3"], ["Vegetable Box", "Yes (2)"], ["Hygiene Fresh+", "Yes"], ["Refrigerator Light", "Top LED"]], "FREEZER COMPARTMENT": [["Door Basket (Transparent)", "2"], ["Shelf (Tempered Glass)", "3"], ["Drawer (Freezer)", "2 Transparent"], ["Freezer Light", "Top LED"]], "SMART TECHNOLOGY": [["ThinQ (Wi-Fi)", "Yes"], ["Smart Diagnosis", "Yes"]], "SERVICE": [["Regular Visit", "Every 12 or 24 months, depending on plan"]]}, "price": "RM16", "oldPrice": "RM133", "promoMonths": "6", "outright": "N/A", "plans": [["5-Year Regular Visit (visit every 24 months)", "RM133", "RM16", "88% off first 6 months"], ["5-Year Regular Visit (visit every 12 months)", "RM153", "RM18", "88% off first 6 months"]], "huat88": true, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Door%20In%20Door%20Fridge%20635L%20GC-J257SQNW"},
+        {"category": "fridge", "badge": "FRIDGE", "title": "LG InstaView Fridge 508L GC-G22FFQAB", "img": "https://subscribe-smarthome.com/images/LG%20InstaView%20Fridge%20508L%20GC-G22FFQAB.jpeg", "gallery": ["https://subscribe-smarthome.com/images/LG%20InstaView%20Fridge%20508L%20GC-G22FFQAB.jpeg", "https://subscribe-smarthome.com/images/FridgeFrenchDoor508L.jpg"], "imgAlt": "LG InstaView Fridge 508L GC-G22FFQAB", "desc": "French door fridge with InstaView glass panel, 508 L. Double Huat88 promo: 88% off the monthly fee for the first 6 months, from RM19/month. T&C apply.", "features": ["88% Off Promo", "5-Year Plan", "InstaView"], "specs": {"BASIC SPEC": [["Product Type", "Multi Door"]], "CONTROL & DISPLAY": [["Door Alarm", "Yes"], ["Internal LED Display", "Button — 88, White"], ["Express Freeze", "Yes"]], "DIMENSIONS & WEIGHT": [["Product Dimension (WxHxD, mm)", "835 x 1787 x 730"], ["Product Weight (kg)", "126"], ["Packing Weight (kg)", "136"]], "FEATURES": [["Door Cooling+", "Yes"], ["Door-in-Door", "No"], ["LINEAR Cooling", "Yes"], ["InstaView", "Yes"]], "ICE & WATER SYSTEM": [["Ice & Water Dispenser", "Cube & Crushed Ice"], ["Automatic Ice Maker", "Yes (Slim Spaceplus)"], ["Plumbing", "No plumbing required"]], "MATERIAL & FINISH": [["Door (Material)", "VCM"], ["Finish (Door)", "Essence Matte Black"]], "PERFORMANCE": [["Compressor Type", "Smart Inverter Compressor (BLDC)"], ["Energy Consumption (kWh/Year)", "682"]], "REFRIGERATOR COMPARTMENT": [["Door Basket (Transparent)", "5"], ["Shelf (Tempered Glass)", "2"], ["Vegetable Box", "Yes (2)"], ["Hygiene Fresh+", "Yes"], ["Refrigerator Light", "Top LED"]], "FREEZER COMPARTMENT": [["Drawer (Freezer)", "6 / 2 Piece (Clear)"], ["Freezer Light", "Top LED"]], "SMART TECHNOLOGY": [["ThinQ (Wi-Fi)", "Yes"], ["Smart Diagnosis", "Yes"]], "SERVICE": [["Regular Visit", "Every 12 or 24 months, depending on plan"]]}, "price": "RM19", "oldPrice": "RM160", "promoMonths": "6", "outright": "N/A", "plans": [["5-Year Regular Visit (visit every 24 months)", "RM160", "RM19", "88% off first 6 months"], ["5-Year Regular Visit (visit every 12 months)", "RM180", "RM22", "88% off first 6 months"]], "huat88": true, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20InstaView%20Fridge%20508L%20GC-G22FFQAB"},
+        {"category": "fridge", "badge": "FRIDGE", "title": "LG Multi-Door Fridge 580L Matte Black GXJB18JBQRC", "img": "https://subscribe-smarthome.com/images/lg-fridge-GXJB18JBQRC.jpg", "gallery": ["https://subscribe-smarthome.com/images/lg-fridge-GXJB18JBQRC.jpg"], "imgAlt": "LG Multi-Door Fridge 580L Matte Black GXJB18JBQRC", "desc": "Multi-door fridge (VN5), 580 L, Essence Matte Black. Promo: RM14 off the monthly fee for the whole contract, from RM86/month. T&C apply.", "features": ["RM14 Off Monthly", "7-Year Plan", "580L Capacity"], "specs": {"GENERAL": [["Dimensions (W x H x D)", "835 x 1860 x 696 mm"], ["Colour", "Essence Matte Black"]], "SERVICE": [["Regular Visit", "Every 12 or 24 months, depending on plan"]]}, "price": "RM86", "oldPrice": "RM100", "contractOff": "RM14", "contractSave": "RM1,176", "save": "Save up to RM1,176", "outright": "N/A", "plans": [["7-Year Regular Visit (visit every 24 months)", "RM100", "RM86", "RM14 off until contract end"], ["7-Year Regular Visit (visit every 12 months)", "RM120", "RM106", "RM14 off until contract end"], ["5-Year Regular Visit (visit every 24 months)", "RM120", "RM106", "RM14 off until contract end"], ["5-Year Regular Visit (visit every 12 months)", "RM140", "RM126", "RM14 off until contract end"]], "huat88": false, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Multi-Door%20Fridge%20580L%20Matte%20Black%20GXJB18JBQRC"},
+        {"category": "fridge", "badge": "FRIDGE", "title": "LG Multi-Door Fridge 580L Black Glass GXJB18HBGVR", "img": "https://subscribe-smarthome.com/images/lg-fridge-GXJB18HBGVR.jpg", "gallery": ["https://subscribe-smarthome.com/images/lg-fridge-GXJB18HBGVR.jpg"], "imgAlt": "LG Multi-Door Fridge 580L Black Glass GXJB18HBGVR", "desc": "Multi-door fridge (VN5 Good+), 580 L, Black Glass. Promo: RM14 off the monthly fee for the whole contract, from RM95/month. T&C apply.", "features": ["RM14 Off Monthly", "7-Year Plan", "580L Capacity"], "specs": {"GENERAL": [["Dimensions (W x H x D)", "835 x 1860 x 696 mm"], ["Colour", "Black Glass"]], "SERVICE": [["Regular Visit", "Every 12 or 24 months, depending on plan"]]}, "price": "RM95", "oldPrice": "RM109", "contractOff": "RM14", "contractSave": "RM1,176", "save": "Save up to RM1,176", "outright": "N/A", "plans": [["7-Year Regular Visit (visit every 24 months)", "RM109", "RM95", "RM14 off until contract end"], ["7-Year Regular Visit (visit every 12 months)", "RM129", "RM115", "RM14 off until contract end"], ["5-Year Regular Visit (visit every 24 months)", "RM129", "RM115", "RM14 off until contract end"], ["5-Year Regular Visit (visit every 12 months)", "RM149", "RM135", "RM14 off until contract end"]], "huat88": false, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Multi-Door%20Fridge%20580L%20Black%20Glass%20GXJB18HBGVR"},
+        {"category": "ac", "badge": "AC", "title": "LG Aircond 1.0 HP S3-Q09JAYPP", "img": "https://subscribe-smarthome.com/images/lg-aircond-dual-inverter-2026.jpg", "gallery": ["https://subscribe-smarthome.com/images/lg-aircond-dual-inverter-2026.jpg"], "imgAlt": "LG Aircond 1.0 HP S3-Q09JAYPP", "desc": "Wall-mounted 1.0 HP air conditioner for small rooms. Early Wave promo: RM5 off the monthly fee for the whole contract, from RM75/month. T&C apply.", "features": ["RM5 Off Monthly", "5-Year Plan", "1.0 HP", "LG Service Every 6 or 12 Months"], "specs": {"GENERAL": [["Capacity", "1.0 HP"], ["Colour", "White"], ["Indoor Unit Dimensions (W x H x D)", "837 x 308 x 189 mm"]], "SERVICE": [["Regular Visit", "Every 6 or 12 months, depending on plan"]]}, "price": "RM75", "oldPrice": "RM80", "contractOff": "RM5", "contractSave": "RM300", "save": "Save up to RM300", "outright": "N/A", "plans": [["5-Year Regular Visit (every 12 months)", "RM80", "RM75", "RM5 off until contract end"], ["5-Year Regular Visit (every 6 months)", "RM100", "RM95", "RM5 off until contract end"]], "huat88": false, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Aircond%201.0%20HP%20S3-Q09JAYPP"},
+        {"category": "ac", "badge": "AC", "title": "LG Aircond 1.5 HP S3-Q12JAYPP", "img": "https://subscribe-smarthome.com/images/lg-aircond-dual-inverter-2026.jpg", "gallery": ["https://subscribe-smarthome.com/images/lg-aircond-dual-inverter-2026.jpg"], "imgAlt": "LG Aircond 1.5 HP S3-Q12JAYPP", "desc": "Wall-mounted 1.5 HP air conditioner for medium rooms. Early Wave promo: RM5 off the monthly fee for the whole contract, from RM85/month. T&C apply.", "features": ["RM5 Off Monthly", "5-Year Plan", "1.5 HP", "LG Service Every 6 or 12 Months"], "specs": {"GENERAL": [["Capacity", "1.5 HP"], ["Colour", "White"]], "SERVICE": [["Regular Visit", "Every 6 or 12 months, depending on plan"]]}, "price": "RM85", "oldPrice": "RM90", "contractOff": "RM5", "contractSave": "RM300", "save": "Save up to RM300", "outright": "N/A", "plans": [["5-Year Regular Visit (every 12 months)", "RM90", "RM85", "RM5 off until contract end"], ["5-Year Regular Visit (every 6 months)", "RM110", "RM105", "RM5 off until contract end"]], "huat88": false, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Aircond%201.5%20HP%20S3-Q12JAYPP"},
+        {"category": "ac", "badge": "AC", "title": "LG AI Air 1.5 HP S3-Q120AGZB", "img": "https://subscribe-smarthome.com/images/LG%20DUAL%20COOL%20AI%201.5%20HP%20S3NQ120AGZB.ATWGSE1.jpeg", "gallery": ["https://subscribe-smarthome.com/images/LG%20DUAL%20COOL%20AI%201.5%20HP%20S3NQ120AGZB.ATWGSE1.jpeg"], "imgAlt": "LG AI Air 1.5 HP S3-Q120AGZB", "desc": "AI Air 1.5 HP air conditioner with AI cooling and LG ThinQ control. Early Wave promo: RM5 off the monthly fee for the whole contract, from RM90/month. T&C apply.", "features": ["RM5 Off Monthly", "5-Year Plan", "1.5 HP", "LG Service Every 6 or 12 Months"], "specs": {"GENERAL": [["Capacity", "1.5 HP"], ["Colour", "White"], ["Indoor Unit Dimensions (W x H x D)", "799 x 307 x 235 mm"]], "SERVICE": [["Regular Visit", "Every 6 or 12 months, depending on plan"]]}, "price": "RM90", "oldPrice": "RM95", "contractOff": "RM5", "contractSave": "RM300", "save": "Save up to RM300", "outright": "N/A", "plans": [["5-Year Regular Visit (every 12 months)", "RM95", "RM90", "RM5 off until contract end"], ["5-Year Regular Visit (every 6 months)", "RM115", "RM110", "RM5 off until contract end"]], "huat88": false, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20AI%20Air%201.5%20HP%20S3-Q120AGZB"},
+        {"category": "ac", "badge": "AC", "title": "LG Aircond 2.0 HP S3-Q18KAYPA", "img": "https://subscribe-smarthome.com/images/lg-aircond-dual-inverter-2026.jpg", "gallery": ["https://subscribe-smarthome.com/images/lg-aircond-dual-inverter-2026.jpg"], "imgAlt": "LG Aircond 2.0 HP S3-Q18KAYPA", "desc": "Wall-mounted 2.0 HP air conditioner for large rooms. Early Wave promo: RM5 off the monthly fee for the whole contract, from RM105/month. T&C apply.", "features": ["RM5 Off Monthly", "5-Year Plan", "2.0 HP", "LG Service Every 6 or 12 Months"], "specs": {"GENERAL": [["Capacity", "2.0 HP"], ["Colour", "White"]], "SERVICE": [["Regular Visit", "Every 6 or 12 months, depending on plan"]]}, "price": "RM105", "oldPrice": "RM110", "contractOff": "RM5", "contractSave": "RM300", "save": "Save up to RM300", "outright": "N/A", "plans": [["5-Year Regular Visit (every 12 months)", "RM110", "RM105", "RM5 off until contract end"], ["5-Year Regular Visit (every 6 months)", "RM130", "RM125", "RM5 off until contract end"]], "huat88": false, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Aircond%202.0%20HP%20S3-Q18KAYPA"},
+        {"category": "ac", "badge": "AC", "title": "LG Aircond 2.5 HP S3-Q24KLYPA", "img": "https://subscribe-smarthome.com/images/lg-aircond-dual-inverter-2026.jpg", "gallery": ["https://subscribe-smarthome.com/images/lg-aircond-dual-inverter-2026.jpg"], "imgAlt": "LG Aircond 2.5 HP S3-Q24KLYPA", "desc": "Wall-mounted 2.5 HP air conditioner for large rooms and living rooms. Early Wave promo: RM5 off the monthly fee for the whole contract, from RM115/month. T&C apply.", "features": ["RM5 Off Monthly", "5-Year Plan", "2.5 HP", "LG Service Every 6 or 12 Months"], "specs": {"GENERAL": [["Capacity", "2.5 HP"], ["Colour", "White"]], "SERVICE": [["Regular Visit", "Every 6 or 12 months, depending on plan"]]}, "price": "RM115", "oldPrice": "RM120", "contractOff": "RM5", "contractSave": "RM300", "save": "Save up to RM300", "outright": "N/A", "plans": [["5-Year Regular Visit (every 12 months)", "RM120", "RM115", "RM5 off until contract end"], ["5-Year Regular Visit (every 6 months)", "RM140", "RM135", "RM5 off until contract end"]], "huat88": false, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Aircond%202.5%20HP%20S3-Q24KLYPA"},
+        {"category": "ac", "badge": "AC", "title": "LG AI Air 2.5 HP S3-Q2412GZC", "img": "https://subscribe-smarthome.com/images/lg-ai-air-S3-Q2412GZC.jpg", "gallery": ["https://subscribe-smarthome.com/images/lg-ai-air-S3-Q2412GZC.jpg"], "imgAlt": "LG AI Air 2.5 HP S3-Q2412GZC", "desc": "AI Air 2.5 HP air conditioner with AI cooling and LG ThinQ control. Early Wave promo: RM5 off the monthly fee for the whole contract, from RM120/month. T&C apply.", "features": ["RM5 Off Monthly", "5-Year Plan", "2.5 HP", "LG Service Every 6 or 12 Months"], "specs": {"GENERAL": [["Capacity", "2.5 HP"], ["Colour", "White"]], "SERVICE": [["Regular Visit", "Every 6 or 12 months, depending on plan"]]}, "price": "RM120", "oldPrice": "RM125", "contractOff": "RM5", "contractSave": "RM300", "save": "Save up to RM300", "outright": "N/A", "plans": [["5-Year Regular Visit (every 12 months)", "RM125", "RM120", "RM5 off until contract end"], ["5-Year Regular Visit (every 6 months)", "RM145", "RM140", "RM5 off until contract end"]], "huat88": false, "wa": "https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20AI%20Air%202.5%20HP%20S3-Q2412GZC"}
         ];
 
         // Brand mapping by category
@@ -3178,7 +3056,7 @@ window.lgPromoNote = function (product, unitText) {
             '5KG Dry': '5KG drying capacity with gentle care for fabrics.',
             '6KG Dry': '6KG drying capacity for medium-sized loads.',
             '8KG Dry': '8KG drying capacity for large volume drying needs.',
-            '20KG Dry': '20KG drying capacity, perfect for commercial use.',
+            '20KG Dry': '20KG drying capacity for big family loads.',
             '25KG Wash': 'Professional-grade 25KG washing for maximum loads.',
             'Heat Pump': 'Energy-efficient heat pump dryer technology saves electricity.',
             'TurboDrum': 'Powerful TurboDrum for deep and effective cleaning.',
@@ -3225,7 +3103,24 @@ window.lgPromoNote = function (product, unitText) {
             'TrueSteam': 'TrueSteam technology eliminates 99.999% of bacteria.',
             'Auto Door': 'Automatic door opening for enhanced drying performance.',
             'Dehumidify': 'Built-in dehumidifier function for versatile use.',
-            'Sanitary': 'Sanitary cycle eliminates allergens and odors from clothing.'
+            'Sanitary': 'Sanitary cycle eliminates allergens and odors from clothing.',
+            '88% Off Promo': 'Double Huat88 promo (17 Dec 2026 – 31 Mar 2027): 88% off the monthly fee for the first months of the plan. See the plan prices above. T&C apply.',
+            'RM5 Off Monthly': 'Early Wave promo (17 Dec 2026 – 31 Mar 2027): RM5 off the monthly fee until the contract ends. T&C apply.',
+            'RM14 Off Monthly': 'RM14 off the monthly fee until the contract ends (17 Dec 2026 – 31 Mar 2027 promo). T&C apply.',
+            'RM20 Off Monthly': 'RM20 off the monthly fee until the contract ends (17 Dec 2026 – 31 Mar 2027 promo). T&C apply.',
+            'RM14–RM20 Off Monthly': 'RM20 off on 5-year plans, RM14 off on 7-year plans, until the contract ends (17 Dec 2026 – 31 Mar 2027 promo). T&C apply.',
+            '7-Year Plan': 'Choose a 7-year or 5-year plan. The 7-year plan has the lowest monthly fee.',
+            '5-Year Plan': '5-year monthly plan. See the plan prices above for the service options.',
+            'Hot, Ambient & Cold': 'Hot, ambient and cold water from one tap.',
+            'Undersink Design': 'Installs under the kitchen sink; only the faucet sits on the counter.',
+            'Compact Size': 'Small and light (250 x 360 x 250 mm) for bedrooms and small rooms.',
+            'Wall-Fit Design': 'Slim body, only 180 mm deep, so it stands close to the wall.',
+            '11KG Wash': '11KG washing capacity for family loads.',
+            '7KG Dry': '7KG drying capacity in the same machine.',
+            'Front Load Dryer': 'Front load clothes dryer, 600 x 850 x 660 mm.',
+            'Front Load Washer': 'Front load washing machine, 600 x 850 x 565 mm.',
+            '580L Capacity': 'Spacious 580L multi-door fridge.',
+            'LG Service Every 6 or 12 Months': 'An LG technician services the unit every 12 months, or every 6 months on the higher plan.'
         };
         // Feature icons (emoji-based)
         const featIconMap = {
@@ -3254,7 +3149,14 @@ window.lgPromoNote = function (product, unitText) {
             '75\" Screen': '&#127903;', 'QNED Mini LED': '&#127903;', '65\" Screen': '&#127903;', 'AI': '&#129302;',
             'Dual Battery': '&#128267;', 'Auto Empty': '&#128230;', 'UVC LED': '&#128161;',
             'QuadWash': '&#128167;', 'TrueSteam': '&#9729;', 'Auto Door': '&#128682;',
-            'Dehumidify': '&#127783;', 'Sanitary': '&#128083;'
+            'Dehumidify': '&#127783;', 'Sanitary': '&#128083;',
+            '88% Off Promo': '&#127873;', 'RM5 Off Monthly': '&#127873;', 'RM14 Off Monthly': '&#127873;',
+            'RM20 Off Monthly': '&#127873;', 'RM14–RM20 Off Monthly': '&#127873;',
+            '7-Year Plan': '&#128197;', '5-Year Plan': '&#128197;', 'Hot, Ambient & Cold': '&#128167;',
+            'Undersink Design': '&#128688;', 'Compact Size': '&#127968;', 'Wall-Fit Design': '&#127968;',
+            '11KG Wash': '&#128230;', '7KG Dry': '&#127788;', 'Front Load Dryer': '&#127788;',
+            'Front Load Washer': '&#128167;', '580L Capacity': '&#128229;',
+            'LG Service Every 6 or 12 Months': '&#128295;'
         };
 
         function parsePrice(priceStr) {
@@ -3342,7 +3244,7 @@ window.lgPromoNote = function (product, unitText) {
             document.getElementById('spTitle').textContent = p.title;
 
             // Model
-            var modelMatch = p.title.match(/([A-Z]+\d+[A-Z]*\d*)/);
+            var modelMatch = p.title.match(/([A-Z0-9]+(?:-[A-Z0-9]+)+|[A-Z]+\d+[A-Z0-9]*)\s*$/) || p.title.match(/([A-Z]+\d+[A-Z]*\d*)/);
             document.getElementById('spModel').textContent = modelMatch ? modelMatch[1] : '';
 
             // Description
@@ -3456,6 +3358,18 @@ window.lgPromoNote = function (product, unitText) {
                           '</div>';
                     }).join('');
                 } else { plansWrap.style.display = 'none'; }
+            }
+            var termsEl = document.getElementById('spPromoTerms');
+            if (termsEl) {
+                if (p.promoMonths) {
+                    termsEl.innerHTML = '88% off applies for the first ' + p.promoMonths + ' months' +
+                        (String(p.promoMonths).indexOf(' or ') !== -1 ? ', depending on the plan' : '') +
+                        '. After that, the normal monthly rate applies. <strong>T&amp;C apply</strong> — WhatsApp us for details.';
+                } else if (p.contractOff) {
+                    termsEl.innerHTML = 'The ' + p.contractOff + '/month discount applies until the contract ends. <strong>T&amp;C apply</strong> — WhatsApp us for details.';
+                } else {
+                    termsEl.innerHTML = 'Promo rate applies during the promotional period only, then the normal rate resumes. <strong>T&amp;C apply</strong> — WhatsApp us for the full plan table.';
+                }
             }
             var outRow = document.getElementById('spRowOutright');
             var outrightEl = document.getElementById('spPriceOutright');
@@ -3572,6 +3486,95 @@ window.lgPromoNote = function (product, unitText) {
 
 </script>
 
+<!-- ===== Double Huat88 promo: 88% off water, air, washer, fridge (hides itself from 1 Apr 2027) ===== -->
+<style>
+.hp-spot{max-width:1100px;margin:18px auto 0;padding:0 16px}
+.hp-card{background:linear-gradient(135deg,#fff4ee 0%,#ffffff 60%);border:1px solid rgba(196,30,58,.18);border-radius:16px;padding:14px;box-shadow:0 4px 18px rgba(16,19,28,.05)}
+.hp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.hp-badge{display:inline-block;background:#c41e3a;color:#fff;font-weight:800;font-size:.7rem;letter-spacing:.05em;padding:3px 9px;border-radius:999px;margin-bottom:5px}
+.hp-head h2{font-size:1.15rem;margin:0;color:#10131c;line-height:1.3}
+.hp-head p{margin:3px 0 0;font-size:.8rem;color:#4c5566;line-height:1.5;max-width:640px}
+.hp-cta{background:#c41e3a;color:#fff;font-weight:700;font-size:.82rem;padding:9px 14px;border-radius:10px;text-decoration:none;white-space:nowrap}
+.hp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:720px){.hp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hp-tile{display:block;width:100%;background:#fff;border:1px solid rgba(16,19,28,.08);border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.hp-tile:active{transform:scale(.98)}
+.hp-tile-img{height:112px;display:flex;align-items:center;justify-content:center;background:#fff;padding:8px}
+.hp-tile-img img{max-width:100%;max-height:100%;object-fit:contain}
+.hp-tile-b{padding:8px 10px 10px;border-top:1px solid rgba(16,19,28,.05)}
+.hp-tile-c{font-size:.8rem;font-weight:700;color:#10131c}
+.hp-tile-p{font-size:1.1rem;font-weight:800;color:#c41e3a;margin-top:2px}
+.hp-tile-p small{font-size:.68rem;font-weight:600;color:#6b7385}
+.hp-tile-o{font-size:.7rem;color:#8a91a1}
+.hp-tile-go{font-size:.72rem;font-weight:700;color:#c41e3a;margin-top:5px}
+.hp-note{font-size:.72rem;color:#6b7385;margin:10px 0 0;line-height:1.45}
+</style>
+<section class="hp-spot" id="huatPromo">
+<div class="hp-card">
+<div class="hp-head">
+<div><span class="hp-badge">88% OFF</span><h2 id="hpTitle">Double Huat88: 88% off monthly fees</h2><p id="hpSub">Water purifiers, air purifiers, washers and fridges: 88% off the monthly fee for the first 6 to 12 months, depending on model and plan. Until 31 Mar 2027.</p></div>
+<a class="hp-cta" id="hpCta" href="https://api.whatsapp.com/send?phone=601176060833" target="_blank" rel="noopener">💬 Help me choose</a>
+</div>
+<div class="hp-grid" id="hpGrid"></div>
+<p class="hp-note" id="hpNote">After the promo months, the normal monthly fee applies. T&amp;C apply.</p>
+</div>
+</section>
+<script>
+(function(){
+var END=new Date('2027-04-01T00:00:00+08:00'); // Double Huat88 ends 31 Mar 2027
+var WA='601176060833',CATS=['water','air','washer','fridge'];
+var T={
+ en:{title:'Double Huat88: 88% off monthly fees',sub:'Water purifiers, air purifiers, washers and fridges: 88% off the monthly fee for the first 6 to 12 months, depending on model and plan. Until 31 Mar 2027.',
+  cat:{water:'Water purifiers',air:'Air purifiers',washer:'Washers & dryers',fridge:'Fridges'},from:'from ',per:'/mth',normal:'normal ',go:'See models →',
+  note:'After the promo months, the normal monthly fee applies. T&C apply.',cta:'💬 Help me choose',
+  ctaMsg:'Hi Kelvin, I saw the Double Huat88 88% off promo. Which one suits my home?'},
+ zh:{title:'Double Huat88：月费 88% off',sub:'滤水机、空气净化器、洗衣机、冰箱：头 6 到 12 个月月费 88% off（看型号和配套）。优惠到 2027年3月31日。',
+  cat:{water:'滤水机',air:'空气净化器',washer:'洗衣机 / 干衣机',fridge:'冰箱'},from:'',per:'/月起',normal:'原价 ',go:'看型号 →',
+  note:'优惠月份过后恢复正常月费。条规与条件适用。',cta:'💬 帮我挑',
+  ctaMsg:'Hi Kelvin，我看到 Double Huat88 88% off 优惠，哪一台适合我家？'},
+ ms:{title:'Double Huat88: 88% off yuran bulanan',sub:'Penapis air, penapis udara, mesin basuh dan peti sejuk: 88% off yuran bulanan untuk 6 hingga 12 bulan pertama, bergantung pada model dan pelan. Sehingga 31 Mac 2027.',
+  cat:{water:'Penapis air',air:'Penapis udara',washer:'Mesin basuh & pengering',fridge:'Peti sejuk'},from:'dari ',per:'/bln',normal:'harga biasa ',go:'Lihat model →',
+  note:'Selepas bulan promosi, yuran bulanan biasa dikenakan. Tertakluk pada T&S.',cta:'💬 Tolong pilihkan',
+  ctaMsg:'Hi Kelvin, saya nampak promosi Double Huat88 88% off. Yang mana sesuai untuk rumah saya?'}
+};
+function lang(){try{var l=localStorage.getItem('lg-lang')||'en';return T[l]?l:'en'}catch(e){return 'en'}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function num(s){return parseInt(String(s).replace(/\D/g,''))||0}
+function render(){
+ var box=document.getElementById('huatPromo');if(!box)return;
+ if(new Date()>=END){box.setAttribute('data-off','1');box.style.display='none';return;}
+ var d=T[lang()],$=function(i){return document.getElementById(i)};
+ $('hpTitle').textContent=d.title;$('hpSub').textContent=d.sub;$('hpNote').textContent=d.note;
+ var cta=$('hpCta');cta.textContent=d.cta;cta.href='https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent(d.ctaMsg);
+ var tiles=[];
+ if(typeof productData!=='undefined'){
+  CATS.forEach(function(c){
+   var best=null;
+   productData.forEach(function(p){if(p.category===c&&p.promoMonths&&p.price&&(!best||num(p.price)<num(best.price)))best=p;});
+   if(best)tiles.push({c:c,p:best});
+  });
+ }
+ if(!tiles.length){box.setAttribute('data-off','1');box.style.display='none';return;}
+ $('hpGrid').innerHTML=tiles.map(function(x){
+  var p=x.p;
+  return '<button type="button" class="hp-tile" data-cat="'+x.c+'"><div class="hp-tile-img"><img loading="eager" alt="'+esc(p.imgAlt||p.title)+'" src="'+esc(p.img)+'"></div>'+
+   '<div class="hp-tile-b"><div class="hp-tile-c">'+esc(d.cat[x.c])+'</div>'+
+   '<div class="hp-tile-p"><small>'+esc(d.from)+'</small>'+esc(p.price)+'<small>'+esc(d.per)+'</small></div>'+
+   (p.oldPrice?'<div class="hp-tile-o">'+esc(d.normal)+esc(p.oldPrice)+'</div>':'')+
+   '<div class="hp-tile-go">'+esc(d.go)+'</div></div></button>';
+ }).join('');
+}
+document.addEventListener('click',function(e){
+ var b=e.target&&e.target.closest&&e.target.closest('.hp-tile');
+ if(b&&typeof filterProducts==='function')filterProducts(b.getAttribute('data-cat'));
+});
+document.addEventListener('DOMContentLoaded',function(){
+ render();
+ document.querySelectorAll('.lang-btn').forEach(function(b){b.addEventListener('click',function(){setTimeout(render,50)})});
+});
+})();
+</script>
+<!-- ===== /Double Huat88 promo ===== -->
 <!-- ===== Aircond spotlight (compact, auto-reads productData) ===== -->
 <style>
 .ac-spot{max-width:1100px;margin:18px auto 0;padding:0 16px}
@@ -3627,28 +3630,28 @@ window.lgPromoNote = function (product, unitText) {
 (function(){
 var WA='601176060833';
 var T={
- en:{title:'LG Aircond (Air Conditioners)',sub:'Real monthly price: promo for the first 9 months, then normal rate.',
-  more:'Installation, which HP to pick, how to apply',promoLbl:'/mth · first 9 mths',after:'then',
+ en:{title:'LG Aircond (Air Conditioners)',sub:'Early Wave promo: RM5 off every month until the contract ends. 5-year plans.',
+  more:'Installation, which HP to pick, how to apply',promoLbl:'/mth',after:'normal',
   instH:'What installation covers',inst:['Installed by LG-appointed installer','Includes up to 10 ft of copper piping','Extra piping and trunking are charged by the installer directly (amount confirmed with you before work starts)'],
   sizeH:'Which HP for my room?',size:['Up to ~120 sq ft: 1.0 HP','~120–200 sq ft: 1.5 HP','~200–300 sq ft: 2.0 HP','~300 sq ft+ / living room: 2.5 HP'],sizeNote:'Rough guide. Sun-facing rooms or top floors may need a bigger unit.',
   stepH:'How to apply',steps:['WhatsApp us your room size and area','We recommend a unit and send the application link','Once approved, we arrange your installation date'],
-  priceNote:'Promo applies for the first 9 months only, then the normal rate resumes. T&C apply.',
+  priceNote:'Early Wave promo (17 Dec 2026 – 31 Mar 2027): RM5 off the monthly fee until the contract ends. Prices shown are 5-year plans with LG servicing every 12 months; servicing every 6 months is RM20 more a month. T&C apply.',
   cta:'💬 Help me pick',ctaMsg:'Hi Kelvin, I want to get an air conditioner. My room size is about ___ sq ft, in ___ area. Which one do you recommend?',
   trust:'Authorized LG Subscription Consultant · ID M260389 · Ipoh, Perak',pageLink:'All aircond prices & FAQ →',pageUrl:'/aircond-ipoh/'},
- zh:{title:'LG 冷气',sub:'每月真实价钱：头9个月优惠价，之后恢复正常价。',
-  more:'安装包含什么 · 选几匹 · 申请步骤',promoLbl:'/月 · 头9个月',after:'之后',
+ zh:{title:'LG 冷气',sub:'早鸟优惠：每月减 RM5，一直减到合约结束。5 年配套。',
+  more:'安装包含什么 · 选几匹 · 申请步骤',promoLbl:'/月',after:'原价',
   instH:'安装包含什么',inst:['由LG指定安装师傅安装','包含最多10尺铜管','超出的铜管和线槽（trunking）由安装师傅直接收费，开工前先跟你确认金额'],
   sizeH:'我的房间该选几匹？',size:['约120平方尺以内：1.0匹','约120–200平方尺：1.5匹','约200–300平方尺：2.0匹','约300平方尺以上/客厅：2.5匹'],sizeNote:'大概参考。西晒房间或顶楼可能需要大一级。',
   stepH:'申请步骤',steps:['WhatsApp 告诉我们房间大小和住哪个区','我们推荐合适的型号并发申请链接','批准后，跟你约安装日期'],
-  priceNote:'优惠价只适用于头9个月，之后恢复正常月费。条规与条件适用。',
+  priceNote:'早鸟优惠（2026年12月17日至2027年3月31日）：月费减 RM5，一直到合约结束。显示的价钱是 5 年配套、LG 每 12 个月保养一次；每 6 个月保养一次，每月多 RM20。条规与条件适用。',
   cta:'💬 帮我挑',ctaMsg:'Kelvin 你好，我想装冷气，房间大约___平方尺，住在___区，你推荐哪一台？',
   trust:'LG 授权订阅顾问 · 编号 M260389 · 霹雳怡保',pageLink:'全部冷气价钱和常见问题 →',pageUrl:'/zh/aircond-ipoh/'},
- ms:{title:'Aircond LG (Penghawa Dingin)',sub:'Harga bulanan sebenar: promosi 9 bulan pertama, kemudian harga biasa.',
-  more:'Pemasangan, pilih berapa HP, cara memohon',promoLbl:'/bln · 9 bln pertama',after:'kemudian',
+ ms:{title:'Aircond LG (Penghawa Dingin)',sub:'Promosi Early Wave: RM5 off setiap bulan hingga tamat kontrak. Pelan 5 tahun.',
+  more:'Pemasangan, pilih berapa HP, cara memohon',promoLbl:'/bln',after:'harga biasa',
   instH:'Apa yang dilindungi pemasangan',inst:['Dipasang oleh pemasang yang dilantik LG','Termasuk paip kuprum sehingga 10 kaki','Paip tambahan dan trunking dicaj terus oleh pemasang (jumlah disahkan sebelum kerja bermula)'],
   sizeH:'Berapa HP untuk bilik saya?',size:['Sehingga ~120 kps: 1.0 HP','~120–200 kps: 1.5 HP','~200–300 kps: 2.0 HP','~300 kps ke atas / ruang tamu: 2.5 HP'],sizeNote:'Panduan kasar. Bilik terkena matahari atau tingkat atas mungkin perlu unit lebih besar.',
   stepH:'Cara memohon',steps:['WhatsApp saiz bilik dan kawasan anda','Kami cadangkan unit dan hantar pautan permohonan','Selepas diluluskan, kami atur tarikh pemasangan'],
-  priceNote:'Promosi hanya untuk 9 bulan pertama, kemudian harga biasa. Terma & syarat terpakai.',
+  priceNote:'Promosi Early Wave (17 Dis 2026 – 31 Mac 2027): RM5 off yuran bulanan hingga tamat kontrak. Harga yang ditunjukkan ialah pelan 5 tahun dengan servis LG setiap 12 bulan; servis setiap 6 bulan RM20 lebih sebulan. Terma & syarat terpakai.',
   cta:'💬 Tolong pilihkan',ctaMsg:'Hi Kelvin, saya nak pasang aircond. Saiz bilik lebih kurang ___ kps, kawasan ___. Yang mana anda cadangkan?',
   trust:'Perunding Langganan LG Bertauliah · ID M260389 · Ipoh, Perak',pageLink:'Semua harga aircond & soalan lazim →',pageUrl:'/ms/aircond-ipoh/'}
 };
@@ -3678,7 +3681,7 @@ function render(){
  }
  $('acStrip').innerHTML=rows.map(function(r){
   var p=r.p,old=p.oldPrice&&p.oldPrice!==p.price?'<div class="ac-mini-o">'+d.after+' '+esc(p.oldPrice)+'</div>':'';
-  return '<div class="ac-mini" onclick="showProductDetail('+r.idx+')"><div class="ac-mini-img"><img loading="lazy" alt="'+esc(p.title)+'" src="'+esc(p.img)+'"></div><div class="ac-mini-b"><div class="ac-mini-hp">'+(r.hp===99?'':r.hp.toFixed(1)+' HP')+'</div><div class="ac-mini-n">'+esc(p.title.replace(/^LG\s*/i,''))+'</div><div class="ac-mini-p">'+esc(p.price)+'<small>'+d.promoLbl+'</small></div>'+old+'</div></div>';
+  return '<div class="ac-mini" onclick="showProductDetail('+r.idx+')"><div class="ac-mini-img"><img loading="lazy" alt="'+esc(p.title)+'" src="'+esc(p.img)+'"></div><div class="ac-mini-b"><div class="ac-mini-hp">'+(r.hp===99?'':r.hp.toFixed(1)+' HP')+'</div><div class="ac-mini-n">'+esc(p.title.replace(/^LG\s*/i,'').replace(/^Aircond\s*/i,'').replace(/\s*\d(?:\.\d)?\s*HP\s*/i,' ').trim())+'</div><div class="ac-mini-p">'+esc(p.price)+'<small>'+d.promoLbl+'</small></div>'+old+'</div></div>';
  }).join('');
 }
 document.addEventListener('DOMContentLoaded',function(){
@@ -3692,585 +3695,592 @@ document.addEventListener('DOMContentLoaded',function(){
 <div class="section-title reveal-up">
 <span class="section-kicker" data-i18n="section_kicker">⚡ Handpicked For You</span>
 <h2 data-i18n="our_collection">Our Collection</h2>
-<p id="collectionSubtitle">27 premium appliances for your modern home</p>
+<p id="collectionSubtitle">29 premium appliances for your modern home</p>
 <div class="section-title-underline"></div>
 </div>
 <div class="products-grid" id="productsGrid">
+<!-- PRODUCT-CARDS:START (generated by _tools/build_products.py) -->
 <div class="product-card" data-category="water">
 <div class="product-image" onclick="showProductDetail(0)" style="cursor: pointer;">
-            
 <img alt="LG PuriCare Water Purifier WD516AN" loading="eager" decoding="async" src="https://subscribe-smarthome.com/images/LG%20PuriCare%20Water%20Purifier%20WD516AN.jpeg"/>
-            
-
-        </div>
+</div>
 <div class="product-info">
 <h3>LG PuriCare Water Purifier WD516AN</h3>
-<p class="product-desc">12-month 77% off promo: RM70 → RM17/month. Tankless design with 4-stage filtration and UV sterilization. Hot, cold &amp; ambient water.</p>
-<p class="product-tnc">Promo rate for the promo period only, then normal rate resumes. <strong>T&amp;C apply</strong>.</p>
+<p class="product-desc">Tankless water purifier with hot, ambient and cold water, 4-stage filtration and UV sterilization. Slim 168 mm. Colours: Calming Navy, Silver. Double Huat88 promo: 88% off the monthly fee for the first 8 or 12 months (depending on plan), from RM8/month. T&amp;C apply.</p>
+<p class="product-tnc">Promo price for the promo months only, then the normal price applies. <strong>T&amp;C apply</strong>.</p>
 <div class="product-features">
-<span class="feature-tag">12-Month 77% Off</span><span class="feature-tag">4-Stage Filter</span><span class="feature-tag">UV Sterilization</span><span class="feature-tag">WQA Gold Seal</span><span class="feature-tag">7-Year Warranty</span>
+<span class="feature-tag">88% Off Promo</span><span class="feature-tag">7-Year Plan</span><span class="feature-tag">Hot, Ambient &amp; Cold</span><span class="feature-tag">4-Stage Filter</span>
 </div>
 <div class="product-footer">
 <div class="product-price-wrapper">
-<div class="product-price">RM17<span>/mth</span></div>
-<div class="product-price-note">Promo: first 12 months, then RM70/mth</div>
+<div class="product-price">RM8<span>/mth</span></div>
+<div class="product-price-note">88% off first 8 or 12 months, then RM70/mth</div>
 </div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20can%20you%20send%20me%20the%20full%20price%20breakdown%20for%20the%20WD516AN%20water%20purifier%3F%20(RM17%20promo%20%2B%20what%20I%20pay%20after)" >💬 Get Full Price</a>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20PuriCare%20Water%20Purifier%20WD516AN" >💬 Ask Us</a>
 </div>
 </div>
 </div>
-
 <div class="product-card" data-category="water">
-<div class="product-image" onclick="showProductDetail(1)" style="cursor: pointer; position:relative;">
-            
-<img alt="LG Undersink Water Purifier WU525BS" loading="eager" decoding="async" src="https://subscribe-smarthome.com/images/LG%20Undersink%20Water%20Purifier%20WU525BS.jpeg"/>
-            
-
-        </div>
+<div class="product-image" onclick="showProductDetail(1)" style="cursor: pointer;">
+<img alt="LG Objet Collection Water Purifier WD518AN" loading="eager" decoding="async" src="https://subscribe-smarthome.com/images/LG%20Objet%20Collection%20(4%20Colors)%20WD518AN.jpeg"/>
+</div>
 <div class="product-info">
-<h3>LG Undersink Water Purifier WU525BS</h3>
-<p class="product-desc">9-month 50% off promo: RM110 → RM55/month. Sleek undersink design with modern faucet. T&amp;C apply.</p>
-<p class="product-tnc">Promo rate for the promo period only, then normal rate resumes. <strong>T&amp;C apply</strong>.</p>
+<h3>LG Objet Collection Water Purifier WD518AN</h3>
+<p class="product-desc">Objet Collection water purifier with hot, ambient and cold water and UV auto sterilization. Slim 168 mm. Colours: Calming Beige, Calming Cream Grey. Double Huat88 promo: 88% off the monthly fee for the first 8 or 12 months (depending on plan), from RM8/month. T&amp;C apply.</p>
+<p class="product-tnc">Promo price for the promo months only, then the normal price applies. <strong>T&amp;C apply</strong>.</p>
 <div class="product-features">
-<span class="feature-tag">9-Month 50% Off</span><span class="feature-tag">Hot Cold Ambient</span><span class="feature-tag">LG ThinQ</span><span class="feature-tag">7-Year Warranty</span>
+<span class="feature-tag">88% Off Promo</span><span class="feature-tag">7-Year Plan</span><span class="feature-tag">Hot, Ambient &amp; Cold</span><span class="feature-tag">UV Sterilization</span>
 </div>
 <div class="product-footer">
 <div class="product-price-wrapper">
-<div class="product-price">RM55<span>/mth</span></div>
-<div class="product-price-note">Promo: first 9 months, then RM110/mth</div>
+<div class="product-price">RM8<span>/mth</span></div>
+<div class="product-price-note">88% off first 8 or 12 months, then RM70/mth</div>
 </div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20can%20you%20send%20me%20the%20full%20price%20breakdown%20for%20the%20WU525BS%20undersink%20purifier%3F%20(RM55%20promo%20%2B%20what%20I%20pay%20after)" >💬 Get Full Price</a>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Objet%20Collection%20Water%20Purifier%20WD518AN" >💬 Ask Us</a>
 </div>
 </div>
 </div>
 <div class="product-card" data-category="water">
 <div class="product-image" onclick="showProductDetail(2)" style="cursor: pointer;">
-            
-<img alt="LG Objet Collection (4 Colors) WD518AN" loading="eager" decoding="async" src="https://subscribe-smarthome.com/images/LG%20Objet%20Collection%20(4%20Colors)%20WD518AN.jpeg"/>
-            
-
-        </div>
+<img alt="LG ATOM U Undersink Water Purifier WU525BS" loading="eager" decoding="async" src="https://subscribe-smarthome.com/images/LG%20Undersink%20Water%20Purifier%20WU525BS.jpeg"/>
+</div>
 <div class="product-info">
-<h3>LG Objet Collection (4 Colors) WD518AN</h3>
-<p class="product-desc">12-month 77% off promo: RM70 → RM17/month. Premium wall-mounted purifier in 4 elegant colors.</p>
-<p class="product-tnc">Promo rate for the promo period only, then normal rate resumes. <strong>T&amp;C apply</strong>.</p>
+<h3>LG ATOM U Undersink Water Purifier WU525BS</h3>
+<p class="product-desc">Undersink water purifier: a slim faucet gives hot, ambient and cold water while the filter unit hides under the sink. Colours: Black, Silver. Double Huat88 promo: 88% off the monthly fee for the first 8 or 12 months (depending on plan), from RM13/month. T&amp;C apply.</p>
+<p class="product-tnc">Promo price for the promo months only, then the normal price applies. <strong>T&amp;C apply</strong>.</p>
 <div class="product-features">
-<span class="feature-tag">12-Month 77% Off</span><span class="feature-tag">4 Colors</span><span class="feature-tag">WQA Gold Seal</span><span class="feature-tag">Auto Sterilization</span><span class="feature-tag">7-Year Warranty</span>
+<span class="feature-tag">88% Off Promo</span><span class="feature-tag">7-Year Plan</span><span class="feature-tag">Hot, Ambient &amp; Cold</span><span class="feature-tag">Undersink Design</span>
 </div>
 <div class="product-footer">
 <div class="product-price-wrapper">
-<div class="product-price">RM17<span>/mth</span></div>
-<div class="product-price-note">Promo: first 12 months, then RM70/mth</div>
+<div class="product-price">RM13<span>/mth</span></div>
+<div class="product-price-note">88% off first 8 or 12 months, then RM110/mth</div>
 </div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20can%20you%20send%20me%20the%20full%20price%20breakdown%20for%20the%20WD518AN%20water%20purifier%3F%20(RM17%20promo%20%2B%20what%20I%20pay%20after)" >💬 Get Full Price</a>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20ATOM%20U%20Undersink%20Water%20Purifier%20WU525BS" >💬 Ask Us</a>
 </div>
 </div>
 </div>
 <div class="product-card" data-category="air">
 <div class="product-image" onclick="showProductDetail(3)" style="cursor: pointer;">
-            
-<img alt="16L Dual Inverter Dehumidifier DD16GM" loading="eager" decoding="async" src="https://subscribe-smarthome.com/images/16L%20Dual%20Inverter%20Dehumidifier%20DD16GM.jpeg"/>
-
-
-        </div>
+<img alt="LG AeroMini Air Purifier AS30GGW10" loading="eager" decoding="async" src="https://subscribe-smarthome.com/images/lg-aeromini-AS30GGW10.jpg"/>
+</div>
 <div class="product-info">
-<h3>16L Dual Inverter Dehumidifier DD16GM</h3>
-<p class="product-desc">9-month 50% off promo: RM70 → RM35/month, T&amp;C apply. Dual Inverter Compressor with compact design. Hidden handle &amp; cord.</p>
-<p class="product-tnc"><strong>T&amp;C apply</strong> — WhatsApp us for plan details.</p>
+<h3>LG AeroMini Air Purifier AS30GGW10</h3>
+<p class="product-desc">Compact air purifier for bedrooms and small rooms. Double Huat88 promo: 88% off the monthly fee for the first 6 or 8 months (depending on plan), from RM5/month. T&amp;C apply.</p>
+<p class="product-tnc">Promo price for the promo months only, then the normal price applies. <strong>T&amp;C apply</strong>.</p>
 <div class="product-features">
-<span class="feature-tag">Dual Inverter</span><span class="feature-tag">Compact Design</span><span class="feature-tag">LG ThinQ</span><span class="feature-tag">7-Year Warranty</span>
+<span class="feature-tag">88% Off Promo</span><span class="feature-tag">7-Year Plan</span><span class="feature-tag">Compact Size</span>
 </div>
 <div class="product-footer">
-<div class="product-price">RM35<span>/mth</span></div>
-<div class="product-price-note">Promo: first 9 months, then RM70/mth</div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%20want%20to%20subscribe%20to%2016L%20Dual%20Inverter%20Dehumidifier" >💬 Ask Us</a>
+<div class="product-price-wrapper">
+<div class="product-price">RM5<span>/mth</span></div>
+<div class="product-price-note">88% off first 6 or 8 months, then RM40/mth</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20AeroMini%20Air%20Purifier%20AS30GGW10" >💬 Ask Us</a>
 </div>
 </div>
 </div>
-
-
-
-
 <div class="product-card" data-category="air">
 <div class="product-image" onclick="showProductDetail(4)" style="cursor: pointer;">
-            
-<img alt="LG Alpha Pet Single Booster AS65GDBY0" loading="lazy" src="https://subscribe-smarthome.com/images/LG%20PuriCare%20360%20Alpha%20Pet%20Single%20Beige.jpeg"/>
-            
-
-        </div>
+<img alt="LG HIT Air Purifier AS60GHBT0" loading="lazy" decoding="async" src="https://subscribe-smarthome.com/images/lg-hit-air-purifier-AS60GHBT0.jpg"/>
+</div>
 <div class="product-info">
-<h3>LG Alpha Pet Single Booster AS65GDBY0</h3>
-<p class="product-desc">PuriCare 360° with PM 1.0 filtration, covers up to 61 m² (~660 sqft). September offer: RM5/month off for the whole contract. T&amp;C apply.</p>
-<p class="product-tnc">Discount applies for the full contract term. <strong>T&amp;C apply</strong>.</p>
+<h3>LG HIT Air Purifier AS60GHBT0</h3>
+<p class="product-desc">Round air purifier with 360° purification, in Blue. Double Huat88 promo: 88% off the monthly fee for the first 6 or 8 months (depending on plan), from RM7/month. T&amp;C apply.</p>
+<p class="product-tnc">Promo price for the promo months only, then the normal price applies. <strong>T&amp;C apply</strong>.</p>
 <div class="product-features">
-<span class="feature-tag">Covers 61 m² (~660 sqft)</span><span class="feature-tag">PM 1.0 Filtration</span><span class="feature-tag">Single Booster</span><span class="feature-tag">Pet Mode</span><span class="feature-tag">7-Year Warranty</span>
+<span class="feature-tag">88% Off Promo</span><span class="feature-tag">7-Year Plan</span><span class="feature-tag">360° Purification</span>
 </div>
 <div class="product-footer">
-<div class="product-price">RM70<span>/mth</span></div>
-<div class="product-price-note">RM5/mth off the whole plan · save up to RM420</div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%20want%20to%20subscribe%20to%20LG%20Alpha%20Pet%20Single%20Booster" >💬 Ask Us</a>
+<div class="product-price-wrapper">
+<div class="product-price">RM7<span>/mth</span></div>
+<div class="product-price-note">88% off first 6 or 8 months, then RM55/mth</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20HIT%20Air%20Purifier%20AS60GHBT0" >💬 Ask Us</a>
 </div>
 </div>
 </div>
 <div class="product-card" data-category="air">
 <div class="product-image" onclick="showProductDetail(5)" style="cursor: pointer;">
-            
-<img alt="LG Alpha Pet Double Booster AS10GDBY0" loading="lazy" src="https://subscribe-smarthome.com/images/LG%20Alpha%20Pet%20Double%20Booster%20AS10GDBY0.jpeg"/>
-            
-
-        </div>
+<img alt="LG WallFit Air Purifier AS60GLSG0" loading="lazy" decoding="async" src="https://subscribe-smarthome.com/images/lg-wallfit-AS60GLSG0.jpg"/>
+</div>
 <div class="product-info">
-<h3>LG Alpha Pet Double Booster AS10GDBY0</h3>
-<p class="product-desc">PuriCare 360° with PM 1.0 filtration, covers up to 104 m² (~1,120 sqft). Double Booster for open-plan homes. T&amp;C apply.</p>
-<p class="product-tnc"><strong>T&amp;C apply</strong> — WhatsApp us for plan details.</p>
+<h3>LG WallFit Air Purifier AS60GLSG0</h3>
+<p class="product-desc">Slim air purifier, only 180 mm deep, so it sits close to the wall. Double Huat88 promo: 88% off the monthly fee for the first 6 or 8 months (depending on plan), from RM7/month. T&amp;C apply.</p>
+<p class="product-tnc">Promo price for the promo months only, then the normal price applies. <strong>T&amp;C apply</strong>.</p>
 <div class="product-features">
-<span class="feature-tag">Covers 104 m² (~1,120 sqft)</span><span class="feature-tag">PM 1.0 Filtration</span><span class="feature-tag">Double Booster</span><span class="feature-tag">Pet Mode</span><span class="feature-tag">7-Year Warranty</span>
+<span class="feature-tag">88% Off Promo</span><span class="feature-tag">7-Year Plan</span><span class="feature-tag">Wall-Fit Design</span>
 </div>
 <div class="product-footer">
-<div class="product-price">RM53<span>/mth</span></div>
-<div class="product-price-note">Promo price · then RM105/mth</div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%20want%20to%20subscribe%20to%20LG%20Alpha%20Pet%20Double%20Booster" >💬 Ask Us</a>
+<div class="product-price-wrapper">
+<div class="product-price">RM7<span>/mth</span></div>
+<div class="product-price-note">88% off first 6 or 8 months, then RM60/mth</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20WallFit%20Air%20Purifier%20AS60GLSG0" >💬 Ask Us</a>
 </div>
 </div>
 </div>
 <div class="product-card" data-category="air">
 <div class="product-image" onclick="showProductDetail(6)" style="cursor: pointer;">
-            
-<img alt="LG Cat Tower Air Purifier AS25GCBZ0" loading="lazy" src="https://subscribe-smarthome.com/images/LG%20Cat%20Tower%20Air%20Purifier%20AS25GCBZ0.jpeg"/>
-            
-
-        </div>
+<img alt="LG Aero Booster Air Purifier AS55GGSY0" loading="lazy" decoding="async" src="https://subscribe-smarthome.com/images/LG%20Aero%20Booster%20Air%20Purifier%20AS55GGSY0.jpeg"/>
+</div>
 <div class="product-info">
-<h3>LG Cat Tower Air Purifier AS25GCBZ0</h3>
-<p class="product-desc">9-month 50% off promo: RM70 → RM35/month, T&amp;C apply. Unique air purifier with built-in cat resting platform. 550sf coverage.</p>
-<p class="product-tnc">Promo rate for the promo period only, then normal rate resumes. <strong>T&amp;C apply</strong>.</p>
+<h3>LG Aero Booster Air Purifier AS55GGSY0</h3>
+<p class="product-desc">Tower air purifier with a booster fan for faster air circulation. Double Huat88 promo: 88% off the monthly fee for the first 6 or 8 months (depending on plan), from RM8/month. T&amp;C apply.</p>
+<p class="product-tnc">Promo price for the promo months only, then the normal price applies. <strong>T&amp;C apply</strong>.</p>
 <div class="product-features">
-<span class="feature-tag">9-Month 50% Off</span><span class="feature-tag">Cat Platform</span><span class="feature-tag">Covers 51 m² (~550 sqft)</span><span class="feature-tag">PM 1.0 Filtration</span>
+<span class="feature-tag">88% Off Promo</span><span class="feature-tag">7-Year Plan</span><span class="feature-tag">PM 1.0 Filtration</span>
 </div>
 <div class="product-footer">
-<div class="product-price">RM35<span>/mth</span></div>
-<div class="product-price-note">Promo: first 9 months, then RM70/mth</div>
-<a class="btn-enquire" data-preorder="1" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%20Kelvin%2C%20I%27d%20like%20to%20pre-order%20the%20LG%20Cat%20Tower%20Air%20Purifier%20AS25GCBZ0.%20Please%20notify%20me%20when%20stock%20arrives." >💬 Pre-order · We notify you on arrival</a>
+<div class="product-price-wrapper">
+<div class="product-price">RM8<span>/mth</span></div>
+<div class="product-price-note">88% off first 6 or 8 months, then RM70/mth</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Aero%20Booster%20Air%20Purifier%20AS55GGSY0" >💬 Ask Us</a>
 </div>
 </div>
 </div>
-<div class="product-card" data-category="washer">
-<div class="product-image" onclick="showProductDetail(7)" style="cursor: pointer; position:relative;">
-            
-<img alt="LG WashTower 14KG/10KG WT1410NHB" loading="lazy" src="https://subscribe-smarthome.com/images/LG%20WashTower%2014KG%2010KG%20WT1410NHB.jpeg"/>
-            
-
-        </div>
+<div class="product-card" data-category="air">
+<div class="product-image" onclick="showProductDetail(7)" style="cursor: pointer;">
+<img alt="LG AeroCat Tower Air Purifier AS25GCBZ0" loading="lazy" decoding="async" src="https://subscribe-smarthome.com/images/LG%20Cat%20Tower%20Air%20Purifier%20AS25GCBZ0.jpeg"/>
+</div>
 <div class="product-info">
-<h3>LG WashTower 14KG/10KG WT1410NHB</h3>
-<p class="product-desc">Premium stacked washer dryer tower with AI DD technology. TurboWash 360°.</p>
-<p class="product-tnc"><strong>T&amp;C apply</strong> — WhatsApp us for plan details.</p>
+<h3>LG AeroCat Tower Air Purifier AS25GCBZ0</h3>
+<p class="product-desc">Air purifier with a built-in cat resting platform. Covers about 550 sq ft. Double Huat88 promo: 88% off the monthly fee for the first 6 or 8 months (depending on plan), from RM8/month. T&amp;C apply.</p>
+<p class="product-tnc">Promo price for the promo months only, then the normal price applies. <strong>T&amp;C apply</strong>.</p>
 <div class="product-features">
-<span class="feature-tag">AI DD</span><span class="feature-tag">TurboWash 360°</span><span class="feature-tag">Steam+</span><span class="feature-tag">5-Year Warranty</span>
+<span class="feature-tag">88% Off Promo</span><span class="feature-tag">7-Year Plan</span><span class="feature-tag">Cat Platform</span>
 </div>
 <div class="product-footer">
-<div class="product-price">RM169<span>/mth</span></div>
-<div class="product-price-note">Promo price · then RM210/mth</div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%20want%20to%20subscribe%20to%20LG%20WashTower%2014KG/10KG" >💬 Ask Us</a>
+<div class="product-price-wrapper">
+<div class="product-price">RM8<span>/mth</span></div>
+<div class="product-price-note">88% off first 6 or 8 months, then RM70/mth</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20AeroCat%20Tower%20Air%20Purifier%20AS25GCBZ0" >💬 Ask Us</a>
 </div>
 </div>
 </div>
-<div class="product-card" data-category="washer">
-<div class="product-image" onclick="showProductDetail(8)" style="cursor: pointer; position:relative;">
-            
-<img alt="LG WashTower 25KG/20KG WT2520NHEGR" loading="lazy" src="https://subscribe-smarthome.com/images/LG%20WashTower%2025KG%2020KG%20WT2520NHEGR.jpeg"/>
-            
-
-        </div>
+<div class="product-card" data-category="air">
+<div class="product-image" onclick="showProductDetail(8)" style="cursor: pointer;">
+<img alt="LG Alpha Pet Single Booster AS65GDBY0" loading="lazy" decoding="async" src="https://subscribe-smarthome.com/images/LG%20PuriCare%20360%20Alpha%20Pet%20Single%20Beige.jpeg"/>
+</div>
 <div class="product-info">
-<h3>LG WashTower 25KG/20KG WT2520NHEGR</h3>
-<p class="product-desc">Extra large capacity washer dryer tower. 25KG wash &amp; 20KG dry capacity.</p>
-<p class="product-tnc"><strong>T&amp;C apply</strong> — WhatsApp us for plan details.</p>
+<h3>LG Alpha Pet Single Booster AS65GDBY0</h3>
+<p class="product-desc">PuriCare 360° with HEPA H13, PM 1.0 sensor and Clean Booster. Covers about 660 sq ft. Double Huat88 promo: 88% off the monthly fee for the first 6 or 8 months (depending on plan), from RM9/month. T&amp;C apply.</p>
+<p class="product-tnc">Promo price for the promo months only, then the normal price applies. <strong>T&amp;C apply</strong>.</p>
 <div class="product-features">
-<span class="feature-tag">AI DD</span><span class="feature-tag">25KG Wash</span><span class="feature-tag">20KG Dry</span><span class="feature-tag">5-Year Warranty</span>
+<span class="feature-tag">88% Off Promo</span><span class="feature-tag">7-Year Plan</span><span class="feature-tag">Pet Mode</span>
 </div>
 <div class="product-footer">
-<div class="product-price">RM199<span>/mth</span></div>
-<div class="product-price-note">Promo price · then RM280/mth</div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%20want%20to%20subscribe%20to%20LG%20WashTower%2025KG/20KG" >💬 Ask Us</a>
+<div class="product-price-wrapper">
+<div class="product-price">RM9<span>/mth</span></div>
+<div class="product-price-note">88% off first 6 or 8 months, then RM75/mth</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Alpha%20Pet%20Single%20Booster%20AS65GDBY0" >💬 Ask Us</a>
 </div>
 </div>
 </div>
-
-
-
-<div class="product-card" data-category="washer">
-<div class="product-image" onclick="showProductDetail(9)" style="cursor: pointer; position:relative;">
-            
-<img alt="LG AI DD 15KG Wash 8KG Dry F2515RNTKAR" loading="lazy" src="https://subscribe-smarthome.com/images/LG%20AI%20DD%2015KG%20Wash%208KG%20Dry%20F2515RNTKAR.jpeg"/>
-            
-
-        </div>
+<div class="product-card" data-category="air">
+<div class="product-image" onclick="showProductDetail(9)" style="cursor: pointer;">
+<img alt="LG Alpha Pet Double Booster AS10GDBY0" loading="lazy" decoding="async" src="https://subscribe-smarthome.com/images/LG%20Alpha%20Pet%20Double%20Booster%20AS10GDBY0.jpeg"/>
+</div>
 <div class="product-info">
-<h3>LG AI DD 15KG Wash 8KG Dry F2515RNTKAR</h3>
-<p class="product-desc">77% off first 12 months. 7-Yr Combine RM85 → RM20/mth · 5-Yr RV RM115 → RM27 · 5-Yr CM RM105 → RM25. T&C apply.</p>
-<p class="product-tnc">Promo rate for the promo period only, then normal rate resumes. <strong>T&amp;C apply</strong>.</p>
+<h3>LG Alpha Pet Double Booster AS10GDBY0</h3>
+<p class="product-desc">Double Booster air purifier for pet owners and open-plan homes. Covers about 1,120 sq ft. Double Huat88 promo: 88% off the monthly fee for the first 6 or 8 months (depending on plan), from RM13/month. T&amp;C apply.</p>
+<p class="product-tnc">Promo price for the promo months only, then the normal price applies. <strong>T&amp;C apply</strong>.</p>
 <div class="product-features">
-<span class="feature-tag">AI DD</span><span class="feature-tag">15KG Wash</span><span class="feature-tag">8KG Dry</span><span class="feature-tag">5-Year Warranty</span>
+<span class="feature-tag">88% Off Promo</span><span class="feature-tag">7-Year Plan</span><span class="feature-tag">Double Booster</span>
 </div>
 <div class="product-footer">
-<div class="product-price">RM20<span>/mth</span></div>
-<div class="product-price-note">Promo price · then RM85/mth</div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%20want%20to%20subscribe%20to%20LG%20AI%20DD%2015KG%20Wash%208KG%20Dry" >💬 Ask Us</a>
+<div class="product-price-wrapper">
+<div class="product-price">RM13<span>/mth</span></div>
+<div class="product-price-note">88% off first 6 or 8 months, then RM105/mth</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Alpha%20Pet%20Double%20Booster%20AS10GDBY0" >💬 Ask Us</a>
 </div>
 </div>
 </div>
 <div class="product-card" data-category="washer">
 <div class="product-image" onclick="showProductDetail(10)" style="cursor: pointer;">
-            
-<img alt="LG AI DD 20KG Washing Machine F2520SNEKR" loading="lazy" src="https://subscribe-smarthome.com/images/LG%20AI%20DD%2020KG%20Washing%20Machine%20F2520SNEKR.jpeg"/>
-            
-
-        </div>
+<img alt="LG Washer Dryer 11KG/7KG FX1411R5WR" loading="lazy" decoding="async" src="https://subscribe-smarthome.com/images/lg-washer-dryer-FX1411R5WR.jpg"/>
+</div>
 <div class="product-info">
-<h3>LG AI DD 20KG Washing Machine F2520SNEKR</h3>
-<p class="product-desc">Extra large capacity washing machine with AI DD technology. 20KG capacity.</p>
-<p class="product-tnc"><strong>T&amp;C apply</strong> — WhatsApp us for plan details.</p>
+<h3>LG Washer Dryer 11KG/7KG FX1411R5WR</h3>
+<p class="product-desc">Front load washer dryer: 11 kg wash, 7 kg dry. Double Huat88 promo: 88% off the monthly fee for the first 6 or 8 months (depending on plan), from RM9/month. T&amp;C apply.</p>
+<p class="product-tnc">Promo price for the promo months only, then the normal price applies. <strong>T&amp;C apply</strong>.</p>
 <div class="product-features">
-<span class="feature-tag">AI DD</span><span class="feature-tag">20KG Capacity</span><span class="feature-tag">Turbo 360°</span><span class="feature-tag">5-Year Warranty</span>
+<span class="feature-tag">88% Off Promo</span><span class="feature-tag">7-Year Plan</span><span class="feature-tag">11KG Wash</span><span class="feature-tag">7KG Dry</span>
 </div>
 <div class="product-footer">
-<div class="product-price">RM23<span>/mth</span></div>
-<div class="product-price-note">Promo price · then RM120/mth</div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%20want%20to%20subscribe%20to%20LG%20AI%20DD%2020KG%20Washing%20Machine" >💬 Ask Us</a>
+<div class="product-price-wrapper">
+<div class="product-price">RM9<span>/mth</span></div>
+<div class="product-price-note">88% off first 6 or 8 months, then RM75/mth</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Washer%20Dryer%2011KG/7KG%20FX1411R5WR" >💬 Ask Us</a>
 </div>
 </div>
 </div>
 <div class="product-card" data-category="washer">
 <div class="product-image" onclick="showProductDetail(11)" style="cursor: pointer;">
-            
-<img alt="LG Heat Pump Dryer 10KG RX10VHP3KR" loading="lazy" src="https://subscribe-smarthome.com/images/LG%20Heat%20Pump%20Dryer%2010KG%20RX10VHP3KR.jpeg"/>
-            
-
-        </div>
+<img alt="LG Front Load Dryer RX10VHP3WR" loading="lazy" decoding="async" src="https://subscribe-smarthome.com/images/lg-dryer-RX10VHP3WR.jpg"/>
+</div>
+<div class="product-info">
+<h3>LG Front Load Dryer RX10VHP3WR</h3>
+<p class="product-desc">Front load dryer in white. Double Huat88 promo: 88% off the monthly fee for the first 6 months, from RM16/month. T&amp;C apply.</p>
+<p class="product-tnc">Promo price for the promo months only, then the normal price applies. <strong>T&amp;C apply</strong>.</p>
+<div class="product-features">
+<span class="feature-tag">88% Off Promo</span><span class="feature-tag">5-Year Plan</span><span class="feature-tag">Front Load Dryer</span>
+</div>
+<div class="product-footer">
+<div class="product-price-wrapper">
+<div class="product-price">RM16<span>/mth</span></div>
+<div class="product-price-note">88% off first 6 months, then RM130/mth</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Front%20Load%20Dryer%20RX10VHP3WR" >💬 Ask Us</a>
+</div>
+</div>
+</div>
+<div class="product-card" data-category="washer">
+<div class="product-image" onclick="showProductDetail(12)" style="cursor: pointer;">
+<img alt="LG Heat Pump Dryer 10KG RX10VHP3KR" loading="lazy" decoding="async" src="https://subscribe-smarthome.com/images/LG%20Heat%20Pump%20Dryer%2010KG%20RX10VHP3KR.jpeg"/>
+</div>
 <div class="product-info">
 <h3>LG Heat Pump Dryer 10KG RX10VHP3KR</h3>
-<p class="product-desc">10kg Heat Pump dryer (Black). 50% off first 9 months: RM140 → RM70/month. T&C apply.</p>
-<p class="product-tnc">Promo rate for the promo period only, then normal rate resumes. <strong>T&amp;C apply</strong>.</p>
+<p class="product-desc">10 kg heat pump dryer in black. Double Huat88 promo: 88% off the monthly fee for the first 6 months, from RM16/month. T&amp;C apply.</p>
+<p class="product-tnc">Promo price for the promo months only, then the normal price applies. <strong>T&amp;C apply</strong>.</p>
 <div class="product-features">
-<span class="feature-tag">AI DD</span><span class="feature-tag">10.5KG Capacity</span><span class="feature-tag">TurboWash 360°</span><span class="feature-tag">5-Year Warranty</span>
+<span class="feature-tag">88% Off Promo</span><span class="feature-tag">5-Year Plan</span><span class="feature-tag">Heat Pump</span>
 </div>
 <div class="product-footer">
-<div class="product-price">RM65<span>/mth</span></div>
-<div class="product-price-note">Promo price · then RM140/mth</div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%20want%20to%20subscribe%20to%20LG%20AI%20DD%20Washing%20Machine%2010.5KG" >💬 Ask Us</a>
+<div class="product-price-wrapper">
+<div class="product-price">RM16<span>/mth</span></div>
+<div class="product-price-note">88% off first 6 months, then RM130/mth</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Heat%20Pump%20Dryer%2010KG%20RX10VHP3KR" >💬 Ask Us</a>
 </div>
 </div>
 </div>
-
-
-
-
-
-
+<div class="product-card" data-category="washer">
+<div class="product-image" onclick="showProductDetail(13)" style="cursor: pointer;">
+<img alt="LG WashTower 14KG/10KG WT1410NHB" loading="lazy" decoding="async" src="https://subscribe-smarthome.com/images/LG%20WashTower%2014KG%2010KG%20WT1410NHB.jpeg"/>
+</div>
+<div class="product-info">
+<h3>LG WashTower 14KG/10KG WT1410NHB</h3>
+<p class="product-desc">Stacked washer and dryer tower with AI DD and TurboWash 360°. Double Huat88 promo: 88% off the monthly fee for the first 6 or 8 months (depending on plan), from RM20/month. T&amp;C apply.</p>
+<p class="product-tnc">Promo price for the promo months only, then the normal price applies. <strong>T&amp;C apply</strong>.</p>
+<div class="product-features">
+<span class="feature-tag">88% Off Promo</span><span class="feature-tag">7-Year Plan</span><span class="feature-tag">AI DD</span>
+</div>
+<div class="product-footer">
+<div class="product-price-wrapper">
+<div class="product-price">RM20<span>/mth</span></div>
+<div class="product-price-note">88% off first 6 or 8 months, then RM169/mth</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20WashTower%2014KG/10KG%20WT1410NHB" >💬 Ask Us</a>
+</div>
+</div>
+</div>
+<div class="product-card" data-category="washer">
+<div class="product-image" onclick="showProductDetail(14)" style="cursor: pointer;">
+<img alt="LG WashTower 25KG/20KG WT2520NHEGR" loading="lazy" decoding="async" src="https://subscribe-smarthome.com/images/LG%20WashTower%2025KG%2020KG%20WT2520NHEGR.jpeg"/>
+</div>
+<div class="product-info">
+<h3>LG WashTower 25KG/20KG WT2520NHEGR</h3>
+<p class="product-desc">Extra-large washer and dryer tower: 25 kg wash and 20 kg dry. Double Huat88 promo: 88% off the monthly fee for the first 6 or 8 months (depending on plan), from RM30/month. T&amp;C apply.</p>
+<p class="product-tnc">Promo price for the promo months only, then the normal price applies. <strong>T&amp;C apply</strong>.</p>
+<div class="product-features">
+<span class="feature-tag">88% Off Promo</span><span class="feature-tag">7-Year Plan</span><span class="feature-tag">25KG Wash</span><span class="feature-tag">20KG Dry</span>
+</div>
+<div class="product-footer">
+<div class="product-price-wrapper">
+<div class="product-price">RM30<span>/mth</span></div>
+<div class="product-price-note">88% off first 6 or 8 months, then RM250/mth</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20WashTower%2025KG/20KG%20WT2520NHEGR" >💬 Ask Us</a>
+</div>
+</div>
+</div>
+<div class="product-card" data-category="washer">
+<div class="product-image" onclick="showProductDetail(15)" style="cursor: pointer;">
+<img alt="LG Front Load Washer FX1412S5GR" loading="lazy" decoding="async" src="https://subscribe-smarthome.com/images/lg-washer-FX1412S5GR.jpg"/>
+</div>
+<div class="product-info">
+<h3>LG Front Load Washer FX1412S5GR</h3>
+<p class="product-desc">Front load washing machine. Promo: RM20 off (5-year plans) or RM14 off (7-year plans) the monthly fee for the whole contract, from RM56/month. T&amp;C apply.</p>
+<p class="product-tnc">The monthly discount applies until the end of the contract. <strong>T&amp;C apply</strong>.</p>
+<div class="product-features">
+<span class="feature-tag">RM14–RM20 Off Monthly</span><span class="feature-tag">7-Year Plan</span><span class="feature-tag">Front Load Washer</span>
+</div>
+<div class="product-footer">
+<div class="product-price-wrapper">
+<div class="product-price">RM56<span>/mth</span></div>
+<div class="product-price-note">RM14–RM20/mth off the whole plan · save up to RM1,200</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Front%20Load%20Washer%20FX1412S5GR" >💬 Ask Us</a>
+</div>
+</div>
+</div>
+<div class="product-card" data-category="washer">
+<div class="product-image" onclick="showProductDetail(16)" style="cursor: pointer;">
+<img alt="LG AI DD 15KG Wash 8KG Dry F2515RNTKAR" loading="lazy" decoding="async" src="https://subscribe-smarthome.com/images/LG%20AI%20DD%2015KG%20Wash%208KG%20Dry%20F2515RNTKAR.jpeg"/>
+</div>
+<div class="product-info">
+<h3>LG AI DD 15KG Wash 8KG Dry F2515RNTKAR</h3>
+<p class="product-desc">Front load washer dryer with AI DD: 15 kg wash, 8 kg dry. Promo: RM20 off the monthly fee for the whole contract, from RM90/month. T&amp;C apply.</p>
+<p class="product-tnc">The monthly discount applies until the end of the contract. <strong>T&amp;C apply</strong>.</p>
+<div class="product-features">
+<span class="feature-tag">RM20 Off Monthly</span><span class="feature-tag">7-Year Plan</span><span class="feature-tag">15KG Wash</span><span class="feature-tag">8KG Dry</span>
+</div>
+<div class="product-footer">
+<div class="product-price-wrapper">
+<div class="product-price">RM90<span>/mth</span></div>
+<div class="product-price-note">RM20/mth off the whole plan · save up to RM1,680</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20AI%20DD%2015KG%20Wash%208KG%20Dry%20F2515RNTKAR" >💬 Ask Us</a>
+</div>
+</div>
+</div>
 <div class="product-card" data-category="fridge">
-<div class="product-image" onclick="showProductDetail(12)" style="cursor: pointer; position:relative;">
-            
-<img alt="LG Door In Door Fridge 635L GC-J257SQNW" loading="lazy" src="https://subscribe-smarthome.com/images/LG%20Door%20In%20Door%20Fridge%20635L%20GC-J257SQNW.jpeg"/>
-            
-
-        </div>
+<div class="product-image" onclick="showProductDetail(17)" style="cursor: pointer;">
+<img alt="LG Top Freezer Fridge 493L GN-F452PQAK" loading="lazy" decoding="async" src="https://subscribe-smarthome.com/images/lg-fridge-GN-F452PQAK.jpg"/>
+</div>
+<div class="product-info">
+<h3>LG Top Freezer Fridge 493L GN-F452PQAK</h3>
+<p class="product-desc">Top freezer fridge with water dispenser, 493 L. Double Huat88 promo: 88% off the monthly fee for the first 6 months, from RM10/month. T&amp;C apply.</p>
+<p class="product-tnc">Promo price for the promo months only, then the normal price applies. <strong>T&amp;C apply</strong>.</p>
+<div class="product-features">
+<span class="feature-tag">88% Off Promo</span><span class="feature-tag">5-Year Plan</span><span class="feature-tag">493L Capacity</span>
+</div>
+<div class="product-footer">
+<div class="product-price-wrapper">
+<div class="product-price">RM10<span>/mth</span></div>
+<div class="product-price-note">88% off first 6 months, then RM80/mth</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Top%20Freezer%20Fridge%20493L%20GN-F452PQAK" >💬 Ask Us</a>
+</div>
+</div>
+</div>
+<div class="product-card" data-category="fridge">
+<div class="product-image" onclick="showProductDetail(18)" style="cursor: pointer;">
+<img alt="LG Side-by-Side Fridge 665L GC-B257KLJR" loading="lazy" decoding="async" src="https://subscribe-smarthome.com/images/lg-fridge-GC-B257KLJR.jpg"/>
+</div>
+<div class="product-info">
+<h3>LG Side-by-Side Fridge 665L GC-B257KLJR</h3>
+<p class="product-desc">Side-by-side fridge, 665 L, in silver. Double Huat88 promo: 88% off the monthly fee for the first 8 or 12 months (depending on plan), from RM10/month. T&amp;C apply.</p>
+<p class="product-tnc">Promo price for the promo months only, then the normal price applies. <strong>T&amp;C apply</strong>.</p>
+<div class="product-features">
+<span class="feature-tag">88% Off Promo</span><span class="feature-tag">7-Year Plan</span><span class="feature-tag">665L Capacity</span>
+</div>
+<div class="product-footer">
+<div class="product-price-wrapper">
+<div class="product-price">RM10<span>/mth</span></div>
+<div class="product-price-note">88% off first 8 or 12 months, then RM85/mth</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Side-by-Side%20Fridge%20665L%20GC-B257KLJR" >💬 Ask Us</a>
+</div>
+</div>
+</div>
+<div class="product-card" data-category="fridge">
+<div class="product-image" onclick="showProductDetail(19)" style="cursor: pointer;">
+<img alt="LG Door In Door Fridge 635L GC-J257SQNW" loading="lazy" decoding="async" src="https://subscribe-smarthome.com/images/LG%20Door%20In%20Door%20Fridge%20635L%20GC-J257SQNW.jpeg"/>
+</div>
 <div class="product-info">
 <h3>LG Door In Door Fridge 635L GC-J257SQNW</h3>
-<p class="product-desc">9-month 50% off promo: RM130 → RM65/month, T&C apply. Door In Door side-by-side, 635L.</p>
-<p class="product-tnc">Promo rate for the promo period only, then normal rate resumes. <strong>T&amp;C apply</strong>.</p>
+<p class="product-desc">Side-by-side fridge with Door In Door and water dispenser, 635 L. Double Huat88 promo: 88% off the monthly fee for the first 6 months, from RM16/month. T&amp;C apply.</p>
+<p class="product-tnc">Promo price for the promo months only, then the normal price applies. <strong>T&amp;C apply</strong>.</p>
 <div class="product-features">
-<span class="feature-tag">Door In Door</span><span class="feature-tag">635L Capacity</span><span class="feature-tag">Water Dispenser</span><span class="feature-tag">5-Year Warranty</span>
+<span class="feature-tag">88% Off Promo</span><span class="feature-tag">5-Year Plan</span><span class="feature-tag">635L Capacity</span>
 </div>
 <div class="product-footer">
-<div class="product-price">RM65<span>/mth</span></div>
-<div class="product-price-note">Promo price · then RM130/mth</div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%20want%20to%20subscribe%20to%20LG%20Door%20In%20Door%20Fridge%20635L" >💬 Ask Us</a>
+<div class="product-price-wrapper">
+<div class="product-price">RM16<span>/mth</span></div>
+<div class="product-price-note">88% off first 6 months, then RM133/mth</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Door%20In%20Door%20Fridge%20635L%20GC-J257SQNW" >💬 Ask Us</a>
 </div>
 </div>
 </div>
-
 <div class="product-card" data-category="fridge">
-<div class="product-image" onclick="showProductDetail(13)" style="cursor: pointer; position:relative;">
-            
-<img alt="LG Top Freezer Fridge 493L GN-B452PQBK" loading="lazy" src="https://subscribe-smarthome.com/images/LG%20Top%20Freezer%20Fridge%20493L%20GN-B452PQBK.jpeg"/>
-            
-
-        </div>
-<div class="product-info">
-<h3>LG Top Freezer Fridge 493L GN-B452PQBK</h3>
-<p class="product-desc">50% off promo: RM100 → RM50/mth (12-mth promo) or RM80 → RM40/mth (24-mth promo). T&C apply.</p>
-<p class="product-tnc">Promo rate for the promo period only, then normal rate resumes. <strong>T&amp;C apply</strong>.</p>
-<div class="product-features">
-<span class="feature-tag">Top Freezer</span><span class="feature-tag">493L Capacity</span><span class="feature-tag">Smart Inverter</span><span class="feature-tag">5-Year Warranty</span>
-</div>
-<div class="product-footer">
-<div class="product-price">RM40<span>/mth</span></div>
-<div class="product-price-note">Promo price · then RM80/mth</div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%20want%20to%20subscribe%20to%20LG%20Top%20Freezer%20Fridge%20493L" >💬 Ask Us</a>
-</div>
-</div>
-</div>
-
-
-
-<div class="product-card" data-category="ac">
-<div class="product-image" onclick="showProductDetail(14)" style="cursor: pointer;">
-            
-<img alt="LG ArtCool 1.5 HP S3-Q12JARPA" loading="lazy" src="https://subscribe-smarthome.com/images/LG%20ArtCool%201.5%20HP%20S3-Q12JARPA.jpeg"/>
-            
-
-        </div>
-<div class="product-info">
-<h3>LG ArtCool 1.5 HP S3-Q12JARPA</h3>
-<p class="product-desc">Premium wall-mounted AC with sleek mirror glass design. Plasmaster Ionizer++.</p>
-<p class="product-tnc"><strong>T&amp;C apply</strong> — WhatsApp us for plan details.</p>
-<div class="product-features">
-<span class="feature-tag">Plasmaster Ionizer++</span><span class="feature-tag">1.5 HP</span><span class="feature-tag">Energy Saving</span><span class="feature-tag">5-Year Warranty</span>
-</div>
-<div class="product-footer">
-<div class="product-price">RM50<span>/mth</span></div>
-<div class="product-price-note">Promo price · then RM100/mth</div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%20want%20to%20subscribe%20to%20LG%20ArtCool%201.5%20HP" >💬 Ask Us</a>
-</div>
-</div>
-</div>
-<div class="product-card" data-category="ac">
-<div class="product-image" onclick="showProductDetail(15)" style="cursor: pointer;">
-            
-<img alt="LG ArtCool 2.5 HP S3-Q24K2RPA" loading="lazy" src="https://subscribe-smarthome.com/images/LG%20ArtCool%202.5%20HP%20S3-Q24K2RPA.jpeg"/>
-            
-
-        </div>
-<div class="product-info">
-<h3>LG ArtCool 2.5 HP S3-Q24K2RPA</h3>
-<p class="product-desc">Premium wall-mounted AC with sleek mirror glass design. For larger rooms.</p>
-<p class="product-tnc"><strong>T&amp;C apply</strong> — WhatsApp us for plan details.</p>
-<div class="product-features">
-<span class="feature-tag">Plasmaster Ionizer++</span><span class="feature-tag">2.5 HP</span><span class="feature-tag">Energy Saving</span><span class="feature-tag">5-Year Warranty</span>
-</div>
-<div class="product-footer">
-<div class="product-price">RM65<span>/mth</span></div>
-<div class="product-price-note">Promo price · then RM130/mth</div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%20want%20to%20subscribe%20to%20LG%20ArtCool%202.5%20HP" >💬 Ask Us</a>
-</div>
-</div>
-</div>
-<div class="product-card" data-category="ac">
-<div class="product-image" onclick="showProductDetail(16)" style="cursor: pointer;">
-            
-<img alt="LG DUALCOOL 1.0 HP S3-Q09JAPPA" loading="lazy" src="https://subscribe-smarthome.com/images/LG%20DUALCOOL%201.0%20HP%20S3-Q09JAPPA.jpeg"/>
-            
-
-        </div>
-<div class="product-info">
-<h3>LG DUALCOOL 1.0 HP S3-Q09JAPPA</h3>
-<p class="product-desc">Wall-mounted AC with built-in air purification. Plasmaster Ionizer++.</p>
-<p class="product-tnc"><strong>T&amp;C apply</strong> — WhatsApp us for plan details.</p>
-<div class="product-features">
-<span class="feature-tag">Air Purification</span><span class="feature-tag">1.0 HP</span><span class="feature-tag">Energy Saving</span><span class="feature-tag">5-Year Warranty</span>
-</div>
-<div class="product-footer">
-<div class="product-price">RM40<span>/mth</span></div>
-<div class="product-price-note">Promo price · then RM80/mth</div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%20want%20to%20subscribe%20to%20LG%20DUALCOOL%201.0%20HP" >💬 Ask Us</a>
-</div>
-</div>
-</div>
-
-<div class="product-card" data-category="ac">
-<div class="product-image" onclick="showProductDetail(17)" style="cursor: pointer;">
-            
-<img alt="LG DUALCOOL Premium 2.0 HP S3-Q18KLPPA" loading="lazy" src="https://subscribe-smarthome.com/images/LG%20DUALCOOL%20Premium%202.0%20HP%20S3-Q18KLPPA.jpeg"/>
-            
-
-        </div>
-<div class="product-info">
-<h3>LG DUALCOOL Premium 2.0 HP S3-Q18KLPPA</h3>
-<p class="product-desc">Premium wall-mounted AC with built-in air purification for larger spaces.</p>
-<p class="product-tnc"><strong>T&amp;C apply</strong> — WhatsApp us for plan details.</p>
-<div class="product-features">
-<span class="feature-tag">Air Purification</span><span class="feature-tag">2.0 HP</span><span class="feature-tag">Premium Design</span><span class="feature-tag">5-Year Warranty</span>
-</div>
-<div class="product-footer">
-<div class="product-price">RM55<span>/mth</span></div>
-<div class="product-price-note">Promo price · then RM110/mth</div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%20want%20to%20subscribe%20to%20LG%20DUALCOOL%20Premium%202.0%20HP" >💬 Ask Us</a>
-</div>
-</div>
-</div>
-
-
-
-
-<div class="product-card" data-category="ac">
 <div class="product-image" onclick="showProductDetail(20)" style="cursor: pointer;">
-<img alt="LG DUAL COOL AI 1.5 HP S3NQ120AGZB" loading="lazy" src="https://subscribe-smarthome.com/images/LG%20DUAL%20COOL%20AI%201.5%20HP%20S3NQ120AGZB.ATWGSE1.jpeg"/>
+<img alt="LG InstaView Fridge 508L GC-G22FFQAB" loading="lazy" decoding="async" src="https://subscribe-smarthome.com/images/LG%20InstaView%20Fridge%20508L%20GC-G22FFQAB.jpeg"/>
 </div>
 <div class="product-info">
-<h3>LG DUAL COOL AI 1.5 HP S3NQ120AGZB</h3>
-<p class="product-desc">AI-powered DUAL Inverter with smart cooling and energy saving. LG ThinQ control.</p>
-<p class="product-tnc"><strong>T&amp;C apply</strong> — WhatsApp us for plan details.</p>
+<h3>LG InstaView Fridge 508L GC-G22FFQAB</h3>
+<p class="product-desc">French door fridge with InstaView glass panel, 508 L. Double Huat88 promo: 88% off the monthly fee for the first 6 months, from RM19/month. T&amp;C apply.</p>
+<p class="product-tnc">Promo price for the promo months only, then the normal price applies. <strong>T&amp;C apply</strong>.</p>
 <div class="product-features">
-<span class="feature-tag">AI Smart Cooling</span><span class="feature-tag">Dual Inverter</span><span class="feature-tag">Energy Saving</span><span class="feature-tag">LG ThinQ</span>
+<span class="feature-tag">88% Off Promo</span><span class="feature-tag">5-Year Plan</span><span class="feature-tag">InstaView</span>
 </div>
 <div class="product-footer">
-<div class="product-price">RM48<span>/mth</span></div>
-<div class="product-price-note">Promo price · then RM95/mth</div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%27m%20interested%20in%20LG%20DUAL%20COOL%20AI%201.5%20HP%20S3NQ120AGZB" >💬 Ask Us</a>
+<div class="product-price-wrapper">
+<div class="product-price">RM19<span>/mth</span></div>
+<div class="product-price-note">88% off first 6 months, then RM160/mth</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20InstaView%20Fridge%20508L%20GC-G22FFQAB" >💬 Ask Us</a>
+</div>
+</div>
+</div>
+<div class="product-card" data-category="fridge">
+<div class="product-image" onclick="showProductDetail(21)" style="cursor: pointer;">
+<img alt="LG Multi-Door Fridge 580L Matte Black GXJB18JBQRC" loading="lazy" decoding="async" src="https://subscribe-smarthome.com/images/lg-fridge-GXJB18JBQRC.jpg"/>
+</div>
+<div class="product-info">
+<h3>LG Multi-Door Fridge 580L Matte Black GXJB18JBQRC</h3>
+<p class="product-desc">Multi-door fridge (VN5), 580 L, Essence Matte Black. Promo: RM14 off the monthly fee for the whole contract, from RM86/month. T&amp;C apply.</p>
+<p class="product-tnc">The monthly discount applies until the end of the contract. <strong>T&amp;C apply</strong>.</p>
+<div class="product-features">
+<span class="feature-tag">RM14 Off Monthly</span><span class="feature-tag">7-Year Plan</span><span class="feature-tag">580L Capacity</span>
+</div>
+<div class="product-footer">
+<div class="product-price-wrapper">
+<div class="product-price">RM86<span>/mth</span></div>
+<div class="product-price-note">RM14/mth off the whole plan · save up to RM1,176</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Multi-Door%20Fridge%20580L%20Matte%20Black%20GXJB18JBQRC" >💬 Ask Us</a>
+</div>
+</div>
+</div>
+<div class="product-card" data-category="fridge">
+<div class="product-image" onclick="showProductDetail(22)" style="cursor: pointer;">
+<img alt="LG Multi-Door Fridge 580L Black Glass GXJB18HBGVR" loading="lazy" decoding="async" src="https://subscribe-smarthome.com/images/lg-fridge-GXJB18HBGVR.jpg"/>
+</div>
+<div class="product-info">
+<h3>LG Multi-Door Fridge 580L Black Glass GXJB18HBGVR</h3>
+<p class="product-desc">Multi-door fridge (VN5 Good+), 580 L, Black Glass. Promo: RM14 off the monthly fee for the whole contract, from RM95/month. T&amp;C apply.</p>
+<p class="product-tnc">The monthly discount applies until the end of the contract. <strong>T&amp;C apply</strong>.</p>
+<div class="product-features">
+<span class="feature-tag">RM14 Off Monthly</span><span class="feature-tag">7-Year Plan</span><span class="feature-tag">580L Capacity</span>
+</div>
+<div class="product-footer">
+<div class="product-price-wrapper">
+<div class="product-price">RM95<span>/mth</span></div>
+<div class="product-price-note">RM14/mth off the whole plan · save up to RM1,176</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Multi-Door%20Fridge%20580L%20Black%20Glass%20GXJB18HBGVR" >💬 Ask Us</a>
+</div>
+</div>
+</div>
+<div class="product-card" data-category="ac">
+<div class="product-image" onclick="showProductDetail(23)" style="cursor: pointer;">
+<img alt="LG Aircond 1.0 HP S3-Q09JAYPP" loading="lazy" decoding="async" src="https://subscribe-smarthome.com/images/lg-aircond-dual-inverter-2026.jpg"/>
+</div>
+<div class="product-info">
+<h3>LG Aircond 1.0 HP S3-Q09JAYPP</h3>
+<p class="product-desc">Wall-mounted 1.0 HP air conditioner for small rooms. Early Wave promo: RM5 off the monthly fee for the whole contract, from RM75/month. T&amp;C apply.</p>
+<p class="product-tnc">The monthly discount applies until the end of the contract. <strong>T&amp;C apply</strong>.</p>
+<div class="product-features">
+<span class="feature-tag">RM5 Off Monthly</span><span class="feature-tag">5-Year Plan</span><span class="feature-tag">1.0 HP</span><span class="feature-tag">LG Service Every 6 or 12 Months</span>
+</div>
+<div class="product-footer">
+<div class="product-price-wrapper">
+<div class="product-price">RM75<span>/mth</span></div>
+<div class="product-price-note">RM5/mth off the whole plan · save up to RM300</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Aircond%201.0%20HP%20S3-Q09JAYPP" >💬 Ask Us</a>
+</div>
+</div>
+</div>
+<div class="product-card" data-category="ac">
+<div class="product-image" onclick="showProductDetail(24)" style="cursor: pointer;">
+<img alt="LG Aircond 1.5 HP S3-Q12JAYPP" loading="lazy" decoding="async" src="https://subscribe-smarthome.com/images/lg-aircond-dual-inverter-2026.jpg"/>
+</div>
+<div class="product-info">
+<h3>LG Aircond 1.5 HP S3-Q12JAYPP</h3>
+<p class="product-desc">Wall-mounted 1.5 HP air conditioner for medium rooms. Early Wave promo: RM5 off the monthly fee for the whole contract, from RM85/month. T&amp;C apply.</p>
+<p class="product-tnc">The monthly discount applies until the end of the contract. <strong>T&amp;C apply</strong>.</p>
+<div class="product-features">
+<span class="feature-tag">RM5 Off Monthly</span><span class="feature-tag">5-Year Plan</span><span class="feature-tag">1.5 HP</span><span class="feature-tag">LG Service Every 6 or 12 Months</span>
+</div>
+<div class="product-footer">
+<div class="product-price-wrapper">
+<div class="product-price">RM85<span>/mth</span></div>
+<div class="product-price-note">RM5/mth off the whole plan · save up to RM300</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Aircond%201.5%20HP%20S3-Q12JAYPP" >💬 Ask Us</a>
+</div>
+</div>
+</div>
+<div class="product-card" data-category="ac">
+<div class="product-image" onclick="showProductDetail(25)" style="cursor: pointer;">
+<img alt="LG AI Air 1.5 HP S3-Q120AGZB" loading="lazy" decoding="async" src="https://subscribe-smarthome.com/images/LG%20DUAL%20COOL%20AI%201.5%20HP%20S3NQ120AGZB.ATWGSE1.jpeg"/>
+</div>
+<div class="product-info">
+<h3>LG AI Air 1.5 HP S3-Q120AGZB</h3>
+<p class="product-desc">AI Air 1.5 HP air conditioner with AI cooling and LG ThinQ control. Early Wave promo: RM5 off the monthly fee for the whole contract, from RM90/month. T&amp;C apply.</p>
+<p class="product-tnc">The monthly discount applies until the end of the contract. <strong>T&amp;C apply</strong>.</p>
+<div class="product-features">
+<span class="feature-tag">RM5 Off Monthly</span><span class="feature-tag">5-Year Plan</span><span class="feature-tag">1.5 HP</span><span class="feature-tag">LG Service Every 6 or 12 Months</span>
+</div>
+<div class="product-footer">
+<div class="product-price-wrapper">
+<div class="product-price">RM90<span>/mth</span></div>
+<div class="product-price-note">RM5/mth off the whole plan · save up to RM300</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20AI%20Air%201.5%20HP%20S3-Q120AGZB" >💬 Ask Us</a>
 </div>
 </div>
 </div>
 <div class="product-card" data-category="ac">
 <div class="product-image" onclick="showProductDetail(26)" style="cursor: pointer;">
-<img alt="LG DUAL COOL AI 2.5 HP S3-Q2412GZC" loading="lazy" src="https://subscribe-smarthome.com/images/LG%20DUALCOOL%20Premium%202.5%20HP%20S3-Q24K2PPA.jpeg"/>
+<img alt="LG Aircond 2.0 HP S3-Q18KAYPA" loading="lazy" decoding="async" src="https://subscribe-smarthome.com/images/lg-aircond-dual-inverter-2026.jpg"/>
 </div>
 <div class="product-info">
-<h3>LG DUAL COOL AI 2.5 HP S3-Q2412GZC</h3>
-<p class="product-desc">9-month 50% off promo: RM125 → RM63/month, T&C apply. Dual Inverter with LG ThinQ.</p>
-<p class="product-tnc">Promo rate for the promo period only, then normal rate resumes. <strong>T&amp;C apply</strong>.</p>
+<h3>LG Aircond 2.0 HP S3-Q18KAYPA</h3>
+<p class="product-desc">Wall-mounted 2.0 HP air conditioner for large rooms. Early Wave promo: RM5 off the monthly fee for the whole contract, from RM105/month. T&amp;C apply.</p>
+<p class="product-tnc">The monthly discount applies until the end of the contract. <strong>T&amp;C apply</strong>.</p>
 <div class="product-features">
-<span class="feature-tag">9-Month 50% Off</span><span class="feature-tag">2.5 HP</span><span class="feature-tag">Dual Inverter</span><span class="feature-tag">LG ThinQ</span>
+<span class="feature-tag">RM5 Off Monthly</span><span class="feature-tag">5-Year Plan</span><span class="feature-tag">2.0 HP</span><span class="feature-tag">LG Service Every 6 or 12 Months</span>
 </div>
 <div class="product-footer">
-<div class="product-price">RM63<span>/mth</span></div>
-<div class="product-price-note">Promo: first 9 months, then RM125/mth</div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%27m%20interested%20in%20LG%20DUAL%20COOL%20AI%202.5%20HP%20S3-Q2412GZC" >💬 Ask Us</a>
+<div class="product-price-wrapper">
+<div class="product-price">RM105<span>/mth</span></div>
+<div class="product-price-note">RM5/mth off the whole plan · save up to RM300</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Aircond%202.0%20HP%20S3-Q18KAYPA" >💬 Ask Us</a>
 </div>
 </div>
 </div>
-<div class="product-card" data-category="tv">
-<div class="product-image" onclick="showProductDetail(18)" style="cursor: pointer;">
-            
-<img alt="LG NANO 4K UHD Smart TV 55 inch AI" loading="lazy" src="https://subscribe-smarthome.com/images/LG%20NANO%204K%20UHD%20Smart%20TV%2055%20AI%2055NU855BPSA.jpeg"/>
-            
-
-        </div>
-<div class="product-info">
-<h3>LG NANO 4K UHD Smart TV 55" AI</h3>
-<p class="product-desc">9-month 50% off promo: RM55 → RM28/month. Free 5-year extended warranty. T&C apply.</p>
-<p class="product-tnc">Promo rate for the promo period only, then normal rate resumes. <strong>T&amp;C apply</strong>.</p>
-<div class="product-features">
-<span class="feature-tag">55" 4K UHD NanoCell</span><span class="feature-tag">AI Picture & Sound</span><span class="feature-tag">9-Month 50% Off</span><span class="feature-tag">Free 5-Year Warranty</span>
-</div>
-<div class="product-footer">
-<div class="product-price">RM28<span>/mth</span></div>
-<div class="product-price-note">Promo price · then RM55/mth</div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%27m%20interested%20in%20LG%20NANO%204K%20UHD%20Smart%20TV%2055%20inch%2C%20saw%20the%20RM28%2Fmonth%20promo" >💬 Ask Us</a>
-</div>
-</div>
-</div>
-<div class="product-card" data-category="tv">
-<div class="product-image" onclick="showProductDetail(19)" style="cursor: pointer;">
-            
-<img alt="LG NANO 4K UHD Smart TV 50 inch AI" loading="lazy" src="https://subscribe-smarthome.com/images/LG%20NANO%204K%20UHD%20Smart%20TV%2050%20AI%2050NU850B6LA.jpeg"/>
-            
-
-        </div>
-<div class="product-info">
-<h3>LG NANO 4K UHD Smart TV 50" AI</h3>
-<p class="product-desc">9-month 50% off promo: RM50 → RM25/month. Free 5-year extended warranty. T&C apply.</p>
-<p class="product-tnc">Promo rate for the promo period only, then normal rate resumes. <strong>T&amp;C apply</strong>.</p>
-<div class="product-features">
-<span class="feature-tag">50" 4K UHD NanoCell</span><span class="feature-tag">AI Picture & Sound</span><span class="feature-tag">9-Month 50% Off</span><span class="feature-tag">Free 5-Year Warranty</span>
-</div>
-<div class="product-footer">
-<div class="product-price">RM25<span>/mth</span></div>
-<div class="product-price-note">Promo price · then RM50/mth</div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%27m%20interested%20in%20LG%20NANO%204K%20UHD%20Smart%20TV%2050%20inch%2C%20saw%20the%20RM25%2Fmonth%20promo" >💬 Ask Us</a>
-</div>
-</div>
-</div>
-<div class="product-card" data-category="tv">
-<div class="product-image" onclick="showProductDetail(21)" style="cursor: pointer;">
-<img alt="LG QNED evo AI Mini LED 4K 55 inch 55QNED87BSA" loading="lazy" src="https://subscribe-smarthome.com/images/LG%20QNED%20evo%20AI%20Mini%20LED%204K%2055%2055QNED87BSA.jpeg"/>
+<div class="product-card" data-category="ac">
+<div class="product-image" onclick="showProductDetail(27)" style="cursor: pointer;">
+<img alt="LG Aircond 2.5 HP S3-Q24KLYPA" loading="lazy" decoding="async" src="https://subscribe-smarthome.com/images/lg-aircond-dual-inverter-2026.jpg"/>
 </div>
 <div class="product-info">
-<h3>LG QNED evo AI Mini LED 4K 55" 55QNED87BSA</h3>
-<p class="product-desc">9-month 50% off promo: RM100 → RM50/month. T&C apply.</p>
-<p class="product-tnc">Promo rate for the promo period only, then normal rate resumes. <strong>T&amp;C apply</strong>.</p>
+<h3>LG Aircond 2.5 HP S3-Q24KLYPA</h3>
+<p class="product-desc">Wall-mounted 2.5 HP air conditioner for large rooms and living rooms. Early Wave promo: RM5 off the monthly fee for the whole contract, from RM115/month. T&amp;C apply.</p>
+<p class="product-tnc">The monthly discount applies until the end of the contract. <strong>T&amp;C apply</strong>.</p>
 <div class="product-features">
-<span class="feature-tag">55" Mini LED 4K</span><span class="feature-tag">QNED evo AI</span><span class="feature-tag">9-Month 50% Off</span><span class="feature-tag">webOS Smart TV</span>
+<span class="feature-tag">RM5 Off Monthly</span><span class="feature-tag">5-Year Plan</span><span class="feature-tag">2.5 HP</span><span class="feature-tag">LG Service Every 6 or 12 Months</span>
 </div>
 <div class="product-footer">
-<div class="product-price">RM50<span>/mth</span></div>
-<div class="product-price-note">Promo price · then RM100/mth</div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%27m%20interested%20in%20LG%20QNED%20evo%2055%20inch%2C%20saw%20the%20RM50%2Fmonth%20promo" >💬 Ask Us</a>
+<div class="product-price-wrapper">
+<div class="product-price">RM115<span>/mth</span></div>
+<div class="product-price-note">RM5/mth off the whole plan · save up to RM300</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20Aircond%202.5%20HP%20S3-Q24KLYPA" >💬 Ask Us</a>
 </div>
 </div>
 </div>
-<div class="product-card" data-category="tv">
-<div class="product-image" onclick="showProductDetail(22)" style="cursor: pointer;">
-<img alt="LG QNED evo AI Mini LED 4K 65 inch 65QNED87BSA" loading="lazy" src="https://subscribe-smarthome.com/images/LG%20QNED%20evo%20AI%20Mini%20LED%204K%2065%2065QNED87BSA.jpeg"/>
+<div class="product-card" data-category="ac">
+<div class="product-image" onclick="showProductDetail(28)" style="cursor: pointer;">
+<img alt="LG AI Air 2.5 HP S3-Q2412GZC" loading="lazy" decoding="async" src="https://subscribe-smarthome.com/images/lg-ai-air-S3-Q2412GZC.jpg"/>
 </div>
 <div class="product-info">
-<h3>LG QNED evo AI Mini LED 4K 65" 65QNED87BSA</h3>
-<p class="product-desc">9-month 50% off promo: RM115 → RM58/month. T&C apply.</p>
-<p class="product-tnc">Promo rate for the promo period only, then normal rate resumes. <strong>T&amp;C apply</strong>.</p>
+<h3>LG AI Air 2.5 HP S3-Q2412GZC</h3>
+<p class="product-desc">AI Air 2.5 HP air conditioner with AI cooling and LG ThinQ control. Early Wave promo: RM5 off the monthly fee for the whole contract, from RM120/month. T&amp;C apply.</p>
+<p class="product-tnc">The monthly discount applies until the end of the contract. <strong>T&amp;C apply</strong>.</p>
 <div class="product-features">
-<span class="feature-tag">65" Mini LED 4K</span><span class="feature-tag">QNED evo AI</span><span class="feature-tag">9-Month 50% Off</span><span class="feature-tag">webOS Smart TV</span>
+<span class="feature-tag">RM5 Off Monthly</span><span class="feature-tag">5-Year Plan</span><span class="feature-tag">2.5 HP</span><span class="feature-tag">LG Service Every 6 or 12 Months</span>
 </div>
 <div class="product-footer">
-<div class="product-price">RM58<span>/mth</span></div>
-<div class="product-price-note">Promo price · then RM115/mth</div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%27m%20interested%20in%20LG%20QNED%20evo%2065%20inch%2C%20saw%20the%20RM58%2Fmonth%20promo" >💬 Ask Us</a>
+<div class="product-price-wrapper">
+<div class="product-price">RM120<span>/mth</span></div>
+<div class="product-price-note">RM5/mth off the whole plan · save up to RM300</div>
+</div>
+<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&amp;text=Hi%20Kelvin%2C%20I%27m%20interested%20in%20the%20LG%20AI%20Air%202.5%20HP%20S3-Q2412GZC" >💬 Ask Us</a>
 </div>
 </div>
 </div>
-<div class="product-card" data-category="tv">
-<div class="product-image" onclick="showProductDetail(23)" style="cursor: pointer;">
-<img alt="LG QNED evo AI Mini LED 4K 75 inch 75QNED87BSA" loading="lazy" src="https://subscribe-smarthome.com/images/LG%20QNED%20evo%20AI%20Mini%20LED%204K%2075%2075QNED87BSA.jpeg"/>
-</div>
-<div class="product-info">
-<h3>LG QNED evo AI Mini LED 4K 75" 75QNED87BSA</h3>
-<p class="product-desc">9-month 50% off promo: RM170 → RM85/month. T&C apply.</p>
-<p class="product-tnc">Promo rate for the promo period only, then normal rate resumes. <strong>T&amp;C apply</strong>.</p>
-<div class="product-features">
-<span class="feature-tag">75" Mini LED 4K</span><span class="feature-tag">QNED evo AI</span><span class="feature-tag">9-Month 50% Off</span><span class="feature-tag">webOS Smart TV</span>
-</div>
-<div class="product-footer">
-<div class="product-price">RM85<span>/mth</span></div>
-<div class="product-price-note">Promo price · then RM170/mth</div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%27m%20interested%20in%20LG%20QNED%20evo%2075%20inch%2C%20saw%20the%20RM85%2Fmonth%20promo" >💬 Ask Us</a>
-</div>
-</div>
-</div>
-<div class="product-card" data-category="tv">
-<div class="product-image" onclick="showProductDetail(24)" style="cursor: pointer;">
-<img alt="LG Soundbar 5.1ch S60TR" loading="lazy" src="https://subscribe-smarthome.com/images/LG%20Soundbar%205.1%20S60TR.jpeg"/>
-</div>
-<div class="product-info">
-<h3>LG Soundbar 5.1ch S60TR</h3>
-<p class="product-desc">50% off first 9 months: RM50 → RM25/month. T&C apply.</p>
-<p class="product-tnc">Promo rate for the promo period only, then normal rate resumes. <strong>T&amp;C apply</strong>.</p>
-<div class="product-features">
-<span class="feature-tag">5.1 Channel</span><span class="feature-tag">Wireless Rear</span><span class="feature-tag">Subwoofer</span><span class="feature-tag">Dolby Digital</span>
-</div>
-<div class="product-footer">
-<div class="product-price">RM12<span>/mth</span></div>
-<div class="product-price-note">Promo price · then RM50/mth</div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%27m%20interested%20in%20LG%20Soundbar%205.1ch%20S60TR" >💬 Ask Us</a>
-</div>
-</div>
-</div>
-<div class="product-card" data-category="tv">
-<div class="product-image" onclick="showProductDetail(25)" style="cursor: pointer;">
-<img alt="LG Soundbar 570W 5.1.3ch High Res S90TY" loading="lazy" src="https://subscribe-smarthome.com/images/LG%20Soundbar%20570W%205.1.3ch%20High%20Res%20S90TY.jpeg"/>
-</div>
-<div class="product-info">
-<h3>LG Soundbar 570W 5.1.3ch S90TY</h3>
-<p class="product-desc">50% off first 9 months: RM60 → RM30/month. T&C apply.</p>
-<p class="product-tnc">Promo rate for the promo period only, then normal rate resumes. <strong>T&amp;C apply</strong>.</p>
-<div class="product-features">
-<span class="feature-tag">570W 5.1.3ch</span><span class="feature-tag">Dolby Atmos</span><span class="feature-tag">Hi-Res Audio</span><span class="feature-tag">Wireless Subwoofer</span>
-</div>
-<div class="product-footer">
-<div class="product-price">RM30<span>/mth</span></div>
-<div class="product-price-note">Promo price · then RM60/mth</div>
-<a class="btn-enquire" href="https://api.whatsapp.com/send?phone=601176060833&text=Hi%2C%20I%27m%20interested%20in%20LG%20Soundbar%20570W%20S90TY" >💬 Ask Us</a>
-</div>
-</div>
-</div>
+<!-- PRODUCT-CARDS:END -->
 </div>
 </section>
 
@@ -4344,7 +4354,7 @@ document.addEventListener('DOMContentLoaded',function(){
                         <div style="font-size:0.7rem;font-weight:700;color:#1a1a1a;text-transform:uppercase;letter-spacing:.5px;margin:4px 0 2px;">Plan Options</div>
                         <div id="spPlans"></div>
                     </div>
-                    <p style="margin:10px 0 0;font-size:0.7rem;color:#999;line-height:1.5;">Promo rate applies during the promotional period only, then the normal rate resumes. Plans: 5 / 7-Year · Self-Service / Regular Visit / Combine. <strong>T&amp;C apply</strong> — WhatsApp us for the full plan table.</p>
+                    <p id="spPromoTerms" style="margin:10px 0 0;font-size:0.7rem;color:#999;line-height:1.5;">Promo rate applies during the promotional period only, then the normal rate resumes. Plans: 5 / 7-Year · Self-Service / Regular Visit / Combine. <strong>T&amp;C apply</strong> — WhatsApp us for the full plan table.</p>
                     <div id="spRowOutright" style="display:flex;justify-content:space-between;align-items:center;padding:8px 0 0;margin-top:8px;border-top:1px solid #f4f4f4;">
                         <span style="font-size:0.68rem;color:#aaa;">Outright (one-time, if not subscribing)</span>
                         <span style="font-size:0.75rem;font-weight:600;color:#aaa;" id="spPriceOutright">--</span>
@@ -4569,8 +4579,8 @@ document.addEventListener('DOMContentLoaded',function(){
 </ul>
 <h3>3.2 Monthly Fees</h3>
 <ul>
-<li>Monthly subscription fees vary by product and plan (ranging from RM 19 to RM 280 per month as displayed on each product page)</li>
-<li>Promotional rates (e.g., "9 months 50% Off") are subject to specific terms and conditions set by LG Electronics</li>
+<li>Monthly subscription fees vary by product and plan, as displayed on each product page</li>
+<li>Promotional rates (e.g., "88% off for the first 6 months") are subject to specific terms and conditions set by LG Electronics</li>
 <li>All prices are in Malaysian Ringgit (MYR) and inclusive of applicable taxes unless stated otherwise</li>
 </ul>
 <h3>3.3 What's Included</h3>
@@ -4612,7 +4622,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <li>Filter replacement schedules vary by product - please refer to your product manual</li>
 </ul>
 <h2>9. Promotional Offers</h2>
-<p>Promotional offers displayed on our website (e.g., "9 months 50% Off") are:</p>
+<p>Promotional offers displayed on our website (e.g., "88% off for the first 6 months") are:</p>
 <ul>
 <li>Subject to LG Electronics' official promotional terms</li>
 <li>Available while stocks last or during promotional periods</li>
@@ -4674,7 +4684,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <h2>What I Do</h2>
 <p>I provide end-to-end consultation for LG's subscription-based appliance services, including:</p>
 <ul>
-<li><strong>Product Guidance:</strong> Helping you choose the right water purifier, air purifier, washing machine, refrigerator, air conditioner, or TV for your home</li>
+<li><strong>Product Guidance:</strong> Helping you choose the right water purifier, air purifier, washing machine, refrigerator or air conditioner for your home</li>
 <li><strong>Subscription Plans:</strong> Explaining the flexible LG Subscribe options - from 5 to 7 years, self-service or regular maintenance visits</li>
 <li><strong>Installation Support:</strong> Coordinating smooth delivery and professional installation</li>
 <li><strong>After-Sales Service:</strong> Being your point of contact for any questions during your subscription period</li>
@@ -4935,13 +4945,13 @@ document.addEventListener('DOMContentLoaded',function(){
 </div>
 </section>
 <script>
-// Hide the aircond spotlight and Ipoh section whenever the product grid is hidden
+// Hide the promo blocks and Ipoh section whenever the product grid is hidden
 // (product detail page, privacy, terms, about), and show them again when it comes back.
 (function(){
  function sync(){
   var ps=document.querySelector('.products-section');if(!ps)return;
   var hidden=ps.style.display==='none';
-  ['acSpotlight','ipohLocal'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display=hidden?'none':'';});
+  ['huatPromo','acSpotlight','ipohLocal'].forEach(function(id){var el=document.getElementById(id);if(!el)return;if(el.getAttribute('data-off')==='1'){el.style.display='none';return;}el.style.display=hidden?'none':'';});
  }
  document.addEventListener('DOMContentLoaded',function(){
   var ps=document.querySelector('.products-section');if(!ps)return;
@@ -5102,7 +5112,7 @@ document.addEventListener('DOMContentLoaded',function(){
             // Handle category hash from back button
             if (hash && hash.startsWith('#') && !hash.startsWith('#detail-')) {
                 var cat = hash.replace('#', '');
-                if (['all','water','air','washer','fridge','ac','tv','other'].includes(cat)) {
+                if (['all','water','air','washer','fridge','ac'].includes(cat)) {
                     filterProducts(cat, true);
                 }
             } else if (!hash || hash === '' || hash === '#') {
@@ -5161,13 +5171,13 @@ document.addEventListener('DOMContentLoaded',function(){
             // Hero
             hero_title: 'LG Aircond &amp; Home Appliance Subscription in Ipoh',
             hero_eyebrow: 'Authorized LG Subscription Consultant',
-            hero_promo_strip: '🔥 Up to 77% Off for the first 9–12 months · Zero Deposit · T&C apply',
+            hero_promo_strip: '🔥 Double Huat88: 88% off for the first 6–12 months · Zero Deposit · T&C apply',
             hero_promo: 'June Promo · Limited Slots',
             hero_price_label: 'From as low as',
             hero_price_suffix: '/month',
             hero_trust1: 'LG Authorized Consultant',
             hero_trust2: '500+ Happy Customers',
-            hero_subtitle: 'Aircond, fridges, washers, TVs, water & air purifiers — free installation and free maintenance included. Based in Ipoh, Perak, serving all of Malaysia.',
+            hero_subtitle: 'Water & air purifiers, washers, fridges and aircond — free installation and free maintenance included. Based in Ipoh, Perak, serving all of Malaysia.',
             hero_point1: '✓ Zero Deposit',
             hero_point2: '✓ Free Installation',
             hero_point3: '✓ Free Maintenance',
@@ -5257,13 +5267,13 @@ document.addEventListener('DOMContentLoaded',function(){
             // Hero
             hero_title: '怡保 LG 冷气与家电订阅',
             hero_eyebrow: 'LG授权家电订阅顾问',
-            hero_promo_strip: '🔥 首9–12个月最高77%折扣 · 零押金 · 条款与条件适用',
+            hero_promo_strip: '🔥 Double Huat88：头6–12个月月费 88% off · 零押金 · 条规与条件适用',
             hero_promo: '6月限时优惠 · 名额有限',
             hero_price_label: '月费低至',
             hero_price_suffix: '/月起',
             hero_trust1: 'LG授权顾问',
             hero_trust2: '500+客户信赖',
-            hero_subtitle: '冷气、冰箱、洗衣机、电视、滤水机、空气净化器 — 免费安装和保养。驻怡保，服务全马。',
+            hero_subtitle: '滤水机、空气净化器、洗衣机、冰箱、冷气 — 免费安装和保养。驻怡保，服务全马。',
             hero_point1: '✓ 零押金',
             hero_point2: '✓ 免费安装',
             hero_point3: '✓ 免费维修保养',
@@ -5353,13 +5363,13 @@ document.addEventListener('DOMContentLoaded',function(){
             // Hero
             hero_title: 'Langganan Aircond &amp; Perkakas LG di Ipoh',
             hero_eyebrow: 'Perunding Langganan LG Yang Sah',
-            hero_promo_strip: '🔥 Diskaun sehingga 77% untuk 9–12 bulan pertama · Tiada Deposit · Tertakluk pada T&C',
+            hero_promo_strip: '🔥 Double Huat88: 88% off untuk 6–12 bulan pertama · Tiada Deposit · Tertakluk pada T&S',
             hero_promo: 'Promosi Jun · Slot Terhad',
             hero_price_label: 'Serendah',
             hero_price_suffix: '/bulan',
             hero_trust1: 'Perunding Sah LG',
             hero_trust2: '500+ Pelanggan Berpuas Hati',
-            hero_subtitle: 'Aircond, peti sejuk, mesin basuh, TV, penapis air dan udara — pemasangan dan penyelenggaraan percuma. Berpangkalan di Ipoh, Perak, melayan pelanggan di seluruh Malaysia.',
+            hero_subtitle: 'Penapis air dan udara, mesin basuh, peti sejuk dan aircond — pemasangan dan penyelenggaraan percuma. Berpangkalan di Ipoh, Perak, melayan pelanggan di seluruh Malaysia.',
             hero_point1: '✓ Tiada Deposit',
             hero_point2: '✓ Pemasangan Percuma',
             hero_point3: '✓ Penyelenggaraan Percuma',
@@ -5920,15 +5930,6 @@ document.addEventListener('DOMContentLoaded',function(){
         })();
     })();
     </script>
-<!-- ===== Aircond first: show air conditioners at the top of the product list ===== -->
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    var grid = document.getElementById('productsGrid');
-    if (!grid) return;
-    var ac = Array.prototype.slice.call(grid.querySelectorAll('.product-card[data-category="ac"]'));
-    for (var i = ac.length - 1; i >= 0; i--) grid.insertBefore(ac[i], grid.firstChild);
-});
-</script>
 <!-- ===== SEPTEMBER HAZE PROMO POPUP ===== -->
 <style>
 .promo-overlay{position:fixed;inset:0;z-index:9999;background:rgba(18,20,24,0.62);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px;opacity:0;transition:opacity .3s ease;}

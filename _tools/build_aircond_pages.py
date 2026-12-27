@@ -25,8 +25,6 @@ WA_PHONE = "601176060833"
 WA_DISPLAY = "011-7606 0833"
 ADS_ID = "AW-11021213892"
 ADS_CONVERSION = "AW-11021213892/6MwxCNmlrqgcEMTBqYcp"
-# Promo length used on the home page for aircond (used when a product has no "promo" field).
-DEFAULT_PROMO_MONTHS = 9
 SLUG = "aircond-ipoh"
 
 # ---------------------------------------------------------------- product data
@@ -53,8 +51,10 @@ def load_aircond():
         hp = float(m.group(1)) if m else None
         price = int(re.sub(r"\D", "", p["price"]) or 0)
         old = p.get("oldPrice") if p.get("oldPrice") and p.get("oldPrice") != p["price"] else None
-        mm = re.search(r"(\d+)\s*months?", p.get("promo") or "", re.I)
-        months = int(mm.group(1)) if mm else (DEFAULT_PROMO_MONTHS if old else None)
+        if not p.get("contractOff"):
+            raise SystemExit(f"{p['title']}: the page text is written for an 'RM off every month' promo "
+                             "(contractOff). Update the texts in T for the new promo before rebuilding.")
+        p6 = next((pl[2] for pl in p.get("plans", []) if "every 6 months" in pl[0]), None)
         img = p["img"]
         local = REPO / urllib.parse.unquote(img.split(SITE + "/", 1)[-1])
         size = None
@@ -64,8 +64,10 @@ def load_aircond():
                 size = im.size
         except Exception:
             pass
-        items.append(dict(idx=p["idx"], title=p["title"], name=re.sub(r"^LG\s+", "", p["title"]),
-                          hp=hp, price=p["price"], price_num=price, old=old, months=months,
+        name = re.sub(r"^LG\s+(Aircond\s+)?", "", p["title"])          # "1.5 HP S3-Q12JAYPP", "AI Air 1.5 HP ..."
+        heading = re.sub(r"\s*\d(?:\.\d)?\s*HP\s*", " ", name).strip()   # HP is shown on its own line
+        items.append(dict(idx=p["idx"], title=p["title"], name=name, heading=heading,
+                          hp=hp, price=p["price"], price_num=price, old=old, off=p["contractOff"], p6=p6,
                           img=img, img_size=size))
     items.sort(key=lambda x: (x["hp"] if x["hp"] is not None else 99, x["price_num"]))
     if not items:
@@ -78,19 +80,22 @@ T = {
     "en": dict(
         path=f"/{SLUG}/", html_lang="en-MY", hreflang="en-MY", og_locale="en_MY", label="EN",
         title="LG Aircond Ipoh – Monthly Subscription & Rental Plans | Kelvin Chan",
-        desc="LG aircond monthly plans in Ipoh, Perak: promo from {min}/month (first {months} months), "
-             "no deposit, installation included. Independent LG Subscribe consultant Kelvin Chan.",
+        desc="LG aircond monthly plans in Ipoh, Perak: from {min}/month, {off} off every month for the whole "
+             "contract. No deposit, installation included. Independent LG Subscribe consultant Kelvin Chan.",
         eyebrow="Authorized LG Subscribe consultant · Ipoh, Perak",
         h1="LG Aircond in Ipoh — Monthly Subscription Plans",
         lead="Get a new LG aircond on a monthly plan instead of paying in full. I'm Kelvin Chan, an "
              "independent LG Subscribe consultant based in Ipoh (consultant ID M260389). I help you pick "
              "the right HP, apply, and arrange the installation.",
-        badges=["No deposit", "Installation included", "Promo from {min}/month"],
+        badges=["No deposit", "Installation included", "From {min}/month"],
         cta="💬 WhatsApp: help me pick",
         pick_msg="Hi Kelvin, I want an aircond. My room is about ___ sq ft, in ___ area. Which one do you recommend?",
         prices_h="LG aircond monthly prices", per="/month",
-        prices_note="Promo price for the first {months} months, then the normal monthly fee. T&C apply.",
-        hp_label="{hp} HP", promo_line="first {months} months · then {old}/month",
+        prices_note="Early Wave promo (17 Dec 2026 – 31 Mar 2027): {off} off every month for the whole contract. "
+                    "Prices are 5-year plans with LG servicing every 12 months; servicing every 6 months costs "
+                    "{diff} more a month. T&C apply.",
+        hp_label="{hp} HP", promo_line="normal {old}/month · {off} off until contract end",
+        p6_line="With servicing every 6 months: {p6}/month",
         ask="💬 Ask", details="Details",
         ask_msg="Hi Kelvin, I'm interested in the {model} aircond (from your Ipoh aircond page). "
                 "Can you share the price and installation details?",
@@ -114,16 +119,15 @@ T = {
               "Malaysian legal residents aged 18 and above can apply, subject to LG's review. There's no "
               "deposit; the monthly fee is auto-debited from your card."),
              ("What does the promo price mean?",
-              "The promo price applies to the first {months} months only. From month {next}, the normal "
-              "monthly fee applies (shown under each price). T&C apply."),
+              "This round's Early Wave promo (17 Dec 2026 – 31 Mar 2027) takes {off} off the monthly fee for "
+              "the whole contract. The prices on this page already include it. T&C apply."),
              ("Do I pay extra for installation?",
               "Installation is included, with up to 10 ft of copper piping. If your unit needs more piping "
               "or trunking, the installer charges you directly and confirms the amount with you before "
               "starting work."),
              ("How long is the contract? Is servicing included?",
-              "Plans are usually 5 or 7 years, depending on the model and plan. LG offers different care "
-              "options, such as self-service or regular visits, at different monthly fees. WhatsApp me and "
-              "I'll compare them for you."),
+              "This promo's aircond plans are 5 years. An LG technician services your unit every 12 months, "
+              "or every 6 months for {diff} more a month. WhatsApp me and I'll help you choose."),
              ("Do you only serve Ipoh?",
               "I'm based in Ipoh and serve Ipoh and the rest of Perak. Customers elsewhere in Malaysia can "
               "also apply through me.")],
@@ -140,18 +144,20 @@ T = {
     "zh": dict(
         path=f"/zh/{SLUG}/", html_lang="zh-Hans-MY", hreflang="zh-MY", og_locale="zh_MY", label="中文",
         title="怡保 LG 冷气月付配套（订阅／租用）｜Kelvin Chan",
-        desc="怡保 LG 冷气每月付款订阅：头 {months} 个月优惠价 {min}/月起，不用订金，包安装。"
+        desc="怡保 LG 冷气每月付款订阅：{min}/月起，整个合约每月减 {off}。不用订金，包安装。"
              "驻怡保的独立 LG Subscribe 订阅顾问 Kelvin Chan（编号 M260389）。",
         eyebrow="LG Subscribe 授权订阅顾问 · 霹雳怡保",
         h1="怡保 LG 冷气月付配套",
         lead="不用一次付清，每月付款就能装新的 LG 冷气。我是 Kelvin Chan，驻怡保的独立 LG Subscribe "
              "订阅顾问（顾问编号 M260389），帮你挑对匹数、办申请、安排安装。",
-        badges=["不用订金", "包安装", "头 {months} 个月 {min}/月起"],
+        badges=["不用订金", "包安装", "{min}/月起"],
         cta="💬 WhatsApp：帮我挑冷气",
         pick_msg="Kelvin 你好，我想装冷气，房间大约___平方尺，住在___区，你推荐哪一台？",
         prices_h="LG 冷气每月价钱", per="/月",
-        prices_note="优惠价只适用于头 {months} 个月，之后恢复正常月费。条规与条件适用。",
-        hp_label="{hp} 匹", promo_line="头 {months} 个月 · 之后 {old}/月",
+        prices_note="早鸟优惠（2026年12月17日至2027年3月31日）：整个合约每月减 {off}。价钱为 5 年配套、"
+                    "LG 每 12 个月上门保养一次；每 6 个月保养一次的配套，每月多 {diff}。条规与条件适用。",
+        hp_label="{hp} 匹", promo_line="原价 {old}/月 · 每月减 {off} 到合约结束",
+        p6_line="每 6 个月保养一次：{p6}/月",
         ask="💬 咨询", details="详情",
         ask_msg="Kelvin 你好，我对 {model} 冷气有兴趣（从怡保冷气页面看到的），可以给我价钱和安装详情吗？",
         img_alt="LG {model} 冷气",
@@ -172,12 +178,12 @@ T = {
         faq=[("谁可以申请？要订金吗？",
               "18 岁以上的马来西亚合法居民都可以申请，需通过 LG 审核。不用订金，月费每月从你的卡自动扣款。"),
              ("优惠价是什么意思？",
-              "优惠价只适用于头 {months} 个月，第 {next} 个月起恢复正常月费（每个价钱下面都有写）。条规与条件适用。"),
+              "这期早鸟优惠（2026年12月17日至2027年3月31日）整个合约每月减 {off}，页面上的价钱已经减好了。条规与条件适用。"),
              ("安装要另外付钱吗？",
               "安装已包含，最多 10 尺铜管。如果需要更长的铜管或线槽，由安装师傅直接收费，开工前会先跟你确认金额。"),
              ("合约多长？包不包保养？",
-              "一般是 5 年或 7 年，看型号和配套。LG 有不同的保养配套，例如自己保养或定期上门保养，月费不同。"
-              "WhatsApp 我，我帮你比较。"),
+              "这期优惠的冷气配套是 5 年。LG 师傅每 12 个月上门保养一次；想每 6 个月保养一次，每月多 {diff}。"
+              "WhatsApp 我，我帮你选。"),
              ("只服务怡保吗？",
               "我在怡保，服务怡保和霹雳各地；马来西亚其他地方的客户也可以通过我申请。")],
         final_h="不知道选哪一台？",
@@ -191,21 +197,23 @@ T = {
     "ms": dict(
         path=f"/ms/{SLUG}/", html_lang="ms-MY", hreflang="ms-MY", og_locale="ms_MY", label="BM",
         title="Aircond LG Ipoh – Pelan Langganan & Sewa Bulanan | Kelvin Chan",
-        desc="Aircond LG dengan bayaran bulanan di Ipoh, Perak: promosi dari {min}/bulan ({months} bulan "
-             "pertama), tiada deposit, termasuk pemasangan. Perunding LG Subscribe bebas, Kelvin Chan.",
+        desc="Aircond LG dengan bayaran bulanan di Ipoh, Perak: dari {min}/bulan, {off} off setiap bulan "
+             "sepanjang kontrak. Tiada deposit, termasuk pemasangan. Perunding LG Subscribe bebas, Kelvin Chan.",
         eyebrow="Perunding LG Subscribe bertauliah · Ipoh, Perak",
         h1="Aircond LG di Ipoh — Pelan Bayaran Bulanan",
         lead="Dapatkan aircond LG baharu dengan bayaran bulanan, tanpa perlu bayar penuh sekali gus. Saya "
              "Kelvin Chan, perunding LG Subscribe bebas di Ipoh (ID perunding M260389). Saya bantu anda pilih "
              "HP yang sesuai, memohon dan atur pemasangan.",
-        badges=["Tiada deposit", "Termasuk pemasangan", "Promosi dari {min}/bulan"],
+        badges=["Tiada deposit", "Termasuk pemasangan", "Dari {min}/bulan"],
         cta="💬 WhatsApp: tolong pilihkan",
         pick_msg="Hi Kelvin, saya nak pasang aircond. Saiz bilik lebih kurang ___ kps, kawasan ___. "
                  "Yang mana anda cadangkan?",
         prices_h="Harga bulanan aircond LG", per="/bulan",
-        prices_note="Harga promosi untuk {months} bulan pertama sahaja, kemudian yuran bulanan biasa. "
-                    "Tertakluk pada T&S.",
-        hp_label="{hp} HP", promo_line="{months} bulan pertama · kemudian {old}/bulan",
+        prices_note="Promosi Early Wave (17 Dis 2026 – 31 Mac 2027): {off} off setiap bulan sepanjang kontrak. "
+                    "Harga ialah pelan 5 tahun dengan servis LG setiap 12 bulan; servis setiap 6 bulan {diff} "
+                    "lebih sebulan. Tertakluk pada T&S.",
+        hp_label="{hp} HP", promo_line="harga biasa {old}/bulan · {off} off hingga tamat kontrak",
+        p6_line="Servis setiap 6 bulan: {p6}/bulan",
         ask="💬 Tanya", details="Butiran",
         ask_msg="Hi Kelvin, saya berminat dengan aircond {model} (dari halaman aircond Ipoh). "
                 "Boleh kongsi harga dan butiran pemasangan?",
@@ -230,15 +238,14 @@ T = {
               "Pemastautin sah Malaysia berumur 18 tahun ke atas boleh memohon, tertakluk pada semakan LG. "
               "Tiada deposit; yuran bulanan didebit secara automatik daripada kad anda."),
              ("Apa maksud harga promosi?",
-              "Harga promosi hanya untuk {months} bulan pertama. Mulai bulan ke-{next}, yuran bulanan biasa "
-              "dikenakan (tertera di bawah setiap harga). Tertakluk pada T&S."),
+              "Promosi Early Wave (17 Dis 2026 – 31 Mac 2027) memberi {off} off yuran bulanan sepanjang kontrak. "
+              "Harga di halaman ini sudah ditolak. Tertakluk pada T&S."),
              ("Perlu bayar lebih untuk pemasangan?",
               "Pemasangan termasuk, dengan paip kuprum sehingga 10 kaki. Jika perlu paip lebih panjang atau "
               "trunking, pemasang akan caj terus dan sahkan jumlahnya dengan anda sebelum kerja bermula."),
              ("Berapa lama kontrak? Termasuk servis?",
-              "Biasanya 5 atau 7 tahun, bergantung pada model dan pelan. LG ada pilihan penjagaan berbeza, "
-              "seperti servis sendiri atau lawatan berkala, dengan yuran bulanan berbeza. WhatsApp saya untuk "
-              "bandingkan."),
+              "Pelan aircond dalam promosi ini ialah 5 tahun. Juruteknik LG servis unit anda setiap 12 bulan, "
+              "atau setiap 6 bulan dengan tambahan {diff} sebulan. WhatsApp saya untuk bantu pilih."),
              ("Hanya untuk Ipoh?",
               "Saya berpangkalan di Ipoh dan melayan pelanggan di Ipoh serta seluruh Perak. Pelanggan di "
               "negeri lain di Malaysia juga boleh memohon melalui saya.")],
@@ -327,9 +334,12 @@ def wa(msg):
 
 def build(lang, items):
     t = T[lang]
-    months = next((i["months"] for i in items if i["months"]), DEFAULT_PROMO_MONTHS)
     min_price = min(items, key=lambda i: i["price_num"])["price"]
-    fmt = dict(months=months, next=months + 1, min=min_price)
+    offs = {i["off"] for i in items}
+    diffs = {int(re.sub(r"\D", "", i["p6"])) - i["price_num"] for i in items if i["p6"]}
+    if len(offs) != 1 or len(diffs) != 1:
+        raise SystemExit("aircond models no longer share one discount / one servicing price gap: update the texts")
+    fmt = dict(min=min_price, off=offs.pop(), diff=f"RM{diffs.pop()}")
     url = SITE + t["path"]
 
     alternates = "\n".join(
@@ -344,13 +354,13 @@ def build(lang, items):
     for it in items:
         hp = t["hp_label"].format(hp=f'{it["hp"]:.1f}') if it["hp"] is not None else ""
         size = f' width="{it["img_size"][0]}" height="{it["img_size"][1]}"' if it["img_size"] else ""
-        promo = (f'<p class="sub">{e(t["promo_line"].format(months=it["months"], old=it["old"]))}</p>'
-                 if it["old"] else '<p class="sub"></p>')
+        promo = (f'<p class="sub">{e(t["promo_line"].format(old=it["old"], off=it["off"]))}'
+                 + (f'<br>{e(t["p6_line"].format(p6=it["p6"]))}' if it["p6"] else "") + '</p>')
         cards.append(
             f'<article class="card">'
             f'<div class="card-img"><img src="{e(it["img"])}" alt="{e(t["img_alt"].format(model=it["name"]))}"'
             f'{size} loading="lazy" decoding="async"></div>'
-            f'<div class="card-b"><p class="hp">{e(hp)}</p><h3>{e(it["name"])}</h3>'
+            f'<div class="card-b"><p class="hp">{e(hp)}</p><h3>{e(it["heading"])}</h3>'
             f'<p class="price"><b>{e(it["price"])}</b>{e(t["per"])}</p>{promo}'
             f'<div class="actions"><a class="btn-sm wa" href="{e(wa(t["ask_msg"].format(model=it["name"])))}">{e(t["ask"])}</a>'
             f'<a class="btn-sm ghost" href="/#detail-{it["idx"]}">{e(t["details"])}</a></div>'
